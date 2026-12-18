@@ -433,6 +433,11 @@ a.button:hover {
 .window > :is(.only-day, .only-night) {
   vertical-align: top;
 }
+.window > video {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #eaf1fa;
+}
 .film {
   padding-top: 64px;
 }

@@ -35,7 +35,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script>
-      // Before anything is drawn: the language you chose, or else the one of your browser, and light or dark.
+      // Before anything is drawn: German if you chose it or your browser speaks it, and light or dark.
       ;(() => {
         const root = document.documentElement
         let lang, theme
@@ -44,7 +44,9 @@
           theme = localStorage.getItem('theme')
         } catch {}
         const want = lang || (/^de\b/i.test(navigator.language) ? 'de' : 'en')
-        if (want !== root.lang) location.replace(root.dataset.other + location.hash)
+        // Only the English pages send you on: an address with /de/ was asked for on purpose.
+        if (root.lang === 'en' && want === 'de')
+          location.replace(root.dataset.other + location.hash)
         root.dataset.theme =
           theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
       })()
@@ -148,8 +150,13 @@
           ></rect></svg
         >Centigrad</a
       ><a href="guide.html">Guide</a><a href="install.html" aria-current="page">Install</a
-      ><a class="round lang" href="de/install.html" hreflang="de" lang="de" aria-label="Deutsch"
-        >DE</a
+      ><a
+        class="round lang"
+        href="de/install.html"
+        hreflang="de"
+        aria-label="EN, auf Deutsch lesen"
+        title="Auf Deutsch lesen"
+        >EN</a
       ><button type="button" class="round" id="theme" aria-label="Switch between light and dark">
         <svg
           width="20"

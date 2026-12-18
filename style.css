@@ -139,7 +139,7 @@ button {
   font-weight: 600;
   text-decoration: none;
 }
-.top > a:not(.brand):is(:hover, [aria-current]) {
+.top > a:not(.brand, .round):is(:hover, [aria-current]) {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
@@ -161,10 +161,22 @@ button {
   border-radius: 22px;
   background: var(--pane);
 }
+a.round {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
 .hero .round {
   background: rgb(255 255 255 / 0.5);
 }
-[data-theme='night'] .hero .round {
+[data-theme='night'] a.round {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.hero .round {
   background: rgb(255 255 255 / 0.12);
 }
 .button {
@@ -731,7 +743,6 @@ code {
   grid-template-columns: 230px minmax(0, 1fr);
   align-items: start;
   gap: 72px;
-  margin-top: 64px;
 }
 .guide > nav {
   position: sticky;
@@ -740,13 +751,28 @@ code {
   flex-direction: column;
   font-size: 16px;
 }
+.guide > nav b {
+  display: block;
+  padding: 18px 14px 6px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.guide > nav b:first-child {
+  padding-top: 0;
+}
 .guide > nav > a {
   padding: 8px 14px;
   border-radius: 12px;
   text-decoration: none;
 }
-.guide > nav > a:is(:hover, [aria-current]) {
+.guide > nav > a:hover {
   background: var(--sel);
+}
+.guide > nav > a[aria-current] {
+  background: var(--sel);
+  font-weight: 700;
 }
 .chapter {
   scroll-margin-top: 24px;
@@ -757,23 +783,345 @@ code {
 .chapter h2 {
   font-size: 40px;
 }
-.chapter > :is(p, ul) {
+.chapter > p,
+.chapter li {
   max-width: 38em;
-  margin: 14px 0 0;
-  font-size: 19px;
   color: var(--mut);
+  font-size: 19px;
 }
-.chapter > ul {
-  padding-left: 22px;
-}
-.chapter li + li {
-  margin-top: 6px;
+.chapter > p {
+  margin-top: 14px;
 }
 .chapter strong {
   color: var(--ink);
 }
-.chapter > .window {
+.chapter .window {
   margin-top: 28px;
+}
+.chapter h3 {
+  margin-top: 44px;
+  font-size: 24px;
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 40px 0 88px;
+}
+.ways a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px 28px;
+  border-radius: 24px;
+  background: var(--pane);
+  text-decoration: none;
+  transition: transform 0.2s var(--glide);
+}
+.ways a:hover {
+  transform: translateY(-3px);
+}
+.ways small {
+  font-size: 15px;
+  color: var(--mut);
+}
+.ways strong {
+  font-size: 22px;
+  line-height: 1.25;
+}
+.ways span {
+  margin-top: 8px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.answers {
+  margin: 0 0 96px;
+}
+.answers h2 {
+  font-size: 40px;
+}
+.answers > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.answers a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 150px;
+  padding: 22px;
+  border-radius: 20px;
+  border: 2px solid var(--line);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s var(--glide);
+}
+.answers a:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.answers strong {
+  font-size: 19px;
+  line-height: 1.3;
+}
+.answers span {
+  font-size: 15px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.why {
+  margin-top: 26px;
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: var(--pane);
+}
+.why > b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.why > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 12px;
+}
+.why strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.why div div {
+  font-size: 16px;
+  color: var(--mut);
+}
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 16px;
+  color: var(--mut);
+}
+.path span {
+  padding: 5px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+.pins {
+  position: relative;
+  margin-top: 28px;
+}
+.chapter .pins .window {
+  margin-top: 0;
+}
+.pins i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--act);
+  color: var(--onact);
+  font: 700 17px/1 inherit;
+  font-style: normal;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.chapter .legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 40px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: p;
+}
+.chapter .legend li {
+  counter-increment: p;
+  display: flex;
+  gap: 14px;
+  max-width: none;
+  font-size: 17px;
+}
+.legend li::before {
+  content: counter(p);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--act);
+  color: var(--onact);
+  font-size: 14px;
+  font-weight: 700;
+}
+.steps {
+  margin: 14px 0 0;
+  padding-left: 26px;
+}
+.steps li {
+  padding-left: 6px;
+  margin-top: 10px;
+}
+.steps li::marker {
+  font-weight: 700;
+  color: var(--ink);
+}
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.kinds div {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--pane);
+  font-size: 16px;
+  color: var(--mut);
+}
+.kinds strong {
+  display: block;
+  font-size: 17px;
+}
+.box {
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-radius: 20px;
+}
+.box > strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+.box p {
+  color: var(--mut);
+  font-size: 17px;
+}
+.box p + p {
+  margin-top: 8px;
+}
+.box.example {
+  background: var(--pane);
+}
+.box.tip {
+  border: 2px solid var(--sun);
+}
+.faq {
+  margin-top: 14px;
+}
+.faq details {
+  border-top: 1px solid var(--line);
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.faq details p {
+  max-width: 40em;
+  padding: 0 0 20px;
+  color: var(--mut);
+  font-size: 17px;
+}
+.next {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+}
+.next a {
+  font-weight: 700;
+  font-size: 18px;
+}
+.chapter .four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+.chapter .four li {
+  counter-increment: s;
+  max-width: none;
+  padding: 22px 22px 24px;
+  border-radius: 20px;
+  border: 2px solid var(--line);
+  font-size: 17px;
+}
+.four li::before {
+  content: counter(s);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+  border-radius: 19px;
+  background: var(--act);
+  color: var(--onact);
+  font-weight: 700;
+}
+.four strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 19px;
+}
+.after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 22px;
+  font-size: 17px;
+  color: var(--mut);
+}
+.after a {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: var(--pane);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 20px 0 0;
+}
+.terms > div {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.terms dt {
+  font-weight: 700;
+  font-size: 18px;
+}
+.terms dd {
+  margin: 4px 0 0;
+  color: var(--mut);
+  font-size: 17px;
 }
 
 @media (max-width: 1180px) {
@@ -797,13 +1145,10 @@ code {
     gap: 8px 14px;
     padding: 14px 20px;
   }
-  .top > a:not(.brand) {
+  .top > a:not(.brand, .round) {
     order: 1;
     padding: 6px 0;
     font-size: 16px;
-  }
-  .top > .round {
-    order: 2;
   }
   .hero {
     height: 940px;
@@ -863,9 +1208,21 @@ code {
     grid-template-columns: minmax(0, 1fr);
   }
   .guide > nav {
-    position: static;
-    flex-flow: row wrap;
-    margin-left: -14px;
+    display: none;
+  }
+  .answers > div,
+  .why > div,
+  .ways,
+  .chapter .four,
+  .kinds,
+  .chapter .legend,
+  .terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pins i {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
   }
   .chapter h2 {
     font-size: 32px;

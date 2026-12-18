@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="de" data-other="../install.html">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Centigrad installieren</title>
+    <meta
+      name="description"
+      content="So installierst du Centigrad auf dem Mac, unter Windows und unter Linux, Schritt für Schritt, und gibst die App beim ersten Start frei."
+    />
+    <link rel="canonical" href="https://gisu.github.io/centigrad/de/install.html" />
+    <link rel="alternate" hreflang="en" href="https://gisu.github.io/centigrad/install.html" />
+    <link rel="alternate" hreflang="de" href="https://gisu.github.io/centigrad/de/install.html" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://gisu.github.io/centigrad/install.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Centigrad installieren" />
+    <meta
+      property="og:description"
+      content="So installierst du Centigrad auf dem Mac, unter Windows und unter Linux, Schritt für Schritt, und gibst die App beim ersten Start frei."
+    />
+    <meta property="og:image" content="https://gisu.github.io/centigrad/assets/preview-de.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <script>
+      // Before anything is drawn: the language you chose, or else the one of your browser, and light or dark.
+      ;(() => {
+        const root = document.documentElement
+        let lang, theme
+        try {
+          lang = localStorage.getItem('lang')
+          theme = localStorage.getItem('theme')
+        } catch {}
+        const want = lang || (/^de\b/i.test(navigator.language) ? 'de' : 'en')
+        if (want !== root.lang) location.replace(root.dataset.other + location.hash)
+        root.dataset.theme =
+          theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
+      })()
+    </script>
+    <script src="../site.js" defer></script>
+  </head>
+  <body>
+    <header class="top plain">
+      <a class="brand" href="index.html"
+        ><svg width="46" height="46" viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(0 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(36 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(72 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(108 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(144 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(180 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(216 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="var(--ray)"
+            transform="rotate(252 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="var(--ray)"
+            transform="rotate(288 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="var(--ray)"
+            transform="rotate(324 48 48)"
+          ></rect></svg
+        >Centigrad</a
+      ><a href="guide.html">Anleitung</a><a href="install.html" aria-current="page">Installieren</a
+      ><a class="round lang" href="../install.html" hreflang="en" lang="en" aria-label="English"
+        >EN</a
+      ><button
+        type="button"
+        class="round"
+        id="theme"
+        aria-label="Zwischen hell und dunkel wechseln"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
+          />
+        </svg>
+      </button>
+    </header>
+    <main class="middle page">
+      <h1>Centigrad installieren</h1>
+      <p class="intro">
+        Such dein System aus. Beim ersten Start warnt dein Rechner, weil die App kein bezahltes
+        Zertifikat hat. Wie du sie freigibst, steht hier Schritt für Schritt.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Dein System">
+        <button type="button" role="tab" id="tab-mac" aria-controls="mac" aria-selected="true">
+          Mac</button
+        ><button
+          type="button"
+          role="tab"
+          id="tab-win"
+          aria-controls="win"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Windows</button
+        ><button
+          type="button"
+          role="tab"
+          id="tab-lin"
+          aria-controls="lin"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Linux
+        </button>
+      </div>
+      <div role="tabpanel" id="mac" aria-labelledby="tab-mac">
+        <section class="step">
+          <div>
+            <h3>Datei öffnen</h3>
+            <p>
+              Lade die
+              <a href="https://github.com/gisu/centigrad/releases/latest">Datei für den Mac</a> und
+              öffne sie mit einem Doppelklick. Zieh die Sonne in den Ordner „Programme“.
+            </p>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog row">
+              <svg width="92" height="92" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(0 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(36 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(72 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(108 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(144 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(180 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(216 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(252 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(288 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(324 48 48)"
+                ></rect></svg
+              ><span class="arrow">→</span
+              ><svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true">
+                <path
+                  d="M6 14a8 8 0 0 1 8-8h22l9 10h37a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"
+                  fill="#4f74d9"
+                />
+                <path d="M6 28h84v38a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#86abe9" />
+              </svg>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h3>Einmal freigeben</h3>
+            <p>
+              Öffne Centigrad aus dem Ordner „Programme“. macOS hält die App an, weil es nicht
+              prüfen kann, wer sie gemacht hat. Klick auf „Fertig“.
+            </p>
+            <p>
+              Öffne dann die Systemeinstellungen, geh zu „Datenschutz &amp; Sicherheit“, scroll nach
+              unten und klick auf „Dennoch öffnen“. Der Knopf ist etwa eine Stunde lang da, nachdem
+              du die App öffnen wolltest.
+            </p>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog">
+              <strong>Datenschutz &amp; Sicherheit</strong>„Centigrad“ wurde blockiert, um deinen
+              Mac zu schützen.
+              <div class="keys"><span class="main">Dennoch öffnen</span></div>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h3>Starten</h3>
+            <p>
+              Bestätige noch einmal und gib dein Passwort ein, wenn der Mac danach fragt. Ab dann
+              öffnet sich Centigrad wie jede andere App. Nach einer neuen Version musst du sie
+              vielleicht noch einmal freigeben.
+            </p>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog center">
+              <svg width="92" height="92" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(0 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(36 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(72 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(108 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(144 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(180 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(216 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(252 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(288 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(324 48 48)"
+                ></rect></svg
+              ><strong>Centigrad</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div role="tabpanel" id="win" aria-labelledby="tab-win">
+        <p class="soon">
+          Für Windows gibt es noch kein Paket. Diese Schritte gelten, sobald es da ist.
+        </p>
+        <section class="step">
+          <div>
+            <h3>Datei öffnen</h3>
+            <p>Lade die Datei für Windows und öffne sie mit einem Doppelklick.</p>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog center">
+              <svg width="92" height="92" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(0 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(36 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(72 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(108 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(144 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(180 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(216 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(252 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(288 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(324 48 48)"
+                ></rect></svg
+              ><strong>Centigrad Setup</strong>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h3>Warnung bestätigen</h3>
+            <p>
+              Windows kennt die Datei nicht und warnt davor. Klick auf „Weitere Informationen“ und
+              dann auf „Trotzdem ausführen“.
+            </p>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog">
+              <strong>Der Computer wurde durch Windows geschützt</strong>Weitere Informationen
+              <div class="keys">
+                <span class="main">Trotzdem ausführen</span><span>Nicht ausführen</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h3>Ordner wählen</h3>
+            <p>Der Vorschlag passt fast immer. Danach steht Centigrad im Startmenü.</p>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog">
+              <strong>Zielordner</strong>C:\Programme\Centigrad
+              <div class="keys"><span>Abbrechen</span><span class="main">Installieren</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div role="tabpanel" id="lin" aria-labelledby="tab-lin">
+        <p class="soon">
+          Für Linux gibt es noch kein Paket. Diese Schritte gelten, sobald es da ist.
+        </p>
+        <section class="step">
+          <div>
+            <h3>AppImage</h3>
+            <p>
+              Läuft auf den meisten Systemen, ohne Installation. Mach die Datei ausführbar und
+              starte sie.
+            </p>
+            <code>chmod +x Centigrad-*.AppImage<br />./Centigrad-*.AppImage</code>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog center">
+              <svg width="92" height="92" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(0 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(36 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(72 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(108 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(144 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(180 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(216 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(252 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(288 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(324 48 48)"
+                ></rect></svg
+              ><strong>Centigrad.AppImage</strong>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h3>Oder als Paket für Debian und Ubuntu</h3>
+            <p>Danach steht Centigrad im Menü bei den anderen Programmen.</p>
+            <code>sudo apt install ./Centigrad-*.deb</code>
+          </div>
+          <div class="show" aria-hidden="true">
+            <div class="dialog center">
+              <svg width="92" height="92" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(0 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(36 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(72 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(108 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(144 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(180 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="#ffb23a"
+                  transform="rotate(216 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(252 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(288 48 48)"
+                ></rect>
+                <rect
+                  x="41.5"
+                  y="5"
+                  width="13"
+                  height="16"
+                  rx="4.2"
+                  fill="var(--ray)"
+                  transform="rotate(324 48 48)"
+                ></rect></svg
+              ><strong>Centigrad.deb</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="good">
+        <h2>Warum ist die App nicht signiert?</h2>
+        <p>
+          Centigrad ist kostenlos. Die Zertifikate von Apple und Microsoft kosten jedes Jahr Geld,
+          und das soll niemand bezahlen müssen. Lade die App deshalb nur von dieser Seite.
+        </p>
+      </section>
+      <section class="good">
+        <h2>Neue Versionen</h2>
+        <p>
+          Centigrad sagt dir in den Einstellungen Bescheid, wenn es etwas Neues gibt. Lade die Datei
+          und installiere sie über die alte. Deine Zahlen bleiben, sie liegen nicht in der App.
+        </p>
+      </section>
+      <section class="good">
+        <h2>Wieder entfernen</h2>
+        <p>
+          Lösch die App wie jede andere. Deine Zahlen bleiben in einer eigenen Datei liegen, falls
+          du wiederkommst. In den Einstellungen kannst du sie vorher sichern.
+        </p>
+      </section>
+    </main>
+    <footer class="middle">
+      <div class="foot">
+        <span
+          ><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(0 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(36 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(72 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(108 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(144 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(180 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(216 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(252 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(288 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(324 48 48)"
+            ></rect></svg
+          >Centigrad von Gisu – Sascha Fuchs</span
+        ><a href="guide.html">Anleitung</a><a href="install.html">Installieren</a
+        ><a href="https://github.com/gisu/centigrad/releases">Was ist neu</a
+        ><a href="https://github.com/gisu/centigrad">GitHub</a>
+      </div>
+      <p class="small">Alle Bilder zeigen erfundene Zahlen. Produktnamen gehören ihren Inhabern.</p>
+    </footer>
+  </body>
+</html>

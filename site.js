@@ -1,11 +1,20 @@
 // Light or dark. Without a choice the page follows the system.
 const root = document.documentElement
+const de = root.lang === 'de'
 document.getElementById('theme').addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night'
   try {
     localStorage.setItem('theme', root.dataset.theme)
   } catch {}
 })
+// The other language: once chosen, it stays chosen.
+for (const a of document.querySelectorAll('a[hreflang]')) {
+  a.addEventListener('click', () => {
+    try {
+      localStorage.setItem('lang', a.hreflang)
+    } catch {}
+  })
+}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
   try {
     if (localStorage.getItem('theme')) return
@@ -77,8 +86,15 @@ if (hero) {
   // A washing machine and a PS5 are planned already.
   const plan = after(after(LEFT, at(2027, 1, 20), 549), at(2027, 2, 1), 799)
   const heat = (x) => [400, 900, 1700, 2600, 3500].filter((t) => x >= t).length
-  const euro = (x) => '€' + Math.round(x).toLocaleString('en-US')
-  const date = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
+  const euro = (x) =>
+    de
+      ? Math.round(x).toLocaleString('de-DE') + '\u00a0€'
+      : '€' + Math.round(x).toLocaleString('en-US')
+  const date = new Intl.DateTimeFormat(de ? 'de-DE' : 'en-US', {
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
 
   const city = hero.querySelector('.city')
   city.innerHTML = '<span><i></i><i></i></span>'.repeat(52)
@@ -98,14 +114,22 @@ if (hero) {
       column.style.setProperty('--down', x < 0 ? Math.min(3, Math.ceil(-x / BLOCK)) : 0)
       column.style.setProperty('--heat', `var(--z${heat(x)})`)
     })
-    const text =
-      low >= FLOOR
-        ? `It fits. You always have more than ${euro(Math.floor((low - 1) / 50) * 50)} left.`
+    const enough = euro(Math.floor((low - 1) / 50) * 50)
+    const text = de
+      ? low >= FLOOR
+        ? `Das passt. Du hast danach immer mehr als ${enough}.`
+        : low >= 0
+          ? 'Geht, aber nur knapp.'
+          : `Dir fehlen dann bis zu ${euro(-low)}.`
+      : low >= FLOOR
+        ? `It fits. You always have more than ${enough} left.`
         : low >= 0
           ? 'It works, but only just.'
           : `You will be up to ${euro(-low)} short.`
     const when = date.format(START + day * DAY)
-    says.innerHTML = `<strong>A phone for €999 on ${when}:</strong> ${text}`
+    says.innerHTML = de
+      ? `<strong>Handy für 999\u00a0€ am ${when}:</strong> ${text}`
+      : `<strong>A phone for €999 on ${when}:</strong> ${text}`
     drag.setAttribute('aria-valuetext', `${when}. ${text}`)
   }
   drag.addEventListener('input', show)

@@ -4,7 +4,7 @@
 
 Centigrad is a free budget planner for your computer. It shows today what will be left in three weeks or in two years, and when money gets tight.
 
-- [Website](https://gisu.github.io/centigrad/)
+- [Website](https://gisu.github.io/centigrad/) ([Deutsch](https://gisu.github.io/centigrad/de/))
 - [Install](https://gisu.github.io/centigrad/install.html)
 - [Guide](https://gisu.github.io/centigrad/guide.html)
 - [Downloads](https://github.com/gisu/centigrad/releases)
@@ -15,6 +15,6 @@ Found a mistake or missing something? [Open an issue](https://github.com/gisu/ce
 
 ## About this repository
 
-It holds the website and the downloads. The pages are plain HTML, `style.css` and `site.js`, without a build step. To look at them, open `index.html` in a browser.
+It holds the website and the downloads. The pages are plain HTML, `style.css` and `site.js`, without a build step: English at the top, German in `de/`. To look at them, open `index.html` in a browser.
 
 Made by Gisu – Sascha Fuchs. The font is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) under the SIL Open Font License, see `assets/bricolage-grotesque-LICENSE.txt`.

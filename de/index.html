@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="de" data-other="../index.html">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Centigrad: der Wetterbericht für dein Geld</title>
+    <meta
+      name="description"
+      content="Centigrad ist ein kostenloser Budgetplaner für deinen Rechner. Er zeigt dir heute, was in drei Wochen oder in zwei Jahren noch da ist, und wann es eng wird."
+    />
+    <link rel="canonical" href="https://gisu.github.io/centigrad/de/" />
+    <link rel="alternate" hreflang="en" href="https://gisu.github.io/centigrad/" />
+    <link rel="alternate" hreflang="de" href="https://gisu.github.io/centigrad/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://gisu.github.io/centigrad/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Centigrad: der Wetterbericht für dein Geld" />
+    <meta
+      property="og:description"
+      content="Centigrad ist ein kostenloser Budgetplaner für deinen Rechner. Er zeigt dir heute, was in drei Wochen oder in zwei Jahren noch da ist, und wann es eng wird."
+    />
+    <meta property="og:image" content="https://gisu.github.io/centigrad/assets/preview-de.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <script>
+      // Before anything is drawn: the language you chose, or else the one of your browser, and light or dark.
+      ;(() => {
+        const root = document.documentElement
+        let lang, theme
+        try {
+          lang = localStorage.getItem('lang')
+          theme = localStorage.getItem('theme')
+        } catch {}
+        const want = lang || (/^de\b/i.test(navigator.language) ? 'de' : 'en')
+        if (want !== root.lang) location.replace(root.dataset.other + location.hash)
+        root.dataset.theme =
+          theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
+      })()
+    </script>
+    <script src="../site.js" defer></script>
+  </head>
+  <body>
+    <section class="hero">
+      <header class="top">
+        <a class="brand" href="index.html"
+          ><svg width="46" height="46" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(0 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(36 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(72 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(108 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(144 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(180 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(216 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(252 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(288 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(324 48 48)"
+            ></rect></svg
+          >Centigrad</a
+        ><a href="guide.html">Anleitung</a><a href="install.html">Installieren</a
+        ><a class="round lang" href="../index.html" hreflang="en" lang="en" aria-label="English"
+          >EN</a
+        ><button
+          type="button"
+          class="round"
+          id="theme"
+          aria-label="Zwischen hell und dunkel wechseln"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
+            />
+          </svg>
+        </button>
+      </header>
+      <span class="sun"></span>
+      <svg class="cloud" viewBox="0 0 220 190" aria-hidden="true">
+        <path
+          d="M58 112a40 40 0 0 1 3-80 54 54 0 0 1 102 14 34 34 0 0 1 2 66z"
+          fill="currentColor"
+        />
+        <path
+          class="rain"
+          d="M70 122l-10 30M104 128l-10 30M138 122l-10 30"
+          stroke="currentColor"
+          stroke-width="7"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </svg>
+      <div class="middle words">
+        <h1>Der Wetterbericht für dein Geld.</h1>
+        <p>
+          Centigrad ist ein Budgetplaner für deinen Rechner. Er zeigt dir heute, was in drei Wochen
+          oder in zwei Jahren noch da ist, und wann es eng wird.
+        </p>
+        <div class="actions">
+          <a class="button" href="install.html">Centigrad laden</a
+          ><a href="guide.html">So funktioniert es</a>
+        </div>
+      </div>
+      <div class="city" aria-hidden="true"></div>
+      <div class="ground"></div>
+      <input
+        class="drag"
+        type="range"
+        min="0"
+        max="363"
+        value="162"
+        aria-label="Der Tag, an dem du ein Handy für 999 € kaufst"
+      />
+      <p class="says" aria-live="polite">
+        <strong>Handy für 999 € am 28. Mai:</strong> Das passt. Du hast danach immer mehr als 450 €.
+      </p>
+    </section>
+    <main>
+      <!-- The film goes here, in place of the picture. Keep class="window" around it. -->
+      <section class="middle film">
+        <div class="window">
+          <img
+            class="only-day"
+            src="../assets/pictures/forecast-de-day.webp"
+            alt="Die Vorhersage in Centigrad: was an jedem der nächsten 14 Tage und in sechs Monaten da ist"
+            width="1280"
+            height="1010"
+            loading="eager"
+          />
+          <img
+            class="only-night"
+            src="../assets/pictures/forecast-de-night.webp"
+            alt="Die Vorhersage in Centigrad: was an jedem der nächsten 14 Tage und in sechs Monaten da ist"
+            width="1280"
+            height="1010"
+            loading="eager"
+          />
+        </div>
+      </section>
+      <section class="middle part">
+        <div>
+          <h2>Erst das iPhone, dann die PS5.</h2>
+          <p>
+            Trag ein, was du dir wünschst. Centigrad prüft jeden Monat des nächsten Jahres und legt
+            die Käufe so, dass du nie unter deine Grenze kommst.
+          </p>
+        </div>
+        <div class="window">
+          <img
+            class="only-day"
+            src="../assets/pictures/buys-de-day.webp"
+            alt="Die Seite Käufe: zwölf Monate, darunter die geplanten Käufe"
+            width="1280"
+            height="900"
+            loading="lazy"
+          />
+          <img
+            class="only-night"
+            src="../assets/pictures/buys-de-night.webp"
+            alt="Die Seite Käufe: zwölf Monate, darunter die geplanten Käufe"
+            width="1280"
+            height="900"
+            loading="lazy"
+          />
+        </div>
+      </section>
+      <section class="middle part turned">
+        <div>
+          <h2>Fünf Wege zum selben Kauf.</h2>
+          <p>
+            Warten, umplanen, später bezahlen, ans Ersparte gehen oder Dispo. Bei jedem Weg steht,
+            ab wann er geht und was er kostet.
+          </p>
+        </div>
+        <div class="window">
+          <img
+            class="only-day"
+            src="../assets/pictures/fits-de-day.webp"
+            alt="Eine Ausgabe eintragen: fünf Wege zum Kauf und eine Landschaft aus deinem Geld"
+            width="1280"
+            height="860"
+            loading="lazy"
+          />
+          <img
+            class="only-night"
+            src="../assets/pictures/fits-de-night.webp"
+            alt="Eine Ausgabe eintragen: fünf Wege zum Kauf und eine Landschaft aus deinem Geld"
+            width="1280"
+            height="860"
+            loading="lazy"
+          />
+        </div>
+      </section>
+      <section class="meadow">
+        <div class="middle">
+          <h2>Jedes Ziel hat sein eigenes Schwein.</h2>
+          <p>
+            Du fütterst sie mit dem, was im Monat übrig bleibt, und siehst, in welchem Monat sie
+            voll sind.
+          </p>
+          <div class="herd">
+            <div>
+              <div style="width: 220px">
+                <svg
+                  width="100%"
+                  style="display: block; overflow: visible"
+                  viewBox="0 0 240 211"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="116" cy="196" rx="95" ry="8" fill="#00000030"></ellipse>
+                  <g class="pig-coin">
+                    <g transform="translate(94 60) rotate(-12)">
+                      <circle r="17" fill="#ffb23a"></circle>
+                      <circle r="11.6" fill="#ffd27a"></circle>
+                      <path
+                        d="M0-5.8v11.6"
+                        stroke="#ffb23a"
+                        stroke-width="4.1"
+                        stroke-linecap="round"
+                      ></path>
+                    </g>
+                  </g>
+                  <path
+                    d="M34 116c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
+                    fill="none"
+                    stroke="#f57f98"
+                    stroke-width="5.5"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M76.622 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M76.622 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M133.664 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M133.664 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <clipPath id="L03R0">
+                    <ellipse cx="102" cy="122" rx="73" ry="56"></ellipse>
+                  </clipPath>
+                  <ellipse cx="102" cy="122" rx="73" ry="56" fill="#f57f98"></ellipse>
+                  <ellipse
+                    cx="98"
+                    cy="113.03999999999999"
+                    rx="75.92"
+                    ry="54.879999999999995"
+                    fill="#ff9eb1"
+                    clip-path="url(#L03R0)"
+                  ></ellipse>
+                  <path
+                    d="M51.53999999999999 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M51.53999999999999 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M108.582 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M108.582 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M49.440000000000005 102.96a58.400000000000006 44.800000000000004 0 0 1 30.66 -22.400000000000002"
+                    fill="none"
+                    stroke="#ffd3da"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  ></path>
+                  <rect
+                    x="78"
+                    y="69"
+                    width="32"
+                    height="5.5"
+                    rx="2.75"
+                    fill="#b8385c"
+                    transform="rotate(-5 94 71)"
+                  ></rect>
+                  <ellipse
+                    cx="153"
+                    cy="102"
+                    rx="46"
+                    ry="42"
+                    fill="#f57f98"
+                    clip-path="url(#L03R0)"
+                  ></ellipse>
+                  <g transform="translate(158 98)">
+                    <g transform="scale(-1 1) rotate(0 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#b8385c"
+                        opacity="0.5"
+                      ></path>
+                    </g>
+                    <g transform="scale(1 1) rotate(0 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#f57f98"
+                        opacity="1"
+                      ></path>
+                    </g>
+                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
+                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
+                    <g fill="#f57f98" opacity=".75">
+                      <ellipse cx="-27" cy="13" rx="8.5" ry="6"></ellipse>
+                      <ellipse cx="33" cy="13" rx="7" ry="6"></ellipse>
+                    </g>
+                    <ellipse cx="-14" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
+                    <circle cx="-12.3" cy="-8.5" r="2" fill="#fff"></circle>
+                    <ellipse cx="20" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
+                    <circle cx="21.7" cy="-8.5" r="2" fill="#fff"></circle>
+                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
+                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
+                    <g fill="#b8385c">
+                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                    </g>
+                    <path
+                      d="M-5 26.5h18q-2 9-9 9t-9-9z"
+                      fill="#b8385c"
+                      stroke="#b8385c"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    ></path>
+                  </g>
+                  <g transform="translate(158 98)">
+                    <path
+                      d="M-37-13C-39-44-18-56 3-56S44-42 41-13C28-21 13-24 2-24s-27 3-39 11z"
+                      fill="#4f74d9"
+                    ></path>
+                    <path
+                      d="M-18-27C-17-40-12-50-6-55M4-25V-56M25-25C24-40 18-50 12-55"
+                      stroke="#c3d7f7"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                      fill="none"
+                    ></path>
+                    <path
+                      d="M-36-12C-32 12-20 28-4 34"
+                      stroke="#2f3f9e"
+                      stroke-width="3"
+                      fill="none"
+                      opacity=".55"
+                    ></path>
+                  </g>
+                </svg>
+              </div>
+              Fahrrad
+            </div>
+            <div>
+              <div style="width: 180px">
+                <svg
+                  width="100%"
+                  style="display: block; overflow: visible"
+                  viewBox="0 0 240 211"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="112" cy="196" rx="74" ry="8" fill="#00000030"></ellipse>
+                  <g class="pig-coin">
+                    <g transform="translate(90 91) rotate(-12)">
+                      <circle r="17" fill="#ffb23a"></circle>
+                      <circle r="11.6" fill="#ffd27a"></circle>
+                      <path
+                        d="M0-5.8v11.6"
+                        stroke="#ffb23a"
+                        stroke-width="4.1"
+                        stroke-linecap="round"
+                      ></path>
+                    </g>
+                  </g>
+                  <path
+                    d="M51 126c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
+                    fill="none"
+                    stroke="#f57f98"
+                    stroke-width="5.5"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M81.628 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M81.628 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M122.83600000000001 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M122.83600000000001 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <clipPath id="L11R0">
+                    <ellipse cx="98" cy="132" rx="52" ry="35"></ellipse>
+                  </clipPath>
+                  <ellipse cx="98" cy="132" rx="52" ry="35" fill="#f57f98"></ellipse>
+                  <ellipse
+                    cx="94"
+                    cy="126.4"
+                    rx="54.08"
+                    ry="34.3"
+                    fill="#ff9eb1"
+                    clip-path="url(#L11R0)"
+                  ></ellipse>
+                  <path
+                    d="M61.46000000000001 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M61.46000000000001 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M102.668 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M102.668 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M60.56 120.1a41.6 28 0 0 1 21.84 -14"
+                    fill="none"
+                    stroke="#ffd3da"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  ></path>
+                  <rect
+                    x="74"
+                    y="100"
+                    width="32"
+                    height="5.5"
+                    rx="2.75"
+                    fill="#b8385c"
+                    transform="rotate(-5 90 102)"
+                  ></rect>
+                  <g transform="translate(150 104)">
+                    <g transform="scale(-1 1) rotate(8 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#b8385c"
+                        opacity="0.5"
+                      ></path>
+                    </g>
+                    <g transform="scale(1 1) rotate(8 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#f57f98"
+                        opacity="1"
+                      ></path>
+                    </g>
+                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
+                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
+                    <g fill="#fff">
+                      <ellipse cx="-14" cy="-6" rx="7" ry="8"></ellipse>
+                      <ellipse cx="20" cy="-6" rx="7" ry="8"></ellipse>
+                    </g>
+                    <g fill="#141d47">
+                      <circle cx="-15" cy="-9" r="4.2"></circle>
+                      <circle cx="19" cy="-9" r="4.2"></circle>
+                    </g>
+                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
+                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
+                    <g fill="#b8385c">
+                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                    </g>
+                    <path
+                      d="M-1 29h10"
+                      stroke-width="3"
+                      fill="none"
+                      stroke="#141d47"
+                      stroke-linecap="round"
+                    ></path>
+                  </g>
+                  <g transform="translate(150 104)">
+                    <path
+                      d="M-42-6l14-3M36-9l10 2M-3-6q5-5 10 0"
+                      stroke="#141d47"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                      fill="none"
+                    ></path>
+                    <rect x="-29" y="-15" width="27" height="20" rx="8" fill="#141d47"></rect>
+                    <rect x="6" y="-15" width="27" height="20" rx="8" fill="#141d47"></rect>
+                    <path
+                      d="M-23-9l6-2M12-9l6-2"
+                      stroke="#fff"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      opacity=".7"
+                    ></path>
+                  </g>
+                </svg>
+              </div>
+              Japan
+            </div>
+            <div>
+              <div style="width: 200px">
+                <svg
+                  width="100%"
+                  style="display: block; overflow: visible"
+                  viewBox="0 0 240 211"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="114" cy="196" rx="84" ry="8" fill="#00000030"></ellipse>
+                  <g class="pig-coin">
+                    <g transform="translate(92 76) rotate(-12)">
+                      <circle r="17" fill="#ffb23a"></circle>
+                      <circle r="11.6" fill="#ffd27a"></circle>
+                      <path
+                        d="M0-5.8v11.6"
+                        stroke="#ffb23a"
+                        stroke-width="4.1"
+                        stroke-linecap="round"
+                      ></path>
+                    </g>
+                  </g>
+                  <path
+                    d="M43 121c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
+                    fill="none"
+                    stroke="#f57f98"
+                    stroke-width="5.5"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M79.268 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M79.268 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M128.016 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M128.016 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <clipPath id="L22R0">
+                    <ellipse cx="100" cy="127" rx="62" ry="45"></ellipse>
+                  </clipPath>
+                  <ellipse cx="100" cy="127" rx="62" ry="45" fill="#f57f98"></ellipse>
+                  <ellipse
+                    cx="96"
+                    cy="119.8"
+                    rx="64.48"
+                    ry="44.1"
+                    fill="#ff9eb1"
+                    clip-path="url(#L22R0)"
+                  ></ellipse>
+                  <path
+                    d="M56.75999999999999 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M56.75999999999999 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M105.508 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M105.508 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M55.36 111.7a49.6 36 0 0 1 26.04 -18"
+                    fill="none"
+                    stroke="#ffd3da"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  ></path>
+                  <rect
+                    x="76"
+                    y="85"
+                    width="32"
+                    height="5.5"
+                    rx="2.75"
+                    fill="#b8385c"
+                    transform="rotate(-5 92 87)"
+                  ></rect>
+                  <ellipse
+                    cx="149"
+                    cy="104"
+                    rx="46"
+                    ry="42"
+                    fill="#f57f98"
+                    clip-path="url(#L22R0)"
+                  ></ellipse>
+                  <g transform="translate(154 100)">
+                    <g transform="scale(-1 1) rotate(0 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#b8385c"
+                        opacity="0.5"
+                      ></path>
+                    </g>
+                    <g transform="scale(1 1) rotate(0 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#f57f98"
+                        opacity="1"
+                      ></path>
+                    </g>
+                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
+                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
+                    <g fill="#f57f98" opacity=".75">
+                      <ellipse cx="-27" cy="13" rx="8.5" ry="6"></ellipse>
+                      <ellipse cx="33" cy="13" rx="7" ry="6"></ellipse>
+                    </g>
+                    <ellipse cx="-14" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
+                    <circle cx="-12.3" cy="-8.5" r="2" fill="#fff"></circle>
+                    <ellipse cx="20" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
+                    <circle cx="21.7" cy="-8.5" r="2" fill="#fff"></circle>
+                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
+                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
+                    <g fill="#b8385c">
+                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                    </g>
+                    <path
+                      d="M-4 27.5q8 6 16 0"
+                      stroke-width="3"
+                      fill="none"
+                      stroke="#141d47"
+                      stroke-linecap="round"
+                    ></path>
+                  </g>
+                  <g transform="translate(154 100)">
+                    <path
+                      d="M-42 0C-46-34-24-50 1-50S46-34 43 0"
+                      stroke="#141d47"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      fill="none"
+                    ></path>
+                    <rect x="-52" y="-12" width="17" height="28" rx="8" fill="#5f86e3"></rect>
+                    <rect x="35" y="-12" width="17" height="28" rx="8" fill="#5f86e3"></rect>
+                  </g>
+                </svg>
+              </div>
+              iPhone
+            </div>
+            <div>
+              <div style="width: 240px">
+                <svg
+                  width="100%"
+                  style="display: block; overflow: visible"
+                  viewBox="0 0 240 211"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="118" cy="196" rx="108" ry="8" fill="#00000030"></ellipse>
+                  <g class="pig-coin">
+                    <g transform="translate(96 35) rotate(-12)">
+                      <circle r="17" fill="#ffb23a"></circle>
+                      <circle r="11.6" fill="#ffd27a"></circle>
+                      <path
+                        d="M0-5.8v11.6"
+                        stroke="#ffb23a"
+                        stroke-width="4.1"
+                        stroke-linecap="round"
+                      ></path>
+                    </g>
+                  </g>
+                  <path
+                    d="M23 108c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
+                    fill="none"
+                    stroke="#f57f98"
+                    stroke-width="5.5"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M73.404 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M73.404 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M140.248 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#f57f98"
+                  ></path>
+                  <path
+                    d="M140.248 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <clipPath id="L34R0">
+                    <ellipse cx="104" cy="114" rx="86" ry="69"></ellipse>
+                  </clipPath>
+                  <ellipse cx="104" cy="114" rx="86" ry="69" fill="#f57f98"></ellipse>
+                  <ellipse
+                    cx="100"
+                    cy="102.96"
+                    rx="89.44"
+                    ry="67.62"
+                    fill="#ff9eb1"
+                    clip-path="url(#L34R0)"
+                  ></ellipse>
+                  <path
+                    d="M45.28 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M45.28 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M112.124 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#ff9eb1"
+                  ></path>
+                  <path
+                    d="M112.124 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
+                    fill="#b8385c"
+                    opacity=".55"
+                  ></path>
+                  <path
+                    d="M42.080000000000005 90.53999999999999a68.8 55.2 0 0 1 36.12 -27.6"
+                    fill="none"
+                    stroke="#ffd3da"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  ></path>
+                  <rect
+                    x="80"
+                    y="48"
+                    width="32"
+                    height="5.5"
+                    rx="2.75"
+                    fill="#b8385c"
+                    transform="rotate(-5 96 50)"
+                  ></rect>
+                  <ellipse
+                    cx="159"
+                    cy="100"
+                    rx="46"
+                    ry="42"
+                    fill="#f57f98"
+                    clip-path="url(#L34R0)"
+                  ></ellipse>
+                  <g transform="translate(164 96)">
+                    <g transform="scale(-1 1) rotate(-6 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#b8385c"
+                        opacity="0.5"
+                      ></path>
+                    </g>
+                    <g transform="scale(1 1) rotate(-6 24 -30)">
+                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
+                      <path
+                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
+                        fill="#f57f98"
+                        opacity="1"
+                      ></path>
+                    </g>
+                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
+                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
+                    <g fill="#f57f98" opacity=".75">
+                      <ellipse cx="-27" cy="13" rx="8.5" ry="6"></ellipse>
+                      <ellipse cx="33" cy="13" rx="7" ry="6"></ellipse>
+                    </g>
+                    <path
+                      d="M-21-4q6-8 12 0M15-4q6-8 12 0"
+                      stroke-width="4"
+                      fill="none"
+                      stroke="#141d47"
+                      stroke-linecap="round"
+                    ></path>
+                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
+                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
+                    <g fill="#b8385c">
+                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
+                    </g>
+                    <path
+                      d="M-5 26.5h18q-2 9-9 9t-9-9z"
+                      fill="#b8385c"
+                      stroke="#b8385c"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    ></path>
+                    <g transform="translate(2 -39) rotate(4)">
+                      <path
+                        d="M-20 4l-4-22 13 9L0-24 11-9l13-9-4 22q-20 5-40 0z"
+                        fill="#ffb23a"
+                        stroke="#ffb23a"
+                        stroke-width="3"
+                        stroke-linejoin="round"
+                      ></path>
+                      <circle cy="-7" r="3.5" fill="#4f74d9"></circle>
+                    </g>
+                  </g>
+                  <g transform="translate(164 96)">
+                    <path
+                      d="M34 22L12-92"
+                      stroke="#141d47"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    ></path>
+                    <path
+                      d="M-50-66A60 50 0 0 1 66-88C56-92 48-90 42-84 34-90 24-89 18-80 8-86-2-84-8-74-18-80-30-78-36-69-41-71-46-70-50-66z"
+                      fill="#ffb23a"
+                    ></path>
+                    <path
+                      d="M9-110C0-102-6-90-8-74M9-110C14-102 18-92 18-80M9-110c12 4 24 12 33 26"
+                      stroke="#e8701c"
+                      stroke-width="2"
+                      fill="none"
+                      opacity=".6"
+                    ></path>
+                  </g>
+                </svg>
+              </div>
+              Notgroschen
+            </div>
+          </div>
+        </div>
+        <svg class="hills" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 46C180 10 330 22 520 36s330 14 480-12v96H0z" />
+          <path d="M0 66C200 40 380 52 560 62s300 4 440-14v72H0z" />
+        </svg>
+      </section>
+      <section class="middle part">
+        <div>
+          <h2>Abos, die du nicht mehr brauchst.</h2>
+          <p>
+            Centigrad fragt, was du wirklich nutzt, rechnet die Frist aus und bringt dich zur
+            Kündigungsseite des Anbieters.
+          </p>
+        </div>
+        <div class="window">
+          <img
+            class="only-day"
+            src="../assets/pictures/cancel-de-day.webp"
+            alt="Die Seite Abos mit geöffneter Hilfe zum Kündigen"
+            width="1280"
+            height="860"
+            loading="lazy"
+          />
+          <img
+            class="only-night"
+            src="../assets/pictures/cancel-de-night.webp"
+            alt="Die Seite Abos mit geöffneter Hilfe zum Kündigen"
+            width="1280"
+            height="860"
+            loading="lazy"
+          />
+        </div>
+      </section>
+      <section class="middle facts">
+        <h2>Rechnet mit, woran du nicht denkst.</h2>
+        <div>
+          <div>
+            <h3>Zahltag am Wochenende</h3>
+            <p>Das Gehalt kommt dann früher, die Feiertage deines Landes zählen mit.</p>
+          </div>
+          <div>
+            <h3>PayPal, Klarna, Kredite</h3>
+            <p>
+              Was du heute kaufst und erst in 30 oder 84 Tagen bezahlst, steht schon in der
+              Vorhersage.
+            </p>
+          </div>
+          <div>
+            <h3>Planspiele</h3>
+            <p>
+              Neues Auto, weniger Gehalt, anderer Job: ausprobieren, ohne an deinen Zahlen etwas zu
+              ändern.
+            </p>
+          </div>
+          <div>
+            <h3>Budgets</h3>
+            <p>
+              Für den Einkauf, den Bus oder die Freizeit. Was übrig bleibt, geht in den nächsten
+              Monat oder ins Schwein.
+            </p>
+          </div>
+          <div>
+            <h3>Kontoauszüge</h3>
+            <p>Als Datei aus dem Onlinebanking einlesen. Was schon da ist, kommt nicht doppelt.</p>
+          </div>
+          <div>
+            <h3>Deutsch und Englisch</h3>
+            <p>In Euro oder Dollar, hell oder dunkel.</p>
+          </div>
+        </div>
+      </section>
+      <section class="private">
+        <div class="middle">
+          <h2>Deine Zahlen bleiben auf deinem Rechner.</h2>
+          <ul>
+            <li>Kein Konto, keine Anmeldung, kein Server.</li>
+            <li>
+              Alles liegt in einer Datei, die dir gehört. Du kannst sie sichern und mitnehmen.
+            </li>
+            <li>Mehrere Rechner gleichen sich über einen Ordner ab, den du selbst aussuchst.</li>
+            <li>
+              AI ist aus, bis du sie einschaltest. Du wählst, welche: Claude, GPT oder ein Modell
+              auf deinem Rechner.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="middle get" id="download">
+        <h2>Centigrad laden</h2>
+        <div class="systems">
+          <div>
+            <h3>Mac</h3>
+            <p>Mit Apple-Chip</p>
+            <a class="button" href="https://github.com/gisu/centigrad/releases/latest"
+              >Für den Mac laden</a
+            >
+          </div>
+          <div>
+            <h3>Windows</h3>
+            <p>Noch nicht verfügbar</p>
+            <span class="button off">Bald</span>
+          </div>
+          <div>
+            <h3>Linux</h3>
+            <p>Noch nicht verfügbar</p>
+            <span class="button off">Bald</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="middle">
+      <div class="foot">
+        <span
+          ><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(0 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(36 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(72 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(108 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(144 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(180 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(216 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(252 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(288 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(324 48 48)"
+            ></rect></svg
+          >Centigrad von Gisu – Sascha Fuchs</span
+        ><a href="guide.html">Anleitung</a><a href="install.html">Installieren</a
+        ><a href="https://github.com/gisu/centigrad/releases">Was ist neu</a
+        ><a href="https://github.com/gisu/centigrad">GitHub</a>
+      </div>
+      <p class="small">Alle Bilder zeigen erfundene Zahlen. Produktnamen gehören ihren Inhabern.</p>
+    </footer>
+  </body>
+</html>

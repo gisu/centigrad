@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-other="de/index.html">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,12 @@
       name="description"
       content="Centigrad is a free budget planner for your computer. It shows today what will be left in three weeks or in two years, and when money gets tight."
     />
+    <link rel="canonical" href="https://gisu.github.io/centigrad/" />
+    <link rel="alternate" hreflang="en" href="https://gisu.github.io/centigrad/" />
+    <link rel="alternate" hreflang="de" href="https://gisu.github.io/centigrad/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://gisu.github.io/centigrad/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Centigrad: the weather forecast for your money" />
     <meta
       property="og:description"
@@ -26,13 +31,17 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script>
-      // Before anything is drawn, so the page never flashes in the wrong colors.
+      // Before anything is drawn: the language you chose, or else the one of your browser, and light or dark.
       ;(() => {
-        let theme
+        const root = document.documentElement
+        let lang, theme
         try {
+          lang = localStorage.getItem('lang')
           theme = localStorage.getItem('theme')
         } catch {}
-        document.documentElement.dataset.theme =
+        const want = lang || (/^de\b/i.test(navigator.language) ? 'de' : 'en')
+        if (want !== root.lang) location.replace(root.dataset.other + location.hash)
+        root.dataset.theme =
           theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
       })()
     </script>
@@ -136,22 +145,10 @@
             ></rect></svg
           >Centigrad</a
         ><a href="guide.html">Guide</a><a href="install.html">Install</a
+        ><a class="round lang" href="de/index.html" hreflang="de" lang="de" aria-label="Deutsch"
+          >DE</a
         ><button type="button" class="round" id="theme" aria-label="Switch between light and dark">
           <svg
-            class="only-day"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg
-          ><svg
-            class="only-night"
             width="20"
             height="20"
             viewBox="0 0 24 24"
@@ -214,18 +211,18 @@
         <div class="window">
           <img
             class="only-day"
-            src="assets/pictures/forecast-day.webp"
+            src="assets/pictures/forecast-en-day.webp"
             alt="The forecast in Centigrad: what is left on each of the next 14 days and in six months"
-            width="2048"
-            height="1616"
+            width="1280"
+            height="1010"
             loading="eager"
           />
           <img
             class="only-night"
-            src="assets/pictures/forecast-night.webp"
+            src="assets/pictures/forecast-en-night.webp"
             alt="The forecast in Centigrad: what is left on each of the next 14 days and in six months"
-            width="2048"
-            height="1616"
+            width="1280"
+            height="1010"
             loading="eager"
           />
         </div>
@@ -241,18 +238,18 @@
         <div class="window">
           <img
             class="only-day"
-            src="assets/pictures/buys-day.webp"
+            src="assets/pictures/buys-en-day.webp"
             alt="The purchases page: twelve months with the planned purchases below"
-            width="2048"
-            height="1440"
+            width="1280"
+            height="900"
             loading="lazy"
           />
           <img
             class="only-night"
-            src="assets/pictures/buys-night.webp"
+            src="assets/pictures/buys-en-night.webp"
             alt="The purchases page: twelve months with the planned purchases below"
-            width="2048"
-            height="1440"
+            width="1280"
+            height="900"
             loading="lazy"
           />
         </div>
@@ -268,18 +265,18 @@
         <div class="window">
           <img
             class="only-day"
-            src="assets/pictures/fits-day.webp"
+            src="assets/pictures/fits-en-day.webp"
             alt="Adding an expense: five ways to buy it and a landscape of your money"
-            width="2048"
-            height="1376"
+            width="1280"
+            height="860"
             loading="lazy"
           />
           <img
             class="only-night"
-            src="assets/pictures/fits-night.webp"
+            src="assets/pictures/fits-en-night.webp"
             alt="Adding an expense: five ways to buy it and a landscape of your money"
-            width="2048"
-            height="1376"
+            width="1280"
+            height="860"
             loading="lazy"
           />
         </div>
@@ -963,18 +960,18 @@
         <div class="window">
           <img
             class="only-day"
-            src="assets/pictures/cancel-day.webp"
+            src="assets/pictures/cancel-en-day.webp"
             alt="The subscriptions page with the help for cancelling opened"
-            width="2048"
-            height="1376"
+            width="1280"
+            height="860"
             loading="lazy"
           />
           <img
             class="only-night"
-            src="assets/pictures/cancel-night.webp"
+            src="assets/pictures/cancel-en-night.webp"
             alt="The subscriptions page with the help for cancelling opened"
-            width="2048"
-            height="1376"
+            width="1280"
+            height="860"
             loading="lazy"
           />
         </div>
@@ -1009,7 +1006,7 @@
           </div>
           <div>
             <h3>English and German</h3>
-            <p>In euros or dollars, or both side by side. Light or dark.</p>
+            <p>In euros or dollars. Light or dark.</p>
           </div>
         </div>
       </section>

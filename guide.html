@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Centigrad works</title>
+    <meta
+      name="description"
+      content="A guide to Centigrad with pictures: the forecast, purchases, subscriptions, savings goals, what-if plans and bank statements."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="How Centigrad works" />
+    <meta
+      property="og:description"
+      content="A guide to Centigrad with pictures: the forecast, purchases, subscriptions, savings goals, what-if plans and bank statements."
+    />
+    <meta property="og:image" content="https://gisu.github.io/centigrad/assets/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Before anything is drawn, so the page never flashes in the wrong colors.
+      ;(() => {
+        let theme
+        try {
+          theme = localStorage.getItem('theme')
+        } catch {}
+        document.documentElement.dataset.theme =
+          theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
+      })()
+    </script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header class="top plain">
+      <a class="brand" href="index.html"
+        ><svg width="46" height="46" viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(0 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(36 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(72 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(108 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(144 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(180 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="#ffb23a"
+            transform="rotate(216 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="var(--ray)"
+            transform="rotate(252 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="var(--ray)"
+            transform="rotate(288 48 48)"
+          ></rect>
+          <rect
+            x="41.5"
+            y="5"
+            width="13"
+            height="16"
+            rx="4.2"
+            fill="var(--ray)"
+            transform="rotate(324 48 48)"
+          ></rect></svg
+        >Centigrad</a
+      ><a href="guide.html" aria-current="page">Guide</a><a href="install.html">Install</a
+      ><button type="button" class="round" id="theme" aria-label="Switch between light and dark">
+        <svg
+          class="only-day"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg
+        ><svg
+          class="only-night"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
+          />
+        </svg>
+      </button>
+    </header>
+    <main class="middle page">
+      <h1>How Centigrad works</h1>
+      <p class="intro">Enter once what comes and goes regularly. The app works out the rest.</p>
+      <div class="guide">
+        <nav aria-label="Contents">
+          <a href="#first-start">The first start</a><a href="#forecast">Reading the forecast</a
+          ><a href="#add">Adding expenses and income</a
+          ><a href="#purchases">Planning several purchases</a
+          ><a href="#payments">All payments in one place</a
+          ><a href="#subscriptions">Checking and cancelling subscriptions</a
+          ><a href="#month">Sharing out the month</a><a href="#week">Settling the week</a
+          ><a href="#savings">Feeding your savings goals</a
+          ><a href="#what-if">Trying out what would happen</a
+          ><a href="#statements">Loading bank statements</a
+          ><a href="#more">AI, several computers, backup</a>
+        </nav>
+        <div>
+          <section class="chapter" id="first-start">
+            <h2>The first start</h2>
+            <p>
+              Look at the examples first, or begin with your own numbers right away. You set
+              language, country and currency at the beginning. The country decides on the public
+              holidays, the currency has nothing to do with it.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/start-day.webp"
+                alt="The first page of the app"
+                width="2048"
+                height="1280"
+                loading="eager"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/start-night.webp"
+                alt="The first page of the app"
+                width="2048"
+                height="1280"
+                loading="eager"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="forecast">
+            <h2>Reading the forecast</h2>
+            <p>
+              At the top you see when money is lowest. Every bar is a day, and its height is the
+              money you have that day. <strong>Full bars</strong> are days with a payment. You
+              choose how far ahead the second figure looks.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/forecast-day.webp"
+                alt="The forecast for the next 14 days"
+                width="2048"
+                height="1616"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/forecast-night.webp"
+                alt="The forecast for the next 14 days"
+                width="2048"
+                height="1616"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="add">
+            <h2>Adding expenses and income</h2>
+            <p>
+              The button “Add an expense” in the menu opens the form. Pick the kind first: expense,
+              subscription, budget, income, transfer or loan.
+            </p>
+            <ul>
+              <li>
+                For a <strong>single expense</strong> you see right away on which days it fits.
+              </li>
+              <li>
+                A <strong>budget</strong> is an amount you set aside, such as for groceries on
+                Saturday.
+              </li>
+              <li>
+                Under <strong>“Your limits”</strong> you set what always has to stay in the account.
+              </li>
+            </ul>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/fits-day.webp"
+                alt="The form with five ways to buy a phone"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/fits-night.webp"
+                alt="The form with five ways to buy a phone"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="purchases">
+            <h2>Planning several purchases</h2>
+            <p>
+              What is at the top matters most to you. Click a field to put a purchase into that
+              month, or let the app find the best order.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/buys-day.webp"
+                alt="Three purchases spread over twelve months"
+                width="2048"
+                height="1440"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/buys-night.webp"
+                alt="Three purchases spread over twelve months"
+                width="2048"
+                height="1440"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="payments">
+            <h2>All payments in one place</h2>
+            <p>
+              Everything still to come is here. You can change, freeze or delete each payment. What
+              is frozen does not count, but it stays in the list.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/payments-day.webp"
+                alt="The list of payments to come"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/payments-night.webp"
+                alt="The list of payments to come"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="subscriptions">
+            <h2>Checking and cancelling subscriptions</h2>
+            <p>
+              Tell the app how often you use something. Behind “Cancel?” you find the last day to
+              cancel and the link to the provider.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/cancel-day.webp"
+                alt="The help for cancelling a subscription"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/cancel-night.webp"
+                alt="The help for cancelling a subscription"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="month">
+            <h2>Sharing out the month</h2>
+            <p>
+              Every block is a fixed amount. What is left goes to your savings goals, or stays in
+              the account as a reserve.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/month-day.webp"
+                alt="A month as a wall of blocks"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/month-night.webp"
+                alt="A month as a wall of blocks"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="week">
+            <h2>Settling the week</h2>
+            <p>
+              After shopping you enter what it really cost, with receipts if you like. What is left
+              of the budget goes into a pig or on to the next month.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/settle-day.webp"
+                alt="Settling the weekend groceries"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/settle-night.webp"
+                alt="Settling the weekend groceries"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="savings">
+            <h2>Feeding your savings goals</h2>
+            <p>
+              With plus and minus you set what goes in each month. You can feed them free blocks on
+              top.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/goals-day.webp"
+                alt="Four savings goals, each with its own pig"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/goals-night.webp"
+                alt="Four savings goals, each with its own pig"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="what-if">
+            <h2>Trying out what would happen</h2>
+            <p>
+              A what-if plan changes none of your numbers. Put a situation together and see how the
+              next years shift.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/scenarios-day.webp"
+                alt="A what-if plan for three weeks in Japan"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/scenarios-night.webp"
+                alt="A what-if plan for three weeks in Japan"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="statements">
+            <h2>Loading bank statements</h2>
+            <p>
+              Drop in the file from your online banking. Centigrad matches the bookings and leaves
+              out what it knows already.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/import-day.webp"
+                alt="The page for loading a bank statement"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/import-night.webp"
+                alt="The page for loading a bank statement"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+          <section class="chapter" id="more">
+            <h2>AI, several computers, backup</h2>
+            <p>
+              All of this is up to you, and all of it is in the settings. AI needs a key of your own
+              or a model on your computer. For several computers you choose a folder that your cloud
+              keeps in sync.
+            </p>
+            <div class="window">
+              <img
+                class="only-day"
+                src="assets/pictures/settings-day.webp"
+                alt="The settings for AI, sync and your data"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+              <img
+                class="only-night"
+                src="assets/pictures/settings-night.webp"
+                alt="The settings for AI, sync and your data"
+                width="2048"
+                height="1376"
+                loading="lazy"
+              />
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="middle">
+      <div class="foot">
+        <span
+          ><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(0 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(36 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(72 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(108 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(144 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(180 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="#ffb23a"
+              transform="rotate(216 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(252 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(288 48 48)"
+            ></rect>
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(324 48 48)"
+            ></rect></svg
+          >Centigrad by Gisu – Sascha Fuchs</span
+        ><a href="guide.html">Guide</a><a href="install.html">Install</a
+        ><a href="https://github.com/gisu/centigrad/releases">What’s new</a
+        ><a href="https://github.com/gisu/centigrad">GitHub</a>
+      </div>
+      <p class="small">All pictures show made-up numbers. Product names belong to their owners.</p>
+    </footer>
+  </body>
+</html>

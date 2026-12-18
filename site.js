@@ -97,7 +97,18 @@ if (hero) {
   })
 
   const city = hero.querySelector('.city')
-  city.innerHTML = '<span><i></i><i></i></span>'.repeat(52)
+  // One column a week, one block for every 250 € left. On the first drawing they fall in one after another.
+  city.innerHTML = '<span><b></b></span>'.repeat(52)
+  let first = true
+  const blocks = (box, n, week) => {
+    while (box.querySelectorAll(':scope > i').length > n)
+      box.querySelector(':scope > i:last-of-type').remove()
+    for (let k = box.querySelectorAll(':scope > i').length; k < n; k++) {
+      const block = document.createElement('i')
+      block.style.animationDelay = first ? `${(0.3 + week * 0.025 + k * 0.03).toFixed(2)}s` : '0s'
+      box.append(block)
+    }
+  }
   const says = hero.querySelector('.says')
   const drag = hero.querySelector('.drag')
 
@@ -110,10 +121,12 @@ if (hero) {
     hero.classList.toggle('debt', low < 0)
     ;[...city.children].forEach((column, week) => {
       const x = Math.min(...line.slice(week * 7, week * 7 + 7))
-      column.style.setProperty('--up', Math.max(0, Math.min(19, Math.ceil(x / BLOCK))))
-      column.style.setProperty('--down', x < 0 ? Math.min(3, Math.ceil(-x / BLOCK)) : 0)
+      blocks(column, Math.max(0, Math.min(19, Math.ceil(x / BLOCK))), week)
+      blocks(column.querySelector('b'), x < 0 ? Math.min(3, Math.ceil(-x / BLOCK)) : 0, week)
       column.style.setProperty('--heat', `var(--z${heat(x)})`)
     })
+    first = false
+    hero.style.setProperty('--pos', (day / Number(drag.max)).toFixed(4))
     const enough = euro(Math.floor((low - 1) / 50) * 50)
     const text = de
       ? low >= FLOOR
@@ -135,6 +148,22 @@ if (hero) {
   drag.addEventListener('input', show)
   show()
 }
+
+// Below the fold, the motion starts when it comes into view.
+const waking = document.querySelectorAll('.wake')
+if (waking.length && 'IntersectionObserver' in window) {
+  const wake = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        e.target.classList.add('on')
+        wake.unobserve(e.target)
+      }
+    },
+    { rootMargin: '0px 0px -15%' },
+  )
+  waking.forEach((w) => wake.observe(w))
+} else waking.forEach((w) => w.classList.add('on'))
 
 // Install: one system at a time, the one of this computer first.
 const tabs = [...document.querySelectorAll('[role=tab]')]

@@ -333,23 +333,6 @@ a.button:hover {
   flex-direction: column;
   justify-content: flex-end;
 }
-.city i {
-  height: calc(var(--size) * var(--up));
-  background: var(--heat);
-  -webkit-mask: var(--stone) left bottom / 100% var(--size) repeat-y;
-  mask: var(--stone) left bottom / 100% var(--size) repeat-y;
-  transition:
-    height 0.5s var(--glide),
-    background 0.4s;
-}
-.city i + i {
-  position: absolute;
-  inset: 100% 0 auto;
-  height: calc(var(--size) * var(--down));
-  background: var(--debt);
-  -webkit-mask-position: left top;
-  mask-position: left top;
-}
 .ground {
   position: absolute;
   z-index: 1;
@@ -1242,5 +1225,439 @@ code {
   ::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* The start page after the approved board D: more motion in the sky, tags on strings and money in blocks. */
+:root {
+  --deep: #141d47;
+  --string: #9fb2d4;
+}
+:root[data-theme='night'] {
+  --deep: #070b21;
+  --string: #5a6aa8;
+}
+.hero .brand svg {
+  animation: spin 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+.hero .brand:hover svg {
+  animation: spin 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes spin {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+.words h1 {
+  letter-spacing: -0.035em;
+}
+.words h1 > span {
+  display: block;
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.words h1 > span + span {
+  animation-delay: 0.15s;
+}
+.words h1 + p,
+.actions {
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.sun {
+  background: none;
+  animation: sunup 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+@keyframes sunup {
+  from {
+    transform: translateY(140px);
+    opacity: 0;
+  }
+}
+.sun > .rays {
+  position: absolute;
+  inset: -36.67%;
+  animation: turn 40s linear infinite;
+}
+.sun > .rays > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sun > .disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  animation: glow 4s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    transform: scale(1.04);
+  }
+}
+.drift {
+  position: absolute;
+  z-index: 0;
+  top: 210px;
+  left: 0;
+  width: 180px;
+  color: var(--cloud-small);
+  opacity: 0.55;
+  animation: drift 70s linear infinite;
+}
+:root {
+  --cloud-small: #fff;
+}
+:root[data-theme='night'] {
+  --cloud-small: #a99ac4;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-25vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+.city {
+  align-items: end;
+  column-gap: 3px;
+  padding: 0 2px;
+}
+.city > span {
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 3px;
+}
+.city i {
+  display: block;
+  flex: none;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--heat);
+  transition: background 0.4s;
+  animation: stack 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.city b {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 3px;
+}
+.city b i {
+  background: var(--debt);
+}
+@keyframes stack {
+  from {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+.drag {
+  animation: nudge 1.4s ease-in-out 2.2s 2;
+}
+@keyframes nudge {
+  30% {
+    transform: translateX(-14px);
+  }
+  65% {
+    transform: translateX(14px);
+  }
+}
+.ping {
+  position: absolute;
+  z-index: 3;
+  bottom: 76px;
+  left: calc((100% - 60px) * var(--pos, 0.446));
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--sun);
+  border-radius: 30px;
+  opacity: 0;
+  pointer-events: none;
+  animation: ping 2.2s ease-out 3s 3;
+}
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.film {
+  padding-top: 90px;
+  padding-bottom: 40px;
+}
+.film > .window {
+  rotate: -1deg;
+  transition:
+    rotate 0.4s var(--glide),
+    scale 0.4s var(--glide);
+}
+.film > .window:hover {
+  rotate: 0deg;
+  scale: 1.01;
+}
+.wishes {
+  padding-top: 80px;
+  padding-bottom: 20px;
+}
+.wishes h2,
+.blocks h2 {
+  font-weight: 800;
+}
+.hang {
+  transform-origin: 50% 0;
+  animation: swing 3.4s ease-in-out infinite;
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+.stamp {
+  animation: slam 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes slam {
+  from {
+    transform: scale(2.4) rotate(-2deg);
+    opacity: 0;
+  }
+}
+.tile {
+  transition: transform 0.25s ease;
+}
+.tile:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+}
+.drops i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #86abe9;
+  animation: drip 1.6s linear infinite;
+}
+@keyframes drip {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+}
+.growbar {
+  transform-origin: 50% 100%;
+  animation: grow 2.8s ease-in-out infinite alternate;
+}
+.growneg {
+  transform-origin: 50% 0;
+  animation: grow 2.8s ease-in-out infinite alternate;
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0.15);
+  }
+}
+.card {
+  animation: cardout 4s ease-in-out infinite;
+}
+@keyframes cardout {
+  0%,
+  35% {
+    transform: translateX(0) rotate(0);
+  }
+  55%,
+  85% {
+    transform: translateX(150px) rotate(8deg);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.gek {
+  animation: gek 4s ease-in-out infinite;
+}
+@keyframes gek {
+  0%,
+  48% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  58%,
+  85% {
+    transform: scale(1) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.sweep {
+  animation: sweep 3s ease-in-out infinite alternate;
+}
+@keyframes sweep {
+  from {
+    width: 0;
+  }
+}
+.knob {
+  animation: knob 3s ease-in-out infinite;
+}
+@keyframes knob {
+  0%,
+  40% {
+    transform: translateX(0);
+  }
+  55%,
+  100% {
+    transform: translateX(30px);
+  }
+}
+.track {
+  animation: track 3s ease-in-out infinite;
+}
+@keyframes track {
+  0%,
+  40% {
+    background: #c5d3e8;
+  }
+  55%,
+  100% {
+    background: #3446a8;
+  }
+}
+.coin {
+  animation: coin 2s ease-in infinite;
+}
+@keyframes coin {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+.wob {
+  transform-origin: 50% 100%;
+  animation: wob 2s ease-in-out infinite;
+}
+@keyframes wob {
+  0%,
+  65%,
+  100% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.08, 0.94);
+  }
+  85% {
+    transform: scale(0.97, 1.04);
+  }
+}
+/* Like the board: nothing that swings or slides makes the page wider. */
+main {
+  overflow-x: clip;
+}
+/* The board's sections set their own line heights and line breaks. */
+.wishes,
+.blocks,
+.last {
+  line-height: normal;
+}
+.wishes h2,
+.blocks h2,
+.last h2 {
+  text-wrap: wrap;
+}
+.last a[href$='/issues'] {
+  text-decoration: none;
+}
+.last a[href$='/issues']:hover {
+  text-decoration: underline;
+}
+/* What waits below the fold starts when it comes into view. */
+.wake:not(.on) *,
+.wake:not(.on) {
+  animation-play-state: paused !important;
+}
+@media (max-width: 900px) {
+  .sun > .rays {
+    inset: -36.67%;
+  }
+  .city {
+    column-gap: 2px;
+  }
+  .city i {
+    height: 9px;
+    border-radius: 3px;
+  }
+  .ping {
+    bottom: 76px;
+  }
+  .film,
+  .wishes {
+    padding-inline: 40px;
+  }
+  .tagrow {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 30px !important;
+  }
+  .tagrow > * {
+    flex-basis: auto !important;
+  }
+  .tags {
+    flex: 0 0 auto !important;
+    zoom: 0.5;
+  }
+}
+@media (max-width: 860px) {
+  .raindeco {
+    display: none;
+  }
+  .bento {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: minmax(300px, auto) !important;
+  }
+  .bento > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  .pigtile {
+    min-height: 520px;
+  }
+  .latertile {
+    min-height: 420px;
   }
 }

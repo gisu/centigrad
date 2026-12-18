@@ -172,7 +172,107 @@
           </svg>
         </button>
       </header>
-      <span class="sun"></span>
+      <div class="sun" aria-hidden="true">
+        <span class="rays"
+          ><svg width="260" height="260" viewBox="0 0 96 96" aria-hidden="true">
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--sun)"
+              transform="rotate(0 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--sun)"
+              transform="rotate(36 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--sun)"
+              transform="rotate(72 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--sun)"
+              transform="rotate(108 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--sun)"
+              transform="rotate(144 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--sun)"
+              transform="rotate(180 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--sun)"
+              transform="rotate(216 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(252 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(288 48 48)"
+            />
+            <rect
+              x="41.5"
+              y="5"
+              width="13"
+              height="16"
+              rx="4.2"
+              fill="var(--ray)"
+              transform="rotate(324 48 48)"
+            /></svg></span
+        ><span class="disc"></span>
+      </div>
+      <svg class="drift" viewBox="0 0 220 120" aria-hidden="true">
+        <path
+          d="M58 112a40 40 0 0 1 3-80 54 54 0 0 1 102 14 34 34 0 0 1 2 66z"
+          fill="currentColor"
+        />
+      </svg>
       <svg class="cloud" viewBox="0 0 220 190" aria-hidden="true">
         <path
           d="M58 112a40 40 0 0 1 3-80 54 54 0 0 1 102 14 34 34 0 0 1 2 66z"
@@ -188,7 +288,7 @@
         />
       </svg>
       <div class="middle words">
-        <h1>The weather forecast for your money.</h1>
+        <h1><span>The weather forecast</span> <span>for your money.</span></h1>
         <p>
           Centigrad is a budget planner for your computer. It shows you today what will be left in
           three weeks or in two years, and when money gets tight.
@@ -200,6 +300,7 @@
       </div>
       <div class="city" aria-hidden="true"></div>
       <div class="ground"></div>
+      <span class="ping" aria-hidden="true"></span>
       <input
         class="drag"
         type="range"
@@ -213,7 +314,6 @@
       </p>
     </section>
     <main>
-      <!-- The film, English or German, in the window where the picture was. -->
       <section class="middle film">
         <div class="window">
           <video
@@ -228,932 +328,1204 @@
           ></video>
         </div>
       </section>
-      <section class="middle part">
-        <div>
-          <h2>First the iPhone, then the PS5.</h2>
-          <p>
-            Enter what you wish for. Centigrad looks at every month of the coming year and places
-            the purchases so that you never drop below your limit.
-          </p>
-        </div>
-        <div class="window">
-          <img
-            class="only-day"
-            src="assets/pictures/buys-en-day.webp"
-            alt="The purchases page: twelve months with the planned purchases below"
-            width="1280"
-            height="900"
-            loading="lazy"
-          />
-          <img
-            class="only-night"
-            src="assets/pictures/buys-en-night.webp"
-            alt="The purchases page: twelve months with the planned purchases below"
-            width="1280"
-            height="900"
-            loading="lazy"
-          />
-        </div>
-      </section>
-      <section class="middle part turned">
-        <div>
-          <h2>Five ways to the same purchase.</h2>
-          <p>
-            Wait, rearrange, pay later, use your savings or the overdraft. For each one you see from
-            when it works and what it costs.
-          </p>
-        </div>
-        <div class="window">
-          <img
-            class="only-day"
-            src="assets/pictures/fits-en-day.webp"
-            alt="Adding an expense: five ways to buy it and a landscape of your money"
-            width="1280"
-            height="860"
-            loading="lazy"
-          />
-          <img
-            class="only-night"
-            src="assets/pictures/fits-en-night.webp"
-            alt="Adding an expense: five ways to buy it and a landscape of your money"
-            width="1280"
-            height="860"
-            loading="lazy"
-          />
-        </div>
-      </section>
-      <section class="meadow">
-        <div class="middle">
-          <h2>Every goal has its own pig.</h2>
-          <p>
-            You feed them with what is left at the end of the month, and you see the month in which
-            they are full.
-          </p>
-          <div class="herd">
-            <div>
-              <div style="width: 220px">
-                <svg
-                  width="100%"
-                  style="display: block; overflow: visible"
-                  viewBox="0 0 240 211"
-                  aria-hidden="true"
-                >
-                  <ellipse cx="116" cy="196" rx="95" ry="8" fill="#00000030"></ellipse>
-                  <g class="pig-coin">
-                    <g transform="translate(94 60) rotate(-12)">
-                      <circle r="17" fill="#ffb23a"></circle>
-                      <circle r="11.6" fill="#ffd27a"></circle>
-                      <path
-                        d="M0-5.8v11.6"
-                        stroke="#ffb23a"
-                        stroke-width="4.1"
-                        stroke-linecap="round"
-                      ></path>
-                    </g>
-                  </g>
-                  <path
-                    d="M34 116c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
-                    fill="none"
-                    stroke="#f57f98"
-                    stroke-width="5.5"
-                    stroke-linecap="round"
-                  ></path>
-                  <path
-                    d="M76.622 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M76.622 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M133.664 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M133.664 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <clipPath id="L03R0">
-                    <ellipse cx="102" cy="122" rx="73" ry="56"></ellipse>
-                  </clipPath>
-                  <ellipse cx="102" cy="122" rx="73" ry="56" fill="#f57f98"></ellipse>
-                  <ellipse
-                    cx="98"
-                    cy="113.03999999999999"
-                    rx="75.92"
-                    ry="54.879999999999995"
-                    fill="#ff9eb1"
-                    clip-path="url(#L03R0)"
-                  ></ellipse>
-                  <path
-                    d="M51.53999999999999 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M51.53999999999999 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M108.582 122h21V191a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M108.582 188h21v3a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M49.440000000000005 102.96a58.400000000000006 44.800000000000004 0 0 1 30.66 -22.400000000000002"
-                    fill="none"
-                    stroke="#ffd3da"
-                    stroke-width="6"
-                    stroke-linecap="round"
-                  ></path>
-                  <rect
-                    x="78"
-                    y="69"
-                    width="32"
-                    height="5.5"
-                    rx="2.75"
-                    fill="#b8385c"
-                    transform="rotate(-5 94 71)"
-                  ></rect>
-                  <ellipse
-                    cx="153"
-                    cy="102"
-                    rx="46"
-                    ry="42"
-                    fill="#f57f98"
-                    clip-path="url(#L03R0)"
-                  ></ellipse>
-                  <g transform="translate(158 98)">
-                    <g transform="scale(-1 1) rotate(0 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#b8385c"
-                        opacity="0.5"
-                      ></path>
-                    </g>
-                    <g transform="scale(1 1) rotate(0 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#f57f98"
-                        opacity="1"
-                      ></path>
-                    </g>
-                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
-                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
-                    <g fill="#f57f98" opacity=".75">
-                      <ellipse cx="-27" cy="13" rx="8.5" ry="6"></ellipse>
-                      <ellipse cx="33" cy="13" rx="7" ry="6"></ellipse>
-                    </g>
-                    <ellipse cx="-14" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
-                    <circle cx="-12.3" cy="-8.5" r="2" fill="#fff"></circle>
-                    <ellipse cx="20" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
-                    <circle cx="21.7" cy="-8.5" r="2" fill="#fff"></circle>
-                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
-                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
-                    <g fill="#b8385c">
-                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                    </g>
-                    <path
-                      d="M-5 26.5h18q-2 9-9 9t-9-9z"
-                      fill="#b8385c"
-                      stroke="#b8385c"
-                      stroke-width="2"
-                      stroke-linejoin="round"
-                    ></path>
-                  </g>
-                  <g transform="translate(158 98)">
-                    <path
-                      d="M-37-13C-39-44-18-56 3-56S44-42 41-13C28-21 13-24 2-24s-27 3-39 11z"
-                      fill="#4f74d9"
-                    ></path>
-                    <path
-                      d="M-18-27C-17-40-12-50-6-55M4-25V-56M25-25C24-40 18-50 12-55"
-                      stroke="#c3d7f7"
-                      stroke-width="4"
-                      stroke-linecap="round"
-                      fill="none"
-                    ></path>
-                    <path
-                      d="M-36-12C-32 12-20 28-4 34"
-                      stroke="#2f3f9e"
-                      stroke-width="3"
-                      fill="none"
-                      opacity=".55"
-                    ></path>
-                  </g>
-                </svg>
-              </div>
-              Bicycle
-            </div>
-            <div>
-              <div style="width: 180px">
-                <svg
-                  width="100%"
-                  style="display: block; overflow: visible"
-                  viewBox="0 0 240 211"
-                  aria-hidden="true"
-                >
-                  <ellipse cx="112" cy="196" rx="74" ry="8" fill="#00000030"></ellipse>
-                  <g class="pig-coin">
-                    <g transform="translate(90 91) rotate(-12)">
-                      <circle r="17" fill="#ffb23a"></circle>
-                      <circle r="11.6" fill="#ffd27a"></circle>
-                      <path
-                        d="M0-5.8v11.6"
-                        stroke="#ffb23a"
-                        stroke-width="4.1"
-                        stroke-linecap="round"
-                      ></path>
-                    </g>
-                  </g>
-                  <path
-                    d="M51 126c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
-                    fill="none"
-                    stroke="#f57f98"
-                    stroke-width="5.5"
-                    stroke-linecap="round"
-                  ></path>
-                  <path
-                    d="M81.628 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M81.628 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M122.83600000000001 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M122.83600000000001 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <clipPath id="L11R0">
-                    <ellipse cx="98" cy="132" rx="52" ry="35"></ellipse>
-                  </clipPath>
-                  <ellipse cx="98" cy="132" rx="52" ry="35" fill="#f57f98"></ellipse>
-                  <ellipse
-                    cx="94"
-                    cy="126.4"
-                    rx="54.08"
-                    ry="34.3"
-                    fill="#ff9eb1"
-                    clip-path="url(#L11R0)"
-                  ></ellipse>
-                  <path
-                    d="M61.46000000000001 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M61.46000000000001 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M102.668 132h15V191a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M102.668 188h15v3a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M60.56 120.1a41.6 28 0 0 1 21.84 -14"
-                    fill="none"
-                    stroke="#ffd3da"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                  ></path>
-                  <rect
-                    x="74"
-                    y="100"
-                    width="32"
-                    height="5.5"
-                    rx="2.75"
-                    fill="#b8385c"
-                    transform="rotate(-5 90 102)"
-                  ></rect>
-                  <g transform="translate(150 104)">
-                    <g transform="scale(-1 1) rotate(8 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#b8385c"
-                        opacity="0.5"
-                      ></path>
-                    </g>
-                    <g transform="scale(1 1) rotate(8 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#f57f98"
-                        opacity="1"
-                      ></path>
-                    </g>
-                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
-                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
-                    <g fill="#fff">
-                      <ellipse cx="-14" cy="-6" rx="7" ry="8"></ellipse>
-                      <ellipse cx="20" cy="-6" rx="7" ry="8"></ellipse>
-                    </g>
-                    <g fill="#141d47">
-                      <circle cx="-15" cy="-9" r="4.2"></circle>
-                      <circle cx="19" cy="-9" r="4.2"></circle>
-                    </g>
-                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
-                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
-                    <g fill="#b8385c">
-                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                    </g>
-                    <path
-                      d="M-1 29h10"
-                      stroke-width="3"
-                      fill="none"
-                      stroke="#141d47"
-                      stroke-linecap="round"
-                    ></path>
-                  </g>
-                  <g transform="translate(150 104)">
-                    <path
-                      d="M-42-6l14-3M36-9l10 2M-3-6q5-5 10 0"
-                      stroke="#141d47"
-                      stroke-width="3.5"
-                      stroke-linecap="round"
-                      fill="none"
-                    ></path>
-                    <rect x="-29" y="-15" width="27" height="20" rx="8" fill="#141d47"></rect>
-                    <rect x="6" y="-15" width="27" height="20" rx="8" fill="#141d47"></rect>
-                    <path
-                      d="M-23-9l6-2M12-9l6-2"
-                      stroke="#fff"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                      opacity=".7"
-                    ></path>
-                  </g>
-                </svg>
-              </div>
-              Japan
-            </div>
-            <div>
-              <div style="width: 200px">
-                <svg
-                  width="100%"
-                  style="display: block; overflow: visible"
-                  viewBox="0 0 240 211"
-                  aria-hidden="true"
-                >
-                  <ellipse cx="114" cy="196" rx="84" ry="8" fill="#00000030"></ellipse>
-                  <g class="pig-coin">
-                    <g transform="translate(92 76) rotate(-12)">
-                      <circle r="17" fill="#ffb23a"></circle>
-                      <circle r="11.6" fill="#ffd27a"></circle>
-                      <path
-                        d="M0-5.8v11.6"
-                        stroke="#ffb23a"
-                        stroke-width="4.1"
-                        stroke-linecap="round"
-                      ></path>
-                    </g>
-                  </g>
-                  <path
-                    d="M43 121c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
-                    fill="none"
-                    stroke="#f57f98"
-                    stroke-width="5.5"
-                    stroke-linecap="round"
-                  ></path>
-                  <path
-                    d="M79.268 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M79.268 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M128.016 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M128.016 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <clipPath id="L22R0">
-                    <ellipse cx="100" cy="127" rx="62" ry="45"></ellipse>
-                  </clipPath>
-                  <ellipse cx="100" cy="127" rx="62" ry="45" fill="#f57f98"></ellipse>
-                  <ellipse
-                    cx="96"
-                    cy="119.8"
-                    rx="64.48"
-                    ry="44.1"
-                    fill="#ff9eb1"
-                    clip-path="url(#L22R0)"
-                  ></ellipse>
-                  <path
-                    d="M56.75999999999999 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M56.75999999999999 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M105.508 127h18V191a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M105.508 188h18v3a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M55.36 111.7a49.6 36 0 0 1 26.04 -18"
-                    fill="none"
-                    stroke="#ffd3da"
-                    stroke-width="6"
-                    stroke-linecap="round"
-                  ></path>
-                  <rect
-                    x="76"
-                    y="85"
-                    width="32"
-                    height="5.5"
-                    rx="2.75"
-                    fill="#b8385c"
-                    transform="rotate(-5 92 87)"
-                  ></rect>
-                  <ellipse
-                    cx="149"
-                    cy="104"
-                    rx="46"
-                    ry="42"
-                    fill="#f57f98"
-                    clip-path="url(#L22R0)"
-                  ></ellipse>
-                  <g transform="translate(154 100)">
-                    <g transform="scale(-1 1) rotate(0 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#b8385c"
-                        opacity="0.5"
-                      ></path>
-                    </g>
-                    <g transform="scale(1 1) rotate(0 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#f57f98"
-                        opacity="1"
-                      ></path>
-                    </g>
-                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
-                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
-                    <g fill="#f57f98" opacity=".75">
-                      <ellipse cx="-27" cy="13" rx="8.5" ry="6"></ellipse>
-                      <ellipse cx="33" cy="13" rx="7" ry="6"></ellipse>
-                    </g>
-                    <ellipse cx="-14" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
-                    <circle cx="-12.3" cy="-8.5" r="2" fill="#fff"></circle>
-                    <ellipse cx="20" cy="-6" rx="5.2" ry="6.2" fill="#141d47"></ellipse>
-                    <circle cx="21.7" cy="-8.5" r="2" fill="#fff"></circle>
-                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
-                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
-                    <g fill="#b8385c">
-                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                    </g>
-                    <path
-                      d="M-4 27.5q8 6 16 0"
-                      stroke-width="3"
-                      fill="none"
-                      stroke="#141d47"
-                      stroke-linecap="round"
-                    ></path>
-                  </g>
-                  <g transform="translate(154 100)">
-                    <path
-                      d="M-42 0C-46-34-24-50 1-50S46-34 43 0"
-                      stroke="#141d47"
-                      stroke-width="7"
-                      stroke-linecap="round"
-                      fill="none"
-                    ></path>
-                    <rect x="-52" y="-12" width="17" height="28" rx="8" fill="#5f86e3"></rect>
-                    <rect x="35" y="-12" width="17" height="28" rx="8" fill="#5f86e3"></rect>
-                  </g>
-                </svg>
-              </div>
-              iPhone
-            </div>
-            <div>
-              <div style="width: 240px">
-                <svg
-                  width="100%"
-                  style="display: block; overflow: visible"
-                  viewBox="0 0 240 211"
-                  aria-hidden="true"
-                >
-                  <ellipse cx="118" cy="196" rx="108" ry="8" fill="#00000030"></ellipse>
-                  <g class="pig-coin">
-                    <g transform="translate(96 35) rotate(-12)">
-                      <circle r="17" fill="#ffb23a"></circle>
-                      <circle r="11.6" fill="#ffd27a"></circle>
-                      <path
-                        d="M0-5.8v11.6"
-                        stroke="#ffb23a"
-                        stroke-width="4.1"
-                        stroke-linecap="round"
-                      ></path>
-                    </g>
-                  </g>
-                  <path
-                    d="M23 108c-14 2-20-10-11-15 8-4 13 6 5 10-9 4-20-2-20-12"
-                    fill="none"
-                    stroke="#f57f98"
-                    stroke-width="5.5"
-                    stroke-linecap="round"
-                  ></path>
-                  <path
-                    d="M73.404 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M73.404 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M140.248 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#f57f98"
-                  ></path>
-                  <path
-                    d="M140.248 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <clipPath id="L34R0">
-                    <ellipse cx="104" cy="114" rx="86" ry="69"></ellipse>
-                  </clipPath>
-                  <ellipse cx="104" cy="114" rx="86" ry="69" fill="#f57f98"></ellipse>
-                  <ellipse
-                    cx="100"
-                    cy="102.96"
-                    rx="89.44"
-                    ry="67.62"
-                    fill="#ff9eb1"
-                    clip-path="url(#L34R0)"
-                  ></ellipse>
-                  <path
-                    d="M45.28 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M45.28 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M112.124 114h24V191a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#ff9eb1"
-                  ></path>
-                  <path
-                    d="M112.124 188h24v3a5 5 0 0 1-5 5h-14a5 5 0 0 1-5-5z"
-                    fill="#b8385c"
-                    opacity=".55"
-                  ></path>
-                  <path
-                    d="M42.080000000000005 90.53999999999999a68.8 55.2 0 0 1 36.12 -27.6"
-                    fill="none"
-                    stroke="#ffd3da"
-                    stroke-width="6"
-                    stroke-linecap="round"
-                  ></path>
-                  <rect
-                    x="80"
-                    y="48"
-                    width="32"
-                    height="5.5"
-                    rx="2.75"
-                    fill="#b8385c"
-                    transform="rotate(-5 96 50)"
-                  ></rect>
-                  <ellipse
-                    cx="159"
-                    cy="100"
-                    rx="46"
-                    ry="42"
-                    fill="#f57f98"
-                    clip-path="url(#L34R0)"
-                  ></ellipse>
-                  <g transform="translate(164 96)">
-                    <g transform="scale(-1 1) rotate(-6 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#f57f98"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#b8385c"
-                        opacity="0.5"
-                      ></path>
-                    </g>
-                    <g transform="scale(1 1) rotate(-6 24 -30)">
-                      <path d="M8-34C10-54 24-62 37-61c5 12 3 27-9 37z" fill="#ff9eb1"></path>
-                      <path
-                        d="M17-36c2-10 8-15 15-16 1 8-1 16-8 22z"
-                        fill="#f57f98"
-                        opacity="1"
-                      ></path>
-                    </g>
-                    <ellipse rx="43" ry="39" fill="#f57f98"></ellipse>
-                    <ellipse cy="-3" rx="43" ry="36.5" fill="#ff9eb1"></ellipse>
-                    <g fill="#f57f98" opacity=".75">
-                      <ellipse cx="-27" cy="13" rx="8.5" ry="6"></ellipse>
-                      <ellipse cx="33" cy="13" rx="7" ry="6"></ellipse>
-                    </g>
-                    <path
-                      d="M-21-4q6-8 12 0M15-4q6-8 12 0"
-                      stroke-width="4"
-                      fill="none"
-                      stroke="#141d47"
-                      stroke-linecap="round"
-                    ></path>
-                    <ellipse cx="4" cy="12.5" rx="18" ry="13" fill="#f57f98"></ellipse>
-                    <ellipse cx="4" cy="11" rx="18" ry="12.5" fill="#ffc0cb"></ellipse>
-                    <g fill="#b8385c">
-                      <ellipse cx="-2.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                      <ellipse cx="10.5" cy="11" rx="2.7" ry="4.2"></ellipse>
-                    </g>
-                    <path
-                      d="M-5 26.5h18q-2 9-9 9t-9-9z"
-                      fill="#b8385c"
-                      stroke="#b8385c"
-                      stroke-width="2"
-                      stroke-linejoin="round"
-                    ></path>
-                    <g transform="translate(2 -39) rotate(4)">
-                      <path
-                        d="M-20 4l-4-22 13 9L0-24 11-9l13-9-4 22q-20 5-40 0z"
-                        fill="#ffb23a"
-                        stroke="#ffb23a"
-                        stroke-width="3"
-                        stroke-linejoin="round"
-                      ></path>
-                      <circle cy="-7" r="3.5" fill="#4f74d9"></circle>
-                    </g>
-                  </g>
-                  <g transform="translate(164 96)">
-                    <path
-                      d="M34 22L12-92"
-                      stroke="#141d47"
-                      stroke-width="4.5"
-                      stroke-linecap="round"
-                    ></path>
-                    <path
-                      d="M-50-66A60 50 0 0 1 66-88C56-92 48-90 42-84 34-90 24-89 18-80 8-86-2-84-8-74-18-80-30-78-36-69-41-71-46-70-50-66z"
-                      fill="#ffb23a"
-                    ></path>
-                    <path
-                      d="M9-110C0-102-6-90-8-74M9-110C14-102 18-92 18-80M9-110c12 4 24 12 33 26"
-                      stroke="#e8701c"
-                      stroke-width="2"
-                      fill="none"
-                      opacity=".6"
-                    ></path>
-                  </g>
-                </svg>
-              </div>
-              Rainy day fund
-            </div>
-          </div>
-        </div>
-        <svg class="hills" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 46C180 10 330 22 520 36s330 14 480-12v96H0z" />
-          <path d="M0 66C200 40 380 52 560 62s300 4 440-14v72H0z" />
-        </svg>
-      </section>
-      <section class="middle part">
-        <div>
-          <h2>Cancel what you no longer need.</h2>
-          <p>
-            Centigrad asks what you really use, works out the notice period and takes you to the
-            provider’s page to cancel.
-          </p>
-        </div>
-        <div class="window">
-          <img
-            class="only-day"
-            src="assets/pictures/cancel-en-day.webp"
-            alt="The subscriptions page with the help for cancelling opened"
-            width="1280"
-            height="860"
-            loading="lazy"
-          />
-          <img
-            class="only-night"
-            src="assets/pictures/cancel-en-night.webp"
-            alt="The subscriptions page with the help for cancelling opened"
-            width="1280"
-            height="860"
-            loading="lazy"
-          />
-        </div>
-      </section>
-      <section class="middle facts">
-        <h2>It counts what you forget.</h2>
-        <div>
-          <div>
-            <h3>Payday on a weekend</h3>
-            <p>Your salary comes early then. The public holidays of your country count, too.</p>
-          </div>
-          <div>
-            <h3>PayPal, Klarna and loans</h3>
-            <p>What you buy today and pay for in 30 or 84 days is already in the forecast.</p>
-          </div>
-          <div>
-            <h3>What if</h3>
-            <p>
-              A new car, a smaller salary, another job: try it without changing any of your numbers.
+      <section class="middle wishes wake">
+        <div class="tagrow" style="display: flex; gap: 60px; align-items: center">
+          <div style="flex: 1 1 420px; min-width: 0">
+            <h2
+              style="
+                margin: 0;
+                font-size: clamp(40px, 5.6vw, 76px);
+                line-height: 0.95;
+                font-weight: 800;
+                letter-spacing: -0.04em;
+              "
+            >
+              First the iPhone, then the PS5.
+            </h2>
+            <p
+              style="
+                margin: 22px 0 0;
+                max-width: 30em;
+                font-size: 20px;
+                line-height: 1.45;
+                color: var(--mut);
+              "
+            >
+              Enter what you wish for. Centigrad looks at every month of the coming year and places
+              the purchases so that you never drop below your limit.
             </p>
           </div>
-          <div>
-            <h3>Budgets</h3>
-            <p>
-              For groceries, the bus or going out. What is left moves on to the next month or into a
-              pig.
+          <div
+            class="tags"
+            style="position: relative; flex: 0 0 600px; height: 440px"
+            aria-hidden="true"
+          >
+            <div
+              class="hang"
+              style="
+                position: absolute;
+                left: 0px;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                animation-delay: -0s;
+              "
+            >
+              <div style="width: 3px; height: 40px; background: var(--string)"></div>
+              <div
+                style="
+                  width: 14px;
+                  height: 14px;
+                  border-radius: 7px;
+                  border: 3px solid var(--string);
+                  margin-top: -2px;
+                  box-sizing: border-box;
+                "
+              ></div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  margin-top: -6px;
+                  background: #ffffff;
+                  color: #141d47;
+                  padding: 26px 28px 18px;
+                  border-radius: 14px;
+                  clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+                  box-shadow: 0 16px 36px rgba(20, 29, 71, 0.16);
+                  white-space: nowrap;
+                "
+              >
+                <span style="font-size: 18px; font-weight: 600; color: #4a567f">iPhone</span
+                ><span
+                  style="font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -0.04em"
+                  >€999</span
+                >
+              </div>
+              <span
+                class="stamp"
+                style="
+                  margin-top: 14px;
+                  background: #ffab2e;
+                  color: #141d47;
+                  font-size: 20px;
+                  font-weight: 800;
+                  padding: 6px 14px;
+                  border-radius: 10px;
+                  transform: rotate(-5deg);
+                  white-space: nowrap;
+                  animation-delay: 1s;
+                "
+                >Fits on Feb 28</span
+              >
+            </div>
+            <div
+              class="hang"
+              style="
+                position: absolute;
+                left: 210px;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                animation-delay: -1.1s;
+              "
+            >
+              <div style="width: 3px; height: 170px; background: var(--string)"></div>
+              <div
+                style="
+                  width: 14px;
+                  height: 14px;
+                  border-radius: 7px;
+                  border: 3px solid var(--string);
+                  margin-top: -2px;
+                  box-sizing: border-box;
+                "
+              ></div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  margin-top: -6px;
+                  background: #ffffff;
+                  color: #141d47;
+                  padding: 26px 28px 18px;
+                  border-radius: 14px;
+                  clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+                  box-shadow: 0 16px 36px rgba(20, 29, 71, 0.16);
+                  white-space: nowrap;
+                "
+              >
+                <span style="font-size: 18px; font-weight: 600; color: #4a567f">PS5 Pro</span
+                ><span
+                  style="font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -0.04em"
+                  >€799</span
+                >
+              </div>
+              <span
+                class="stamp"
+                style="
+                  margin-top: 14px;
+                  background: #ffab2e;
+                  color: #141d47;
+                  font-size: 20px;
+                  font-weight: 800;
+                  padding: 6px 14px;
+                  border-radius: 10px;
+                  transform: rotate(-5deg);
+                  white-space: nowrap;
+                  animation-delay: 1.5s;
+                "
+                >Fits in June</span
+              >
+            </div>
+            <div
+              class="hang"
+              style="
+                position: absolute;
+                left: 420px;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                animation-delay: -2.2s;
+              "
+            >
+              <div style="width: 3px; height: 80px; background: var(--string)"></div>
+              <div
+                style="
+                  width: 14px;
+                  height: 14px;
+                  border-radius: 7px;
+                  border: 3px solid var(--string);
+                  margin-top: -2px;
+                  box-sizing: border-box;
+                "
+              ></div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  margin-top: -6px;
+                  background: #ffffff;
+                  color: #141d47;
+                  padding: 26px 28px 18px;
+                  border-radius: 14px;
+                  clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+                  box-shadow: 0 16px 36px rgba(20, 29, 71, 0.16);
+                  white-space: nowrap;
+                "
+              >
+                <span style="font-size: 18px; font-weight: 600; color: #4a567f">Holiday</span
+                ><span
+                  style="font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -0.04em"
+                  >€1,500</span
+                >
+              </div>
+              <span
+                class="stamp"
+                style="
+                  margin-top: 14px;
+                  background: #ffab2e;
+                  color: #141d47;
+                  font-size: 20px;
+                  font-weight: 800;
+                  padding: 6px 14px;
+                  border-radius: 10px;
+                  transform: rotate(-5deg);
+                  white-space: nowrap;
+                  animation-delay: 2s;
+                "
+                >Fits in October</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="blocks wake"
+        style="max-width: 1240px; margin: 0 auto; padding: 100px 28px; box-sizing: border-box"
+      >
+        <h2
+          style="
+            margin: 0 0 48px;
+            font-size: clamp(40px, 6vw, 84px);
+            line-height: 0.95;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            max-width: 880px;
+          "
+        >
+          Money in blocks. And every block has a plan.
+        </h2>
+        <div
+          class="bento"
+          style="
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            grid-auto-rows: 300px;
+            gap: 20px;
+          "
+        >
+          <div
+            class="tile"
+            style="
+              grid-column: span 7;
+              position: relative;
+              overflow: hidden;
+              background: #3446a8;
+              color: #ffffff;
+              border-radius: 32px;
+              padding: 34px;
+              box-sizing: border-box;
+            "
+          >
+            <div
+              class="drops raindeco"
+              aria-hidden="true"
+              style="position: absolute; right: 60px; top: 70px; width: 200px; height: 200px"
+              aria-hidden="true"
+            >
+              <svg
+                width="200"
+                height="90"
+                viewBox="0 0 200 90"
+                style="position: absolute; top: -40px"
+              >
+                <path
+                  d="M40 80h120a32 32 0 0 0 0-64 44 44 0 0 0-84 10 28 28 0 0 0-36 54z"
+                  fill="#ffffff"
+                ></path>
+              </svg>
+              <i style="left: 50px; top: 50px"></i
+              ><i style="left: 90px; top: 50px; animation-delay: 0.5s"></i
+              ><i style="left: 130px; top: 50px; animation-delay: 1s"></i
+              ><i style="left: 70px; top: 50px; animation-delay: 1.2s"></i
+              ><i style="left: 110px; top: 50px; animation-delay: 0.3s"></i>
+            </div>
+            <p style="margin: 0; font-size: 17px; font-weight: 700; color: #c5d3e8">Forecast</p>
+            <h3
+              style="
+                margin: 10px 0 0;
+                max-width: 340px;
+                font-size: 40px;
+                line-height: 1;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+              "
+            >
+              Rain when money goes out.
+            </h3>
+            <p
+              style="
+                margin: 14px 0 0;
+                max-width: 320px;
+                font-size: 18px;
+                line-height: 1.4;
+                color: #d5e2f5;
+              "
+            >
+              Every day as weather, for weeks, months or a year.
             </p>
           </div>
-          <div>
-            <h3>Bank statements</h3>
-            <p>Load the file from your online banking. What is there already is not added twice.</p>
+
+          <div
+            class="tile"
+            style="
+              grid-column: span 5;
+              position: relative;
+              overflow: hidden;
+              background: var(--pane);
+              border-radius: 32px;
+              padding: 34px;
+              box-sizing: border-box;
+            "
+          >
+            <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--mut)">
+              Is it worth it?
+            </p>
+            <h3
+              style="
+                margin: 10px 0 0;
+                font-size: 34px;
+                line-height: 1;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+              "
+            >
+              From August 2034 the fridge saves money.
+            </h3>
+            <div
+              style="
+                position: absolute;
+                left: 34px;
+                right: 34px;
+                bottom: 30px;
+                height: 110px;
+                display: flex;
+                gap: 8px;
+                align-items: center;
+              "
+              aria-hidden="true"
+            >
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 49px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.08s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 42px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.08s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.16s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 35px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.16s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.24s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 28px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.24s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.32s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 21px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.32s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.4s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 14px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.4s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.48s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 7px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.48s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 9px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.56s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.56s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 18px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.64s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.64s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 27px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.72s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.72s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 36px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.8s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.8s;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div style="flex: 1; height: 100%; display: flex; flex-direction: column">
+                <div style="flex: 1; display: flex; align-items: flex-end">
+                  <div
+                    class="growbar"
+                    style="
+                      width: 100%;
+                      height: 45px;
+                      background: #ffab2e;
+                      border-radius: 4px 4px 0 0;
+                      animation-delay: 0.88s;
+                    "
+                  ></div>
+                </div>
+                <div style="height: 2px; background: var(--ink)"></div>
+                <div style="flex: 1">
+                  <div
+                    class="growneg"
+                    style="
+                      width: 100%;
+                      height: 0px;
+                      background: #4f74d9;
+                      border-radius: 0 0 4px 4px;
+                      animation-delay: 0.88s;
+                    "
+                  ></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div>
-            <h3>English and German</h3>
-            <p>In euros or dollars. Light or dark.</p>
+
+          <div
+            class="tile pigtile"
+            style="
+              grid-column: span 4;
+              grid-row: span 2;
+              position: relative;
+              overflow: hidden;
+              background: #ffdd8a;
+              color: #141d47;
+              border-radius: 32px;
+              padding: 34px;
+              box-sizing: border-box;
+            "
+          >
+            <p style="margin: 0; font-size: 17px; font-weight: 700">Savings goals</p>
+            <h3
+              style="
+                margin: 10px 0 0;
+                font-size: 40px;
+                line-height: 1;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+              "
+            >
+              What is left goes to the pig.
+            </h3>
+            <div
+              style="
+                position: absolute;
+                left: 50%;
+                bottom: 120px;
+                margin-left: -90px;
+                width: 180px;
+                height: 144px;
+              "
+            >
+              <i
+                class="coin"
+                style="
+                  position: absolute;
+                  left: 82px;
+                  top: 0;
+                  width: 22px;
+                  height: 22px;
+                  border-radius: 6px;
+                  background: #f58426;
+                "
+              ></i>
+              <div style="position: absolute; left: 0; bottom: 0">
+                <svg class="wob" width="180" height="144" viewBox="0 0 180 144" aria-hidden="true">
+                  <ellipse cx="88" cy="84" rx="66" ry="50" fill="#f7a8c0"></ellipse>
+                  <path d="M44 46 L52 18 L72 40 Z" fill="#f28aab"></path>
+                  <ellipse cx="150" cy="82" rx="18" ry="15" fill="#f28aab"></ellipse>
+                  <circle cx="145" cy="80" r="3" fill="#141d47"></circle>
+                  <circle cx="156" cy="80" r="3" fill="#141d47"></circle>
+                  <circle cx="124" cy="62" r="5" fill="#141d47"></circle>
+                  <rect x="74" y="30" width="34" height="8" rx="4" fill="#c25480"></rect>
+                  <rect x="52" y="122" width="16" height="20" rx="6" fill="#f28aab"></rect>
+                  <rect x="108" y="122" width="16" height="20" rx="6" fill="#f28aab"></rect>
+                </svg>
+              </div>
+            </div>
+            <div style="position: absolute; left: 34px; right: 34px; bottom: 40px">
+              <p style="margin: 0 0 8px; font-size: 16px; font-weight: 700">
+                Bicycle, €420 of €600
+              </p>
+              <div style="display: flex; gap: 4px">
+                <span style="flex: 1; height: 18px; border-radius: 5px; background: #f58426"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #f58426"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #f58426"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #f58426"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #f58426"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #f58426"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #f58426"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #ffffff"></span
+                ><span style="flex: 1; height: 18px; border-radius: 5px; background: #ffffff"></span
+                ><span
+                  style="flex: 1; height: 18px; border-radius: 5px; background: #ffffff"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="tile"
+            style="
+              grid-column: span 4;
+              position: relative;
+              overflow: hidden;
+              background: var(--pane);
+              border-radius: 32px;
+              padding: 34px;
+              box-sizing: border-box;
+            "
+          >
+            <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--mut)">
+              Subscriptions
+            </p>
+            <h3
+              style="
+                margin: 10px 0 0;
+                font-size: 30px;
+                line-height: 1.02;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+              "
+            >
+              Forgotten? Cancelled.
+            </h3>
+            <div style="position: absolute; left: 34px; bottom: 30px; width: 220px; height: 120px">
+              <div
+                style="
+                  position: absolute;
+                  left: 12px;
+                  top: 0;
+                  width: 200px;
+                  height: 70px;
+                  border-radius: 16px;
+                  background: #d5e2f5;
+                "
+              ></div>
+              <div
+                style="
+                  position: absolute;
+                  left: 6px;
+                  top: 16px;
+                  width: 200px;
+                  height: 70px;
+                  border-radius: 16px;
+                  background: #c5d3e8;
+                "
+              ></div>
+              <div
+                class="card"
+                style="
+                  position: absolute;
+                  left: 0;
+                  top: 34px;
+                  width: 200px;
+                  height: 74px;
+                  border-radius: 16px;
+                  background: #3446a8;
+                  color: #ffffff;
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                  padding: 0 16px;
+                  box-sizing: border-box;
+                "
+              >
+                <span
+                  style="width: 34px; height: 34px; border-radius: 10px; background: #ffffff"
+                ></span
+                ><span style="font-weight: 700; font-size: 17px"
+                  >Streaming<br /><span style="font-weight: 500; font-size: 15px"
+                    >€167.88 a year</span
+                  ></span
+                >
+                <span
+                  class="gek"
+                  style="
+                    position: absolute;
+                    right: -40px;
+                    top: -18px;
+                    background: #ffab2e;
+                    color: #141d47;
+                    font-weight: 800;
+                    font-size: 18px;
+                    padding: 6px 12px;
+                    border-radius: 10px;
+                  "
+                  >cancelled</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="tile"
+            style="
+              grid-column: span 4;
+              position: relative;
+              overflow: hidden;
+              background: var(--deep);
+              color: #ffffff;
+              border-radius: 32px;
+              padding: 34px;
+              box-sizing: border-box;
+            "
+          >
+            <p style="margin: 0; font-size: 17px; font-weight: 700; color: #c5d3e8">What if …</p>
+            <h3
+              style="
+                margin: 10px 0 0;
+                font-size: 30px;
+                line-height: 1.02;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+              "
+            >
+              Three weeks in Japan? You can.
+            </h3>
+            <div
+              style="
+                position: absolute;
+                left: 34px;
+                bottom: 34px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+              "
+            >
+              <span
+                class="track"
+                style="
+                  position: relative;
+                  width: 74px;
+                  height: 44px;
+                  border-radius: 22px;
+                  background: #c5d3e8;
+                "
+                ><span
+                  class="knob"
+                  style="
+                    position: absolute;
+                    left: 7px;
+                    top: 7px;
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 15px;
+                    background: #ffffff;
+                  "
+                ></span
+              ></span>
+              <span style="font-size: 18px; color: #d5e2f5">at least €538</span>
+            </div>
+          </div>
+
+          <div
+            class="tile latertile"
+            style="
+              grid-column: span 8;
+              position: relative;
+              overflow: hidden;
+              background: var(--pane);
+              border-radius: 32px;
+              padding: 34px;
+              box-sizing: border-box;
+            "
+          >
+            <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--mut)">Pay later</p>
+            <h3
+              style="
+                margin: 10px 0 0;
+                font-size: 34px;
+                line-height: 1;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+              "
+            >
+              PayPal and Klarna still take €359.
+            </h3>
+            <div style="position: absolute; left: 34px; right: 34px; bottom: 34px">
+              <div style="position: relative; display: flex; gap: 4px; flex-wrap: wrap">
+                <span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span
+                ><span
+                  style="width: 24px; height: 24px; border-radius: 6px; background: #4f74d9"
+                ></span>
+                <span
+                  class="sweep"
+                  style="
+                    position: absolute;
+                    left: 0;
+                    top: -4px;
+                    height: 32px;
+                    width: 39%;
+                    background: rgba(245, 132, 38, 0.92);
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    padding-left: 12px;
+                    box-sizing: border-box;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    font-weight: 800;
+                    color: #141d47;
+                  "
+                  >already gone</span
+                >
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      <section class="private">
-        <div class="middle">
-          <h2>Your numbers stay on your computer.</h2>
-          <ul>
-            <li>No account, no sign-in, no server.</li>
-            <li>
-              Everything is in one file that belongs to you. You can back it up and take it with
-              you.
-            </li>
-            <li>Several computers stay in step through a folder you choose.</li>
-            <li>
-              AI is off until you switch it on. You choose which one: Claude, GPT or a model on your
-              own computer.
-            </li>
-          </ul>
+
+      <section
+        class="last wake"
+        id="download"
+        style="background: var(--deep); color: #ffffff; padding: 110px 28px; text-align: center"
+      >
+        <div style="display: flex; justify-content: center; margin-bottom: 30px">
+          <svg width="120" height="120" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
+            <g transform="rotate(0 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#ffb23a"></rect>
+            </g>
+            <g transform="rotate(36 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#ffb23a"></rect>
+            </g>
+            <g transform="rotate(72 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#ffb23a"></rect>
+            </g>
+            <g transform="rotate(108 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#ffb23a"></rect>
+            </g>
+            <g transform="rotate(144 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#ffb23a"></rect>
+            </g>
+            <g transform="rotate(180 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#ffb23a"></rect>
+            </g>
+            <g transform="rotate(216 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#ffb23a"></rect>
+            </g>
+            <g transform="rotate(252 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#86abe9"></rect>
+            </g>
+            <g transform="rotate(288 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#86abe9"></rect>
+            </g>
+            <g transform="rotate(324 48 48)">
+              <rect x="41.5" y="5" width="13" height="16" rx="4.2" fill="#86abe9"></rect>
+            </g>
+          </svg>
         </div>
-      </section>
-      <section class="middle get" id="download">
-        <h2>Get Centigrad</h2>
-        <div class="systems">
-          <div>
-            <h3>Mac</h3>
-            <p>With an Apple chip</p>
-            <a class="button" href="https://github.com/gisu/centigrad/releases/latest"
-              >Download for Mac</a
-            >
-          </div>
-          <div>
-            <h3>Windows</h3>
-            <p>64-bit</p>
-            <a class="button" href="https://github.com/gisu/centigrad/releases/latest"
-              >Download for Windows</a
-            >
-          </div>
-          <div>
-            <h3>Linux</h3>
-            <p>Not available yet</p>
-            <span class="button off">Soon</span>
-          </div>
+        <h2
+          style="
+            margin: 0 auto;
+            max-width: 900px;
+            font-size: clamp(44px, 7vw, 100px);
+            line-height: 0.92;
+            font-weight: 800;
+            letter-spacing: -0.045em;
+          "
+        >
+          Know before you spend.
+        </h2>
+        <div
+          style="
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 38px;
+          "
+        >
+          <a
+            href="https://github.com/gisu/centigrad/releases/latest"
+            style="
+              background: #ffab2e;
+              color: #141d47;
+              text-decoration: none;
+              font-weight: 800;
+              font-size: 19px;
+              padding: 18px 30px;
+              border-radius: 34px;
+            "
+            >Download for Mac</a
+          >
+          <a
+            href="https://github.com/gisu/centigrad/releases/latest"
+            style="
+              background: #ffab2e;
+              color: #141d47;
+              text-decoration: none;
+              font-weight: 800;
+              font-size: 19px;
+              padding: 18px 30px;
+              border-radius: 34px;
+            "
+            >Download for Windows</a
+          >
         </div>
+        <p style="margin: 18px 0 0; font-size: 15px; color: #c5d3e8">
+          Free · Mac with an Apple chip (M1 or newer) · Windows 64-bit
+        </p>
+        <p style="margin: 70px 0 0; font-size: 15px; color: #c5d3e8">
+          By Gisu – Sascha Fuchs ·
+          <a href="https://github.com/gisu/centigrad/issues" style="color: #c5d3e8"
+            >Questions and bugs on GitHub</a
+          >
+        </p>
       </section>
     </main>
-    <footer class="middle">
-      <div class="foot">
-        <span
-          ><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true">
-            <circle cx="48" cy="48" r="20" fill="#ffb23a"></circle>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="#ffb23a"
-              transform="rotate(0 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="#ffb23a"
-              transform="rotate(36 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="#ffb23a"
-              transform="rotate(72 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="#ffb23a"
-              transform="rotate(108 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="#ffb23a"
-              transform="rotate(144 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="#ffb23a"
-              transform="rotate(180 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="#ffb23a"
-              transform="rotate(216 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="var(--ray)"
-              transform="rotate(252 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="var(--ray)"
-              transform="rotate(288 48 48)"
-            ></rect>
-            <rect
-              x="41.5"
-              y="5"
-              width="13"
-              height="16"
-              rx="4.2"
-              fill="var(--ray)"
-              transform="rotate(324 48 48)"
-            ></rect></svg
-          >Centigrad by Gisu – Sascha Fuchs</span
-        ><a href="guide.html">Guide</a><a href="install.html">Install</a
-        ><a href="https://github.com/gisu/centigrad/releases">What’s new</a
-        ><a href="https://github.com/gisu/centigrad">GitHub</a>
-      </div>
-      <p class="small">All pictures show made-up numbers. Product names belong to their owners.</p>
-    </footer>
   </body>
 </html>

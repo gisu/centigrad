@@ -6,7 +6,7 @@
     <title>How Centigrad works</title>
     <meta
       name="description"
-      content="A guide to Centigrad with pictures: the forecast, purchases, subscriptions, savings goals, what-if plans and bank statements."
+      content="A guide to Centigrad with pictures: the forecast, purchases, subscriptions, savings goals, gross and net, offers from abroad and your phone on the Wi-Fi."
     />
     <link rel="canonical" href="https://gisu.github.io/centigrad/guide.html" />
     <link rel="alternate" hreflang="en" href="https://gisu.github.io/centigrad/guide.html" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="How Centigrad works" />
     <meta
       property="og:description"
-      content="A guide to Centigrad with pictures: the forecast, purchases, subscriptions, savings goals, what-if plans and bank statements."
+      content="A guide to Centigrad with pictures: the forecast, purchases, subscriptions, savings goals, gross and net, offers from abroad and your phone on the Wi-Fi."
     />
     <meta property="og:image" content="https://gisu.github.io/centigrad/assets/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -200,18 +200,30 @@
           ><a href="#purchases"
             ><strong>How do I fit several big purchases into a year?</strong
             ><span>Planning several purchases →</span></a
-          ><a href="#worth"
-            ><strong>Is an energy-saving fridge worth it?</strong><span>Is it worth it? →</span></a
           ><a href="#what-if"
             ><strong>What if I lose my job?</strong><span>Trying out what would happen →</span></a
+          ><a href="#calculate"
+            ><strong>What is left of my salary?</strong
+            ><span>Gross, net and what is left →</span></a
+          ><a href="#worth"
+            ><strong>Is an energy-saving fridge worth it?</strong><span>Is it worth it? →</span></a
+          ><a href="#offer"
+            ><strong>What is an offer from abroad worth?</strong
+            ><span>What is the offer worth? →</span></a
+          ><a href="#savings"
+            ><strong>When is my savings goal full?</strong
+            ><span>Feeding your savings goals →</span></a
           ><a href="#subscriptions"
             ><strong>Which subscriptions do I really need?</strong
             ><span>Checking and cancelling subscriptions →</span></a
           ><a href="#pay-later"
             ><strong>When does PayPal charge the purchase?</strong><span>Pay later →</span></a
-          ><a href="#savings"
-            ><strong>When is my savings goal full?</strong
-            ><span>Feeding your savings goals →</span></a
+          ><a href="#heating"
+            ><strong>How much do I put aside for heating?</strong
+            ><span>Heating without a nasty surprise →</span></a
+          ><a href="#phone"
+            ><strong>Can I enter things on my phone?</strong
+            ><span>Entering things on your phone →</span></a
           >
         </div>
       </section>
@@ -221,14 +233,20 @@
           ><a href="#forecast">Reading the forecast</a
           ><a href="#climate">Where it goes in the long run</a><b>Every day</b
           ><a href="#add">Adding expenses and income</a><a href="#week">Settling the week</a
-          ><a href="#payments">All payments in one place</a><b>Planning</b
-          ><a href="#purchases">Planning several purchases</a><a href="#worth">Is it worth it?</a
+          ><a href="#budgets">Your budgets side by side</a
+          ><a href="#payments">All payments in one place</a
+          ><a href="#phone">Entering things on your phone</a><b>Planning</b
+          ><a href="#purchases">Planning several purchases</a
           ><a href="#what-if">Trying out what would happen</a
           ><a href="#month">Sharing out the month</a
-          ><a href="#savings">Feeding your savings goals</a><b>Managing</b
+          ><a href="#savings">Feeding your savings goals</a><b>Calculating</b
+          ><a href="#calculate">Gross, net and what is left</a><a href="#worth">Is it worth it?</a
+          ><a href="#offer">What is the offer worth?</a
+          ><a href="#elsewhere">What is it like elsewhere?</a><b>Managing</b
           ><a href="#accounts">Accounts and limits</a
           ><a href="#subscriptions">Checking and cancelling subscriptions</a
           ><a href="#pay-later">Pay later</a><a href="#statements">Loading bank statements</a
+          ><a href="#heating">Heating without a nasty surprise</a
           ><a href="#more">AI, several computers, backup</a><b>Looking up</b
           ><a href="#terms">Words from A to Z</a><a href="#questions">Common questions</a>
         </nav>
@@ -264,8 +282,7 @@
                 width="1280"
                 height="800"
                 loading="eager"
-              />
-              <img
+              /><img
                 class="only-night"
                 src="assets/pictures/start-en-night.webp"
                 alt="The start with four steps"
@@ -282,7 +299,7 @@
           <section class="chapter" id="forecast">
             <h2>Reading the forecast</h2>
             <p>
-              The start page shows how much money you have on each of the coming days. Like a
+              The start page shows how much money you have on each of the next 14 days. Like a
               weather report, it tells you early when things get tight.
             </p>
             <div class="why">
@@ -293,11 +310,11 @@
                   point and the day money comes in again.
                 </div>
                 <div>
-                  <strong>What goes out next?</strong>The next seven days are listed above the bars.
+                  <strong>What goes out next?</strong>The next payments are listed below the bars.
                 </div>
                 <div>
-                  <strong>Where will I be in six months?</strong>The second figure looks as far
-                  ahead as you like, from a week to a year.
+                  <strong>Where will I be in six months?</strong>“Show everything” adds a second
+                  figure. It looks up to a year ahead.
                 </div>
               </div>
             </div>
@@ -309,42 +326,49 @@
                   src="assets/pictures/forecast-en-day.webp"
                   alt="The forecast for the next 14 days"
                   width="1280"
-                  height="1010"
+                  height="860"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/forecast-en-night.webp"
                   alt="The forecast for the next 14 days"
                   width="1280"
-                  height="1010"
+                  height="860"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 40.89%; --y: 7.92%" aria-hidden="true">1</i
-              ><i style="--x: 68.14%; --y: 25.14%" aria-hidden="true">2</i
-              ><i style="--x: 95.78%; --y: 25.14%" aria-hidden="true">3</i
-              ><i style="--x: 7.34%; --y: 37.58%" aria-hidden="true">4</i
-              ><i style="--x: 54.9%; --y: 91.68%" aria-hidden="true">5</i
-              ><i style="--x: 71.94%; --y: 92.34%" aria-hidden="true">6</i>
+              <i style="--x: 58.63%; --y: 15.25%" aria-hidden="true">1</i
+              ><i style="--x: 93%; --y: 15.2%" aria-hidden="true">2</i
+              ><i style="--x: 62.17%; --y: 45.74%" aria-hidden="true">3</i
+              ><i style="--x: 8.59%; --y: 67.29%" aria-hidden="true">4</i
+              ><i style="--x: 6.8%; --y: 43.26%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>The situation in one sentence: when it is tightest and when it clears up.</li>
               <li>What you have today, all accounts together.</li>
-              <li>What you will have at the time you choose here.</li>
-              <li>What is charged in the next seven days.</li>
-              <li>What the symbols mean: rain goes out, sun comes in.</li>
-              <li>How the bars are coloured.</li>
+              <li>Every bar is a day. The darker the blue, the tighter it is.</li>
+              <li>What is charged next.</li>
+              <li>
+                “Show everything” brings the rest into the menu and more numbers onto this page.
+              </li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
               <li>Read in the headline when it gets tightest.</li>
-              <li>At the second figure, choose how far ahead you want to look.</li>
-              <li>Click a bar. Below it you see what happens on that day.</li>
+              <li>Look below the bars for what is charged next.</li>
+              <li>
+                If you want to know more, click <strong>“Show everything”</strong> in the menu. Then
+                you choose how far to look ahead, and a click on a bar shows what happens on that
+                day.
+              </li>
             </ol>
             <div class="box tip">
               <strong>Good to know</strong>
-              <p>Full bars are days with a payment, empty ones are days without.</p>
+              <p>
+                Under “Period” you switch to 28 days. The days then stand there as a calendar of
+                four weeks.
+              </p>
+              <p>If it gets too much, click “Show less” in the menu.</p>
             </div>
           </section>
           <section class="chapter" id="climate">
@@ -362,50 +386,53 @@
                   more aside and see how much sooner you get there.
                 </div>
                 <div>
-                  <strong>Is it going up or down?</strong>If more goes out than comes in, the app
-                  shows how it shrinks.
+                  <strong>And if everything gets more expensive?</strong>Count in prices that rise
+                  by 2 or 3% a year. Your spending then rises too.
                 </div>
               </div>
             </div>
-            <div class="path">How to get there:<span>Menu</span>›<span>Climate</span></div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span>Climate</span>
+            </div>
             <div class="pins">
               <div class="window">
                 <img
                   class="only-day"
                   src="assets/pictures/climate-en-day.webp"
-                  alt="Fourteen years of savings, quarter by quarter"
+                  alt="Nearly fourteen years of savings, quarter by quarter"
                   width="1280"
                   height="940"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/climate-en-night.webp"
-                  alt="Fourteen years of savings, quarter by quarter"
+                  alt="Nearly fourteen years of savings, quarter by quarter"
                   width="1280"
                   height="940"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 71.23%; --y: 8.51%" aria-hidden="true">1</i
-              ><i style="--x: 71.94%; --y: 22.25%" aria-hidden="true">2</i
-              ><i style="--x: 35.98%; --y: 74.17%" aria-hidden="true">3</i
-              ><i style="--x: 45.15%; --y: 90%" aria-hidden="true">4</i>
+              <i style="--x: 70.29%; --y: 9.15%" aria-hidden="true">1</i
+              ><i style="--x: 90.6%; --y: 17.57%" aria-hidden="true">2</i
+              ><i style="--x: 32.03%; --y: 80.66%" aria-hidden="true">3</i
+              ><i style="--x: 42.4%; --y: 87.49%" aria-hidden="true">4</i
+              ><i style="--x: 95.16%; --y: 80.52%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>When you get there at your current pace.</li>
               <li>How the bars are coloured.</li>
               <li>Put something extra aside each month and see how much sooner you get there.</li>
-              <li>Ten blocks to the next goal. The blocks grow with you.</li>
+              <li>How much prices rise every year.</li>
+              <li>Quarter by quarter: what you have then and how long it lasts.</li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
-              <li>Open “Climate” in the menu.</li>
+              <li>Click <strong>“Show everything”</strong> in the menu, then “Climate”.</li>
               <li>
                 Click a bar or use the arrows. Below the chart you see what you have in that
                 quarter.
               </li>
-              <li>Move the slider to see what a little more each month does.</li>
+              <li>Move the slider, or type the exact amount.</li>
             </ol>
           </section>
           <section class="chapter" id="add">
@@ -439,44 +466,40 @@
                   src="assets/pictures/fits-en-day.webp"
                   alt="The form with five ways to buy a phone"
                   width="1280"
-                  height="860"
+                  height="1180"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/fits-en-night.webp"
                   alt="The form with five ways to buy a phone"
                   width="1280"
-                  height="860"
+                  height="1180"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 1.33%; --y: 22.21%" aria-hidden="true">1</i
-              ><i style="--x: 3.05%; --y: 41.7%" aria-hidden="true">2</i
-              ><i style="--x: 3.05%; --y: 75.41%" aria-hidden="true">3</i
-              ><i style="--x: 31.66%; --y: 17.79%" aria-hidden="true">4</i
-              ><i style="--x: 29.16%; --y: 49%" aria-hidden="true">5</i>
+              <i style="--x: 29.47%; --y: 15%" aria-hidden="true">1</i
+              ><i style="--x: 26.19%; --y: 47.03%" aria-hidden="true">2</i
+              ><i style="--x: 27.75%; --y: 64.33%" aria-hidden="true">3</i
+              ><i style="--x: 62.97%; --y: 13.18%" aria-hidden="true">4</i
+              ><i style="--x: 57%; --y: 68.05%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>The kind: expense, subscription, budget, income, transfer or loan.</li>
-              <li>Amount and name. The app picks the symbol from the name.</li>
-              <li>When and how often. If you like, also when it ends.</li>
-              <li>The answer: on which day it fits.</li>
-              <li>Five ways if it does not fit today.</li>
+              <li>The amount, with the slider or typed exactly.</li>
+              <li>When and how often.</li>
+              <li>The answer: whether it fits on that day.</li>
+              <li>Five ways if it does not fit yet.</li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
               <li>Click <strong>“Add an expense”</strong> at the top of the menu.</li>
               <li>Choose the kind. Which one fits is explained below.</li>
-              <li>Enter amount and name. If the symbol is wrong, tap it and choose another.</li>
+              <li>Enter name and amount. If the symbol is wrong, tap it and choose another.</li>
               <li>
                 Set when and how often. If something ends, such as a job after a year, enter the end
                 right away.
               </li>
-              <li>
-                Look on the right whether it fits. Take one of the ways or click
-                <strong>“Done”</strong>.
-              </li>
+              <li>Look on the right whether it fits. Take one of the ways or add it.</li>
             </ol>
             <h3>Which kind fits?</h3>
             <div class="kinds">
@@ -490,9 +513,9 @@
             <div class="box example">
               <strong>Example: an iPhone for €999</strong>
               <p>
-                Bought today, your account would drop below your limit. The app suggests five ways:
-                wait until May 28, move another purchase back, pay later with PayPal, use your
-                savings or take the overdraft. For the overdraft it says what it costs.
+                Bought at the end of February, it only works with the overdraft. The app suggests
+                five ways: wait until May 28, move another purchase back, pay later with PayPal, use
+                your savings or take the overdraft.
               </p>
             </div>
             <div class="box tip">
@@ -501,7 +524,7 @@
                 With a budget you do not enter every purchase on its own. You settle it once a week.
               </p>
               <p>
-                With “Fill in with a sentence or receipts” the AI fills in the form for you, if you
+                Under “Fill in with a sentence or receipts” the AI fills in the form for you, if you
                 have switched it on.
               </p>
             </div>
@@ -544,16 +567,18 @@
                   and what is left.
                 </div>
                 <div>
-                  <strong>Where should the rest go?</strong>Into a savings goal or on to the next
-                  month.
+                  <strong>Where does the rest go?</strong>It stays available. It only goes into a
+                  savings goal if you want it to.
                 </div>
                 <div>
-                  <strong>Do I usually stay below?</strong>The last four times are shown with the
-                  average.
+                  <strong>Did it cost more?</strong>Enter that too. Then the forecast is right
+                  again.
                 </div>
               </div>
             </div>
-            <div class="path">How to get there:<span>Forecast</span>›<span>Settle</span></div>
+            <div class="path">
+              How to get there:<span>Forecast</span>›<span>Settle the week</span>
+            </div>
             <div class="pins">
               <div class="window">
                 <img
@@ -563,8 +588,7 @@
                   width="1280"
                   height="860"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/settle-en-night.webp"
                   alt="Settling the weekend groceries"
@@ -573,33 +597,106 @@
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 55.9%; --y: 16.18%" aria-hidden="true">1</i
-              ><i style="--x: 9.22%; --y: 71.95%" aria-hidden="true">2</i
-              ><i style="--x: 29.93%; --y: 76.77%" aria-hidden="true">3</i
-              ><i style="--x: 52.89%; --y: 30.45%" aria-hidden="true">4</i>
+              <i style="--x: 85.76%; --y: 4.65%" aria-hidden="true">1</i
+              ><i style="--x: 8.28%; --y: 55.77%" aria-hidden="true">2</i
+              ><i style="--x: 8.28%; --y: 72.86%" aria-hidden="true">3</i
+              ><i style="--x: 8.28%; --y: 86.76%" aria-hidden="true">4</i
+              ><i style="--x: 74.02%; --y: 61.65%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>Which budget and which week.</li>
-              <li>Add receipts or invoices, several at once too.</li>
+              <li>What it cost, with the slider or typed exactly.</li>
               <li>
-                Where the rest goes: into a savings goal, on to the next month or into a new goal.
+                Where the rest goes. If you choose nothing, it stays available in the account.
               </li>
-              <li>The savings goal that gets the rest.</li>
+              <li>Add receipts or invoices, several at once too.</li>
+              <li>The picture shows where the rest ends up.</li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
               <li>
-                On the forecast, the budget waits under what is coming up. Click
-                <strong>“Settle”</strong>.
+                When a budget is over, it waits for you on the forecast. Settle it from there.
               </li>
-              <li>Set with the slider what it cost, or add the receipts.</li>
-              <li>Choose where the rest goes and click <strong>“Settle the week”</strong>.</li>
+              <li>Set what it cost, or add the receipts.</li>
+              <li>
+                Leave the rest available or choose a savings goal. Then click
+                <strong>“Settle the week”</strong>.
+              </li>
             </ol>
             <div class="box tip">
               <strong>Good to know</strong>
               <p>
                 For your streak under “Savings” it is settling that counts, not the amount. An
                 expensive week does not end a streak.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="budgets">
+            <h2>Your budgets side by side</h2>
+            <p>All your running budgets are here, from the bus ticket to the weekly groceries.</p>
+            <div class="why">
+              <b>Why?</b>
+              <div>
+                <div>
+                  <strong>How much do I have left?</strong>For every budget the blocks show what is
+                  used and what is left.
+                </div>
+                <div>
+                  <strong>Is the budget too tight?</strong>The last four times are next to it. The
+                  line is your budget.
+                </div>
+                <div>
+                  <strong>How do I change it?</strong>With “Edit” you adjust the amount and the
+                  rhythm.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span>Budgets</span>
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="assets/pictures/budgets-en-day.webp"
+                  alt="Three running budgets with their blocks"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="assets/pictures/budgets-en-night.webp"
+                  alt="Three running budgets with their blocks"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 19.06%; --y: 45.18%" aria-hidden="true">1</i
+              ><i style="--x: 8.28%; --y: 55.13%" aria-hidden="true">2</i
+              ><i style="--x: 53.98%; --y: 49.3%" aria-hidden="true">3</i
+              ><i style="--x: 24.71%; --y: 70.4%" aria-hidden="true">4</i>
+            </div>
+            <ol class="legend">
+              <li>The budget. On the right you see how much it is and from which account.</li>
+              <li>What is left, in blocks.</li>
+              <li>The last four times: above each, how much more or less it was.</li>
+              <li>Enter what it cost.</li>
+            </ol>
+            <h3>Step by step</h3>
+            <ol class="steps">
+              <li>Click <strong>“Show everything”</strong> in the menu, then “Budgets”.</li>
+              <li>
+                If the last times are always above the line, raise the budget with
+                <strong>“Edit”</strong>.
+              </li>
+              <li>When the time is up, click <strong>“Settle”</strong>.</li>
+            </ol>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>
+                At home you can enter spending on your phone too. “Entering things on your phone”
+                explains how.
               </p>
             </div>
           </section>
@@ -623,7 +720,9 @@
                 <div><strong>Something is over?</strong>Delete it, or give it an end.</div>
               </div>
             </div>
-            <div class="path">How to get there:<span>Menu</span>›<span>Payments</span></div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span>Payments</span>
+            </div>
             <div class="pins">
               <div class="window">
                 <img
@@ -633,8 +732,7 @@
                   width="1280"
                   height="860"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/payments-en-night.webp"
                   alt="The list of payments to come"
@@ -643,23 +741,95 @@
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 74.02%; --y: 9.3%" aria-hidden="true">1</i
-              ><i style="--x: 29.9%; --y: 23.05%" aria-hidden="true">2</i
-              ><i style="--x: 24.24%; --y: 39.32%" aria-hidden="true">3</i
-              ><i style="--x: 83.54%; --y: 24.56%" aria-hidden="true">4</i>
+              <i style="--x: 73.09%; --y: 10%" aria-hidden="true">1</i
+              ><i style="--x: 28.81%; --y: 24.56%" aria-hidden="true">2</i
+              ><i style="--x: 27.81%; --y: 46.67%" aria-hidden="true">3</i
+              ><i style="--x: 36.56%; --y: 46.67%" aria-hidden="true">4</i
+              ><i style="--x: 93.13%; --y: 44.58%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>What goes out and comes in until a certain day.</li>
               <li>Everything, only expenses or only income.</li>
-              <li>Every payment with its rhythm and next day. Click it to change it.</li>
-              <li>What is frozen right now. Next to each payment you freeze or delete it.</li>
+              <li>Every payment with its rhythm. Click it to change it.</li>
+              <li>In which months it is charged.</li>
+              <li>With the snowflake you freeze it, with the bin you delete it.</li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
-              <li>Open “Payments”.</li>
+              <li>Click <strong>“Show everything”</strong> in the menu, then “Payments”.</li>
               <li>Click a payment to change its amount, day or end.</li>
-              <li>With the snowflake you freeze it, with the bin you delete it.</li>
+              <li>What is frozen is listed at the top right.</li>
             </ol>
+          </section>
+          <section class="chapter" id="phone">
+            <h2>Entering things on your phone</h2>
+            <p>
+              Your phone joins in, on the same Wi-Fi, without an app and without an account. It
+              opens a page that comes straight from your computer.
+            </p>
+            <div class="why">
+              <b>Why?</b>
+              <div>
+                <div>
+                  <strong>Just paid in a shop?</strong>Enter it as soon as you are back on your own
+                  Wi-Fi. You pick the budget and type the amount.
+                </div>
+                <div>
+                  <strong>The budget no longer fits?</strong>With plus and minus you change it on
+                  the phone too.
+                </div>
+                <div>
+                  <strong>Who sees my balances?</strong>The phone only shows them once you allow it
+                  here.
+                </div>
+              </div>
+            </div>
+            <div class="path">How to get there:<span>Menu</span>›<span>Settings</span></div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="assets/pictures/phone-en-day.webp"
+                  alt="The setting that connects a phone"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="assets/pictures/phone-en-night.webp"
+                  alt="The setting that connects a phone"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 87.03%; --y: 44.46%" aria-hidden="true">1</i
+              ><i style="--x: 11.09%; --y: 50.04%" aria-hidden="true">2</i
+              ><i style="--x: 50.1%; --y: 64.42%" aria-hidden="true">3</i
+              ><i style="--x: 81.96%; --y: 74.91%" aria-hidden="true">4</i
+              ><i style="--x: 87.03%; --y: 83.07%" aria-hidden="true">5</i>
+            </div>
+            <ol class="legend">
+              <li>Allow the phone on your Wi-Fi.</li>
+              <li>Scan this with the camera, or type the address next to it into the browser.</li>
+              <li>You enter this code on the phone. It changes every few minutes.</li>
+              <li>Disconnect a phone again.</li>
+              <li>Show account balances on the phone if you want that.</li>
+            </ol>
+            <h3>Step by step</h3>
+            <ol class="steps">
+              <li>
+                Click the cog at the bottom of the menu and switch on
+                <strong>“Allow a phone on this Wi-Fi”</strong>.
+              </li>
+              <li>Scan the QR code and type the six digits on the phone.</li>
+              <li>Pick the budget on the phone, type the amount and enter it.</li>
+            </ol>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>This works as long as Centigrad is running on your computer.</p>
+              <p>The connection is not encrypted. Use it only on your own Wi-Fi, not in a café.</p>
+            </div>
           </section>
           <section class="chapter" id="purchases">
             <h2>Planning several purchases</h2>
@@ -671,7 +841,7 @@
               <b>Why?</b>
               <div>
                 <div>
-                  <strong>A console, a holiday and the car inspection in one year?</strong>The app
+                  <strong>A washing machine, a phone and a console in one year?</strong>The app
                   shows in which month each purchase fits without taking you below your limit.
                 </div>
                 <div>
@@ -679,119 +849,54 @@
                   change the order at any time.
                 </div>
                 <div>
-                  <strong>Can it be sooner?</strong>Put a purchase into a month by hand and see
-                  right away what moves.
+                  <strong>Save, pay in parts or take a contract?</strong>Three ways stand side by
+                  side, with what they cost in the end.
                 </div>
               </div>
             </div>
-            <div class="path">How to get there:<span>Menu</span>›<span>Purchases</span></div>
-            <div class="window">
-              <img
-                class="only-day"
-                src="assets/pictures/buys-en-day.webp"
-                alt="Three purchases spread over twelve months"
-                width="1280"
-                height="900"
-                loading="lazy"
-              />
-              <img
-                class="only-night"
-                src="assets/pictures/buys-en-night.webp"
-                alt="Three purchases spread over twelve months"
-                width="1280"
-                height="900"
-                loading="lazy"
-              />
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span>Purchases</span>
             </div>
-            <h3>Step by step</h3>
-            <ol class="steps">
-              <li>
-                Enter each purchase as a one-off expense, or add it right under
-                <strong>“Purchases”</strong>.
-              </li>
-              <li>Sort the list: what matters most to you is at the top.</li>
-              <li>
-                Click <strong>“Find the best order”</strong>, or click a field to put a purchase
-                into that month.
-              </li>
-            </ol>
-          </section>
-          <section class="chapter" id="worth">
-            <h2>Is it worth it?</h2>
-            <p>
-              Some things cost money first and save money later. Here you work out whether and from
-              when a purchase pays off, and which of two ways is cheaper.
-            </p>
-            <div class="why">
-              <b>Why?</b>
-              <div>
-                <div>
-                  <strong>Is an energy-saving fridge worth it?</strong>The new one costs money but
-                  uses less power. The app shows when the money is back.
-                </div>
-                <div>
-                  <strong>Bicycle instead of the bus?</strong>What the bike costs against what you
-                  save on the ticket.
-                </div>
-                <div>
-                  <strong>Big pack or small, cheap or lasting?</strong>With “What is cheaper?” you
-                  compare two ways that do the same thing.
-                </div>
-              </div>
-            </div>
-            <div class="path">How to get there:<span>Menu</span>›<span>Is it worth it?</span></div>
             <div class="pins">
               <div class="window">
                 <img
                   class="only-day"
-                  src="assets/pictures/worth-en-day.webp"
-                  alt="A fridge that pays off after nearly eight years"
+                  src="assets/pictures/buys-en-day.webp"
+                  alt="Three purchases spread over twelve months"
                   width="1280"
-                  height="860"
+                  height="1320"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
-                  src="assets/pictures/worth-en-night.webp"
-                  alt="A fridge that pays off after nearly eight years"
+                  src="assets/pictures/buys-en-night.webp"
+                  alt="Three purchases spread over twelve months"
                   width="1280"
-                  height="860"
+                  height="1320"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 32.86%; --y: 12.69%" aria-hidden="true">1</i
-              ><i style="--x: 30.9%; --y: 19.55%" aria-hidden="true">2</i
-              ><i style="--x: 27.01%; --y: 48.71%" aria-hidden="true">3</i
-              ><i style="--x: 38.61%; --y: 10.47%" aria-hidden="true">4</i
-              ><i style="--x: 45.71%; --y: 48.6%" aria-hidden="true">5</i
-              ><i style="--x: 36.11%; --y: 89.62%" aria-hidden="true">6</i>
+              <i style="--x: 82.78%; --y: 6.98%" aria-hidden="true">1</i
+              ><i style="--x: 8.28%; --y: 21.23%" aria-hidden="true">2</i
+              ><i style="--x: 36.56%; --y: 46.55%" aria-hidden="true">3</i
+              ><i style="--x: 10.31%; --y: 73.37%" aria-hidden="true">4</i
+              ><i style="--x: 43.2%; --y: 73.37%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
-              <li>
-                What you want to know: whether a purchase saves money, or which of two ways is
-                cheaper.
-              </li>
-              <li>Examples to start with, or something of your own.</li>
-              <li>Price and what it saves: less power or a fixed amount.</li>
-              <li>The answer: from when you save.</li>
-              <li>Every bar is a year after buying. Blue has not paid off yet, orange is saved.</li>
-              <li>What you can do, such as from when the money for it is there.</li>
+              <li>The app looks for the best order.</li>
+              <li>Three ways to pay for a purchase: saving, a loan or a phone contract.</li>
+              <li>Your lowest balance in every month if you do it like this.</li>
+              <li>Your purchases. With the arrows you change what comes first.</li>
+              <li>Click a field to put the purchase into that month.</li>
             </ol>
-            <div class="box example">
-              <strong>Example: a fridge for €800</strong>
-              <p>
-                It uses 100 instead of 400 kWh a year. At 35 cents per kWh you save €105 a year.
-                After 7 years and 8 months the price has paid off, after 15 years you have €775
-                more.
-              </p>
-            </div>
-            <div class="box tip">
-              <strong>Good to know</strong>
-              <p>
-                If the old one is broken anyway, only the extra cost over a plain new one counts.
-              </p>
-              <p>Prices stay the same in the sums, and there is no interest.</p>
-            </div>
+            <h3>Step by step</h3>
+            <ol class="steps">
+              <li>Enter each purchase as a one-off expense, or add it right under “Purchases”.</li>
+              <li>Sort the list: what matters most to you is at the top.</li>
+              <li>
+                Click <strong>“Find the best order”</strong>, or put a purchase into a month
+                yourself.
+              </li>
+            </ol>
           </section>
           <section class="chapter" id="what-if">
             <h2>Trying out what would happen</h2>
@@ -816,7 +921,9 @@
                 </div>
               </div>
             </div>
-            <div class="path">How to get there:<span>Menu</span>›<span>What if</span></div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span>What if</span>
+            </div>
             <div class="pins">
               <div class="window">
                 <img
@@ -826,8 +933,7 @@
                   width="1280"
                   height="860"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/scenarios-en-night.webp"
                   alt="A scenario for three weeks in Japan"
@@ -836,37 +942,41 @@
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 29.66%; --y: 12.59%" aria-hidden="true">1</i
-              ><i style="--x: 19.07%; --y: 22.14%" aria-hidden="true">2</i
-              ><i style="--x: 22.33%; --y: 58.9%" aria-hidden="true">3</i
-              ><i style="--x: 38.61%; --y: 10.47%" aria-hidden="true">4</i
-              ><i style="--x: 76.52%; --y: 41.16%" aria-hidden="true">5</i
-              ><i style="--x: 85.26%; --y: 95.42%" aria-hidden="true">6</i>
+              <i style="--x: 29.99%; --y: 13.39%" aria-hidden="true">1</i
+              ><i style="--x: 28.14%; --y: 21.88%" aria-hidden="true">2</i
+              ><i style="--x: 68.1%; --y: 23.49%" aria-hidden="true">3</i
+              ><i style="--x: 73.11%; --y: 55.8%" aria-hidden="true">4</i
+              ><i style="--x: 71.1%; --y: 78.13%" aria-hidden="true">5</i
+              ><i style="--x: 39.54%; --y: 102.43%" aria-hidden="true">6</i>
             </div>
             <ol class="legend">
-              <li>Your scenarios. With the switch you count one in or leave it out.</li>
-              <li>
-                The items: once, every month, a loan, or something that changes, such as a salary
-                that stops.
-              </li>
-              <li>Add more items.</li>
+              <li>Look at each scenario alone or at all of them together.</li>
+              <li>With the switch you count one in or leave it out.</li>
               <li>The answer: whether it works and when it is tightest.</li>
-              <li>What you start with and how far you look, up to 15 years.</li>
-              <li>The bars show it with the scenario, the lines how it would be without.</li>
+              <li>What you start with and how far you look.</li>
+              <li>The bars show it with the scenario, the lines without.</li>
+              <li>What this one scenario makes up.</li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
-              <li>Click <strong>“New scenario”</strong> and give it a name.</li>
               <li>
-                Add items: kind, amount and when. With “Changes” you pick items from your budget
-                planner, such as your salary, and how much of it stays.
+                Click <strong>“New scenario”</strong>. Start empty or take a template, such as a car
+                or building a house.
+              </li>
+              <li>
+                Add items: once, every month, a loan, or something that changes, such as a salary
+                that stops.
               </li>
               <li>Switch the scenario on and look on the right at how the coming years shift.</li>
             </ol>
             <div class="box tip">
               <strong>Good to know</strong>
               <p>
-                Your real numbers stay untouched. If you delete a scenario, everything is as before.
+                Your real numbers stay as they are. If you delete a scenario, everything is as
+                before.
+              </p>
+              <p>
+                If you live in Germany, two templates count with unemployment benefit and pension.
               </p>
             </div>
           </section>
@@ -885,8 +995,8 @@
                   paid later each have a colour.
                 </div>
                 <div>
-                  <strong>Where should the rest go?</strong>Share out the free blocks among savings
-                  goals or the reserve.
+                  <strong>How was last month?</strong>The look back counts what you saved and how
+                  often you stayed under budget.
                 </div>
               </div>
             </div>
@@ -898,26 +1008,27 @@
                   src="assets/pictures/month-en-day.webp"
                   alt="A month as a wall of blocks"
                   width="1280"
-                  height="860"
+                  height="1060"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/month-en-night.webp"
                   alt="A month as a wall of blocks"
                   width="1280"
-                  height="860"
+                  height="1060"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 81.82%; --y: 15.58%" aria-hidden="true">1</i
-              ><i style="--x: 28.94%; --y: 53.43%" aria-hidden="true">2</i
-              ><i style="--x: 23.31%; --y: 65.86%" aria-hidden="true">3</i
-              ><i style="--x: 60.25%; --y: 69.36%" aria-hidden="true">4</i>
+              <i style="--x: 80.88%; --y: 13.21%" aria-hidden="true">1</i
+              ><i style="--x: 94.53%; --y: 25.77%" aria-hidden="true">2</i
+              ><i style="--x: 8.59%; --y: 61.71%" aria-hidden="true">3</i
+              ><i style="--x: 22.37%; --y: 73.82%" aria-hidden="true">4</i
+              ><i style="--x: 61.5%; --y: 72.69%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>How many blocks are yours this month.</li>
-              <li>The four parts of your month. Below are the payments of the part you picked.</li>
+              <li>Your last month in brief.</li>
+              <li>The four parts of your month. Click one to see its payments.</li>
               <li>The payments one by one, with their day.</li>
               <li>
                 Share out free blocks among savings goals and the reserve with plus and minus.
@@ -954,10 +1065,13 @@
                   is full.
                 </div>
                 <div>
-                  <strong>Can it be quicker?</strong>With plus you put in more every month, and the
-                  month comes closer.
+                  <strong>How long would I last without income?</strong>The emergency fund works it
+                  out and suggests a goal.
                 </div>
-                <div><strong>Something is left over?</strong>Feed a pig an extra free block.</div>
+                <div>
+                  <strong>What about the bills that come once a year?</strong>The app spreads them
+                  over the months, so January does not hurt.
+                </div>
               </div>
             </div>
             <div class="path">How to get there:<span>Menu</span>›<span>Savings</span></div>
@@ -968,47 +1082,358 @@
                   src="assets/pictures/goals-en-day.webp"
                   alt="Four savings goals, each with its own pig"
                   width="1280"
-                  height="860"
+                  height="1290"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/goals-en-night.webp"
                   alt="Four savings goals, each with its own pig"
                   width="1280"
-                  height="860"
+                  height="1290"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 50.49%; --y: 9.3%" aria-hidden="true">1</i
-              ><i style="--x: 84.38%; --y: 14.91%" aria-hidden="true">2</i
-              ><i style="--x: 27.66%; --y: 77.93%" aria-hidden="true">3</i
-              ><i style="--x: 25.99%; --y: 88.76%" aria-hidden="true">4</i>
+              <i style="--x: 49.55%; --y: 6.67%" aria-hidden="true">1</i
+              ><i style="--x: 85%; --y: 10.48%" aria-hidden="true">2</i
+              ><i style="--x: 96.88%; --y: 14.43%" aria-hidden="true">3</i
+              ><i style="--x: 96.88%; --y: 27.77%" aria-hidden="true">4</i
+              ><i style="--x: 26.73%; --y: 85.87%" aria-hidden="true">5</i
+              ><i style="--x: 27.89%; --y: 91.63%" aria-hidden="true">6</i>
             </div>
             <ol class="legend">
               <li>How much is in all pigs, and which one is full next.</li>
               <li>Add a new goal.</li>
+              <li>The emergency fund: how long your money lasts without income.</li>
+              <li>What you put aside each month for big bills.</li>
               <li>
                 When the goal is full. Below it, plus and minus change what goes in every month.
               </li>
-              <li>Feed it an extra free block.</li>
+              <li>Feed it in between.</li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
               <li>
-                Click <strong>“New goal”</strong> and enter the name, the amount you want, what is
-                in it already and what goes in each month.
+                Click <strong>“New goal”</strong> and enter what you are saving for and how much you
+                need.
               </li>
               <li>Set with plus and minus what goes in every month.</li>
               <li>
-                If something is left in the month, feed a pig with <strong>“Feed it €20”</strong>.
+                If something is left in the month, feed a pig with it. Otherwise it stays available.
+              </li>
+            </ol>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>A streak counts the weeks in a row in which you put something aside.</p>
+            </div>
+          </section>
+          <section class="chapter" id="calculate">
+            <h2>Gross, net and what is left</h2>
+            <p>
+              “Calculate” begins with your salary and shows what is left of it. From here you get to
+              all the other calculators.
+            </p>
+            <div class="why">
+              <b>Why?</b>
+              <div>
+                <div>
+                  <strong>What is left of my salary?</strong>Taxes, social insurance and spending go
+                  off. The rest glows orange.
+                </div>
+                <div>
+                  <strong>What will my life cost in ten years?</strong>You set how much prices rise
+                  and see how much salary you will need then.
+                </div>
+                <div>
+                  <strong>What does a raise bring?</strong>Type the new gross pay and read what
+                  arrives net.
+                </div>
+              </div>
+            </div>
+            <div class="path">How to get there:<span>Menu</span>›<span>Calculate</span></div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="assets/pictures/reckon-en-day.webp"
+                  alt="A gross salary and what is left of it"
+                  width="1280"
+                  height="1150"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="assets/pictures/reckon-en-night.webp"
+                  alt="A gross salary and what is left of it"
+                  width="1280"
+                  height="1150"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 61.69%; --y: 6.09%" aria-hidden="true">1</i
+              ><i style="--x: 96.88%; --y: 31.13%" aria-hidden="true">2</i
+              ><i style="--x: 24.09%; --y: 46.33%" aria-hidden="true">3</i
+              ><i style="--x: 22.9%; --y: 51.89%" aria-hidden="true">4</i
+              ><i style="--x: 51.14%; --y: 69.53%" aria-hidden="true">5</i
+              ><i style="--x: 18.77%; --y: 83.58%" aria-hidden="true">6</i>
+            </div>
+            <ol class="legend">
+              <li>What is left for you every month.</li>
+              <li>Where the money goes. One block is a fixed amount.</li>
+              <li>Your gross pay per month. Next to it are your spending and tax class.</li>
+              <li>Children, church tax and the health insurer’s surcharge.</li>
+              <li>What your life costs later.</li>
+              <li>In how many years, and how much prices rise.</li>
+            </ol>
+            <h3>Step by step</h3>
+            <ol class="steps">
+              <li>
+                Open “Calculate”. Salary and spending are already there if you have entered them.
+              </li>
+              <li>
+                Check the gross pay and the tax class. <strong>“More detail”</strong> adds children
+                and church tax.
+              </li>
+              <li>Set the years and the price rise.</li>
+              <li>
+                At the bottom, under <strong>“What else would you like to know?”</strong>, are the
+                other calculators.
               </li>
             </ol>
             <div class="box tip">
               <strong>Good to know</strong>
               <p>
-                A streak counts the weeks in a row in which you put something aside. There is also a
-                small task every week.
+                The app works out gross and net for Germany. In other countries you enter your net
+                pay.
+              </p>
+              <p>It is an estimate, not a payslip.</p>
+            </div>
+          </section>
+          <section class="chapter" id="worth">
+            <h2>Is it worth it?</h2>
+            <p>
+              Some things cost money first and save money later. Here you work out whether and from
+              when a purchase pays off, which of two ways is cheaper, and what money used to be
+              worth.
+            </p>
+            <div class="why">
+              <b>Why?</b>
+              <div>
+                <div>
+                  <strong>Is an energy-saving fridge worth it?</strong>The new one costs money but
+                  uses less power. The app shows when the money is back.
+                </div>
+                <div>
+                  <strong>Big pack or small, cheap or lasting?</strong>With “What is cheaper?” you
+                  compare two ways that do the same thing.
+                </div>
+                <div>
+                  <strong>What were €100 worth in 2002?</strong>Under “Inflation” you convert
+                  between 2002 and 2076.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Calculate</span>›<span
+                >Does it save money?</span
+              >
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="assets/pictures/worth-en-day.webp"
+                  alt="A fridge that pays off after nearly eight years"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="assets/pictures/worth-en-night.webp"
+                  alt="A fridge that pays off after nearly eight years"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 36.42%; --y: 9.09%" aria-hidden="true">1</i
+              ><i style="--x: 36.42%; --y: 19.37%" aria-hidden="true">2</i
+              ><i style="--x: 7.5%; --y: 63.5%" aria-hidden="true">3</i
+              ><i style="--x: 68.91%; --y: 11.4%" aria-hidden="true">4</i
+              ><i style="--x: 71.1%; --y: 51.28%" aria-hidden="true">5</i
+              ><i style="--x: 57.01%; --y: 89.57%" aria-hidden="true">6</i>
+            </div>
+            <ol class="legend">
+              <li>What you want to know: whether it saves money, what is cheaper, or inflation.</li>
+              <li>Examples to start with, or something of your own.</li>
+              <li>What it saves: less power or a fixed amount.</li>
+              <li>The answer: from when you save.</li>
+              <li>Every bar is a year after buying. Blue has not paid off yet, orange is saved.</li>
+              <li>What you can do, such as from when the money for it is there.</li>
+            </ol>
+            <div class="box example">
+              <strong>Example: a fridge for €800</strong>
+              <p>
+                It uses 100 instead of 400 kWh a year. At 35 cents per kWh you save €105 a year.
+                After 7 years and 8 months the price has paid off, after 15 years you have €775
+                more.
+              </p>
+            </div>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>
+                If the old one is broken anyway, only the extra cost over a plain new one counts.
+              </p>
+              <p>
+                Inflation uses prices in Germany, measured by the German Federal Statistical Office.
+                From today on, you set how much they rise.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="offer">
+            <h2>What is the offer worth?</h2>
+            <p>
+              A company abroad makes you an offer. Here you see what your occupation usually pays
+              there and where you live, and how much of the gap prices and taxes explain.
+            </p>
+            <div class="why">
+              <b>Why?</b>
+              <div>
+                <div>
+                  <strong>Is the offer in the usual range?</strong>The headline names the distance
+                  to what is usual in your country.
+                </div>
+                <div>
+                  <strong>“Life is cheaper where you are.” Is that so?</strong>The app takes out the
+                  prices and taxes of both countries. What is still missing is not explained.
+                </div>
+                <div>
+                  <strong>What should I ask for?</strong>You see the salary that would be worth as
+                  much to you as the usual one where the company is.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Calculate</span>›<span
+                >What is the offer worth?</span
+              >
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="assets/pictures/offer-en-day.webp"
+                  alt="An offer from the USA for someone in Germany"
+                  width="1280"
+                  height="1290"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="assets/pictures/offer-en-night.webp"
+                  alt="An offer from the USA for someone in Germany"
+                  width="1280"
+                  height="1290"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 62.45%; --y: 10.54%" aria-hidden="true">1</i
+              ><i style="--x: 52.58%; --y: 24.45%" aria-hidden="true">2</i
+              ><i style="--x: 20.63%; --y: 44.4%" aria-hidden="true">3</i
+              ><i style="--x: 58.93%; --y: 49.21%" aria-hidden="true">4</i
+              ><i style="--x: 8.59%; --y: 59.02%" aria-hidden="true">5</i
+              ><i style="--x: 96.88%; --y: 87.68%" aria-hidden="true">6</i>
+            </div>
+            <ol class="legend">
+              <li>The result in one sentence.</li>
+              <li>Where you live, where the company is, and your occupation.</li>
+              <li>The offer, per month or per year and in both currencies.</li>
+              <li>13th and 14th salary, holiday pay and Christmas bonus count too.</li>
+              <li>Usual where the company is, your offer, and usual where you live.</li>
+              <li>What prices and taxes explain, and what they do not.</li>
+            </ol>
+            <h3>Step by step</h3>
+            <ol class="steps">
+              <li>Choose where you live, where the company is and what you do.</li>
+              <li>Enter the gross salary and click what comes on top.</li>
+              <li>If you live in an expensive city, raise the prices further down.</li>
+            </ol>
+            <div class="box example">
+              <strong>Example: €65,000 from the USA</strong>
+              <p>
+                You live in Germany and work in IT. Usual pay is €106,000 in the USA and €89,400 in
+                Germany. For you, €105,000 would be worth as much. Prices and taxes explain €1,500
+                of the gap, €39,700 stay without an explanation.
+              </p>
+            </div>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>
+                The usual salaries are averages from official statistics. They know neither your
+                skills nor the company.
+              </p>
+              <p>It is an estimate. A distance of up to 5% counts as equal.</p>
+            </div>
+          </section>
+          <section class="chapter" id="elsewhere">
+            <h2>What is it like elsewhere?</h2>
+            <p>
+              34 countries compared: how much prices have risen, what you get without a job and what
+              is left as a pension.
+            </p>
+            <div class="why">
+              <b>Why?</b>
+              <div>
+                <div>
+                  <strong>Where did life get expensive faster?</strong>The blocks show how much
+                  prices have risen since 2015.
+                </div>
+                <div>
+                  <strong>And if the job goes there?</strong>You see how much of your net pay you
+                  get as unemployment benefit, and for how long.
+                </div>
+                <div>
+                  <strong>What does it mean for the pension?</strong>The share of net pay that the
+                  mandatory pension replaces later.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Calculate</span>›<span
+                >What is it like elsewhere?</span
+              >
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="assets/pictures/lands-en-day.webp"
+                  alt="Germany and Poland side by side"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="assets/pictures/lands-en-night.webp"
+                  alt="Germany and Poland side by side"
+                  width="1280"
+                  height="860"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 73.95%; --y: 31.67%" aria-hidden="true">1</i
+              ><i style="--x: 29.99%; --y: 44.23%" aria-hidden="true">2</i
+              ><i style="--x: 56.25%; --y: 44.23%" aria-hidden="true">3</i
+              ><i style="--x: 81.03%; --y: 44.23%" aria-hidden="true">4</i>
+            </div>
+            <ol class="legend">
+              <li>Choose the other country.</li>
+              <li>How much prices have risen since 2015.</li>
+              <li>Unemployment benefit as a share of net pay, month by month.</li>
+              <li>The pension as a share of net pay.</li>
+            </ol>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>
+                The numbers are for single people with an average wage. They come from Eurostat, the
+                OECD and the World Bank.
               </p>
             </div>
           </section>
@@ -1045,8 +1470,7 @@
                   width="1280"
                   height="860"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/accounts-en-night.webp"
                   alt="Regular payments, your month and your limits"
@@ -1055,11 +1479,11 @@
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 17.86%; --y: 21.58%" aria-hidden="true">1</i
-              ><i style="--x: 60.78%; --y: 7.23%" aria-hidden="true">2</i
-              ><i style="--x: 60.78%; --y: 36.59%" aria-hidden="true">3</i
-              ><i style="--x: 60.78%; --y: 46.52%" aria-hidden="true">4</i
-              ><i style="--x: 60.78%; --y: 71.7%" aria-hidden="true">5</i>
+              <i style="--x: 15.18%; --y: 24.32%" aria-hidden="true">1</i
+              ><i style="--x: 61.41%; --y: 15.16%" aria-hidden="true">2</i
+              ><i style="--x: 61.41%; --y: 40.45%" aria-hidden="true">3</i
+              ><i style="--x: 61.41%; --y: 50.38%" aria-hidden="true">4</i
+              ><i style="--x: 62.5%; --y: 68%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>
@@ -1100,7 +1524,11 @@
                 </div>
               </div>
             </div>
-            <div class="path">How to get there:<span>Menu</span>›<span>Subscriptions</span></div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span
+                >Subscriptions</span
+              >
+            </div>
             <div class="pins">
               <div class="window">
                 <img
@@ -1110,8 +1538,7 @@
                   width="1280"
                   height="860"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/cancel-en-night.webp"
                   alt="The help for cancelling a subscription"
@@ -1120,11 +1547,11 @@
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 7.34%; --y: 16.31%" aria-hidden="true">1</i
-              ><i style="--x: 7.34%; --y: 28.26%" aria-hidden="true">2</i
-              ><i style="--x: 51.64%; --y: 16.73%" aria-hidden="true">3</i
-              ><i style="--x: 47.06%; --y: 28.25%" aria-hidden="true">4</i
-              ><i style="--x: 86.25%; --y: 56.4%" aria-hidden="true">5</i>
+              <i style="--x: 43.62%; --y: 19.06%" aria-hidden="true">1</i
+              ><i style="--x: 7.97%; --y: 32.68%" aria-hidden="true">2</i
+              ><i style="--x: 94.69%; --y: 22.56%" aria-hidden="true">3</i
+              ><i style="--x: 47.68%; --y: 32.68%" aria-hidden="true">4</i
+              ><i style="--x: 96.88%; --y: 73.84%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>By when you have to cancel so that it is not charged again.</li>
@@ -1135,17 +1562,17 @@
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
-              <li>Open “Subscriptions” and answer how often you use each one.</li>
+              <li>Click <strong>“Show everything”</strong> in the menu, then “Subscriptions”.</li>
+              <li>Say how often you use each one.</li>
               <li>Click <strong>“Cancel?”</strong> next to a subscription.</li>
-              <li>Open the page to cancel, or copy the text.</li>
-              <li>Click <strong>“I have cancelled it”</strong>.</li>
+              <li>
+                Open the page to cancel, or copy the text. Then click
+                <strong>“I have cancelled it”</strong>.
+              </li>
             </ol>
             <div class="box tip">
               <strong>Good to know</strong>
-              <p>
-                New subscriptions go in with “Add a subscription”. For well-known providers the app
-                already knows the link to cancel.
-              </p>
+              <p>For well-known providers the app already knows the link to cancel.</p>
             </div>
           </section>
           <section class="chapter" id="pay-later">
@@ -1166,12 +1593,14 @@
                   it is charged and what is left after.
                 </div>
                 <div>
-                  <strong>Right away, in 30 days or in parts?</strong>On the right you compare for a
-                  new purchase what each way does to your lowest balance.
+                  <strong>Right away, in 30 days or in parts?</strong>At the bottom you compare for
+                  a new purchase what each way does to your lowest balance.
                 </div>
               </div>
             </div>
-            <div class="path">How to get there:<span>Menu</span>›<span>Pay later</span></div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span>Pay later</span>
+            </div>
             <div class="pins">
               <div class="window">
                 <img
@@ -1179,36 +1608,37 @@
                   src="assets/pictures/later-en-day.webp"
                   alt="Purchases that are still to be charged"
                   width="1280"
-                  height="860"
+                  height="1580"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/later-en-night.webp"
                   alt="Purchases that are still to be charged"
                   width="1280"
-                  height="860"
+                  height="1580"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 57.46%; --y: 9.3%" aria-hidden="true">1</i
-              ><i style="--x: 52.02%; --y: 37.34%" aria-hidden="true">2</i
-              ><i style="--x: 26.02%; --y: 45.22%" aria-hidden="true">3</i
-              ><i style="--x: 61.25%; --y: 48.72%" aria-hidden="true">4</i>
+              <i style="--x: 56.52%; --y: 5.44%" aria-hidden="true">1</i
+              ><i style="--x: 96.88%; --y: 13.87%" aria-hidden="true">2</i
+              ><i style="--x: 52.58%; --y: 34.46%" aria-hidden="true">3</i
+              ><i style="--x: 8.59%; --y: 67.07%" aria-hidden="true">4</i
+              ><i style="--x: 8.59%; --y: 84.8%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>How much is spent already but still to be charged.</li>
               <li>What is yours, what is bought already and what a new purchase would add.</li>
-              <li>Every purchase with the day it is charged and what is left after.</li>
-              <li>Try out a new purchase: right away, in 30 days or in parts.</li>
+              <li>Every purchase with the days until it is charged.</li>
+              <li>With AI, the app reads purchases from a screenshot.</li>
+              <li>Try out a new purchase before you make it.</li>
             </ol>
             <h3>Step by step</h3>
             <ol class="steps">
               <li>
                 Enter a purchase as an expense and choose PayPal or Klarna under “How you pay”.
               </li>
-              <li>Open “Pay later”.</li>
-              <li>Try out on the right how best to pay for a new purchase.</li>
+              <li>Click <strong>“Show everything”</strong> in the menu, then “Pay later”.</li>
+              <li>Try out at the bottom how best to pay for a new purchase.</li>
             </ol>
             <div class="box tip">
               <strong>Good to know</strong>
@@ -1246,8 +1676,7 @@
                   width="1280"
                   height="860"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/import-en-night.webp"
                   alt="The page for loading a bank statement"
@@ -1256,9 +1685,9 @@
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 7.03%; --y: 28.68%" aria-hidden="true">1</i
-              ><i style="--x: 18.19%; --y: 49.74%" aria-hidden="true">2</i
-              ><i style="--x: 60.94%; --y: 29.37%" aria-hidden="true">3</i>
+              <i style="--x: 32.73%; --y: 33.18%" aria-hidden="true">1</i
+              ><i style="--x: 8.28%; --y: 51.32%" aria-hidden="true">2</i
+              ><i style="--x: 62.5%; --y: 25.49%" aria-hidden="true">3</i>
             </div>
             <ol class="legend">
               <li>Which account the bookings belong to.</li>
@@ -1275,6 +1704,86 @@
               <li>Load the file here.</li>
               <li>Check what the app found before you take it over.</li>
             </ol>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>
+                What comes back regularly is at the top. You can turn it into a subscription or a
+                budget right there.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="heating">
+            <h2>Heating without a nasty surprise</h2>
+            <p>Heating often costs a lot once a year. The app spreads it over the months.</p>
+            <div class="why">
+              <b>Why?</b>
+              <div>
+                <div>
+                  <strong>How much do I put aside?</strong>From your last bills or deliveries the
+                  app works out the amount per month.
+                </div>
+                <div>
+                  <strong>Is my advance enough?</strong>For gas, district heating, heat pumps and
+                  electricity, the last extra payment counts too.
+                </div>
+                <div>
+                  <strong>Is it getting more expensive?</strong>The prices of the last years stand
+                  side by side.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              How to get there:<span>Menu</span>›<span>Show everything</span>›<span>Heating</span>
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="assets/pictures/heating-en-day.webp"
+                  alt="A gas heating with three yearly bills"
+                  width="1280"
+                  height="1200"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="assets/pictures/heating-en-night.webp"
+                  alt="A gas heating with three yearly bills"
+                  width="1280"
+                  height="1200"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 51.01%; --y: 14.02%" aria-hidden="true">1</i
+              ><i style="--x: 26.08%; --y: 21.93%" aria-hidden="true">2</i
+              ><i style="--x: 81.65%; --y: 28.15%" aria-hidden="true">3</i
+              ><i style="--x: 23.2%; --y: 55.56%" aria-hidden="true">4</i
+              ><i style="--x: 31.69%; --y: 62.31%" aria-hidden="true">5</i>
+            </div>
+            <ol class="legend">
+              <li>What you put aside every month.</li>
+              <li>What you heat with.</li>
+              <li>Your advance.</li>
+              <li>Enter a new bill.</li>
+              <li>What it has cost you over the years.</li>
+            </ol>
+            <h3>Step by step</h3>
+            <ol class="steps">
+              <li>
+                Choose in the settings what you heat with. “Heating” then appears in the menu.
+              </li>
+              <li>
+                For heating oil, pellets, liquid gas and firewood enter your deliveries, otherwise
+                your advance and the yearly bill.
+              </li>
+              <li>Put aside the amount from the headline every month.</li>
+            </ol>
+            <div class="box tip">
+              <strong>Good to know</strong>
+              <p>
+                If heating is part of your rent, choose “None of my own (in the rent)”. The app then
+                hides it.
+              </p>
+            </div>
           </section>
           <section class="chapter" id="more">
             <h2>AI, several computers, backup</h2>
@@ -1304,28 +1813,27 @@
                   src="assets/pictures/settings-en-day.webp"
                   alt="The settings for AI, sync and your data"
                   width="1280"
-                  height="860"
+                  height="900"
                   loading="lazy"
-                />
-                <img
+                /><img
                   class="only-night"
                   src="assets/pictures/settings-en-night.webp"
                   alt="The settings for AI, sync and your data"
                   width="1280"
-                  height="860"
+                  height="900"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 29.96%; --y: 12.41%" aria-hidden="true">1</i
-              ><i style="--x: 20.8%; --y: 23.25%" aria-hidden="true">2</i
-              ><i style="--x: 38.22%; --y: 61.24%" aria-hidden="true">3</i
-              ><i style="--x: 22.25%; --y: 83.93%" aria-hidden="true">4</i
-              ><i style="--x: 52.11%; --y: 28.2%" aria-hidden="true">5</i>
+              <i style="--x: 30.78%; --y: 14.78%" aria-hidden="true">1</i
+              ><i style="--x: 19.86%; --y: 20.84%" aria-hidden="true">2</i
+              ><i style="--x: 24.25%; --y: 68.72%" aria-hidden="true">3</i
+              ><i style="--x: 34.8%; --y: 90.4%" aria-hidden="true">4</i
+              ><i style="--x: 52.42%; --y: 51.44%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>Which AI: Claude, GPT or a model on your computer.</li>
               <li>What it may read. Everything is off until you switch it on.</li>
-              <li>Choose the folder to keep several computers in step.</li>
+              <li>Choose the folder that keeps several computers in step.</li>
               <li>Save as a file or load from a file.</li>
               <li>Your vacation. On these days the bus ticket drops out, for example.</li>
             </ol>
@@ -1334,8 +1842,8 @@
               <li>Click the cog at the bottom of the menu.</li>
               <li>For AI: choose a provider, enter your own key and switch on what it may read.</li>
               <li>
-                For several computers: click <strong>“Choose folder”</strong> and take the same one
-                on each computer.
+                For several computers: click <strong>“Choose a folder”</strong> and take the same
+                one on each computer.
               </li>
             </ol>
             <div class="box tip">
@@ -1350,6 +1858,13 @@
             <h2>Words from A to Z</h2>
             <dl class="terms">
               <div>
+                <dt>Available</dt>
+                <dd>
+                  Money that is left and that you can spend. It only goes into a pig if you want it
+                  to.
+                </dd>
+              </div>
+              <div>
                 <dt>Block</dt>
                 <dd>
                   A fixed amount the app divides your month into. If you earn more, a block gets
@@ -1359,6 +1874,10 @@
               <div>
                 <dt>Budget</dt>
                 <dd>An amount you keep free for something, such as groceries every week.</dd>
+              </div>
+              <div>
+                <dt>Emergency fund</dt>
+                <dd>Money for a time without income, counted in months.</dd>
               </div>
               <div>
                 <dt>Freeze</dt>
@@ -1384,7 +1903,7 @@
               </div>
               <div>
                 <dt>Reserve</dt>
-                <dd>What is left of the month and stays in the account.</dd>
+                <dd>What you leave in the account from the month for bad weather.</dd>
               </div>
               <div>
                 <dt>Scenario</dt>
@@ -1400,6 +1919,19 @@
                   For emergencies: take money from a savings goal so that it is enough after all.
                 </dd>
               </div>
+              <div>
+                <dt>Usual</dt>
+                <dd>
+                  What an occupation pays on average in a country, according to official statistics.
+                </dd>
+              </div>
+              <div>
+                <dt>Worth as much</dt>
+                <dd>
+                  The salary that buys you as much in your country as the usual one does in the
+                  other.
+                </dd>
+              </div>
             </dl>
           </section>
           <section class="chapter" id="questions">
@@ -1407,7 +1939,10 @@
             <div class="faq">
               <details open>
                 <summary>Where are my numbers?</summary>
-                <p>In a file on your computer. There is no account, no sign-in and no server.</p>
+                <p>
+                  In a file on your computer. There is no account, no sign-in and no server on the
+                  internet. If you use your phone too, it talks directly to your computer.
+                </p>
               </details>
               <details>
                 <summary>Does Centigrad connect to my bank?</summary>
@@ -1419,8 +1954,23 @@
               <details>
                 <summary>What does the AI see?</summary>
                 <p>
-                  Only your sentence or the picture of the receipt. Balances and bookings stay with
-                  you. Everything works just as well without AI.
+                  Only what you allow in the settings, such as your sentence or the picture of the
+                  receipt. Everything is off until you switch it on. Everything else works just as
+                  well without AI.
+                </p>
+              </details>
+              <details>
+                <summary>Where are Climate, Subscriptions and the other pages?</summary>
+                <p>
+                  The menu starts short. “Show everything” brings all pages, and the app remembers
+                  it.
+                </p>
+              </details>
+              <details>
+                <summary>Does Centigrad work for other countries?</summary>
+                <p>
+                  Yes. Offers and the comparison cover 34 countries. The app only works out gross
+                  and net in everyday use, unemployment benefit and pension in detail for Germany.
                 </p>
               </details>
               <details>
@@ -1429,7 +1979,7 @@
               </details>
               <details>
                 <summary>How do I back up my numbers?</summary>
-                <p>In the settings with “Save as file”.</p>
+                <p>In the settings with “Save as a file”.</p>
               </details>
               <details>
                 <summary>What does Centigrad cost?</summary>

@@ -198,8 +198,14 @@ if (links.length) {
       for (const e of entries) {
         if (!e.isIntersecting) continue
         for (const a of links) {
-          if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true')
-          else a.removeAttribute('aria-current')
+          if (a.hash !== '#' + e.target.id) {
+            a.removeAttribute('aria-current')
+            continue
+          }
+          a.setAttribute('aria-current', 'true')
+          // The list is taller than most windows, so it follows along.
+          const nav = a.parentElement
+          nav.scrollTop = a.offsetTop - nav.clientHeight / 2
         }
       }
     },

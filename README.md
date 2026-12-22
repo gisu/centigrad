@@ -9,7 +9,7 @@ Centigrad is a free budget planner for your computer. It shows today what will b
 - [Guide](https://gisu.github.io/centigrad/guide.html)
 - [Downloads](https://github.com/gisu/centigrad/releases)
 
-Your numbers stay on your computer: no account, no sign-in, no server.
+Your numbers stay on your computer: no account, no sign-in, no server on the internet. If you use your phone too, it talks directly to your computer.
 
 Found a mistake or missing something? [Open an issue](https://github.com/gisu/centigrad/issues).
 

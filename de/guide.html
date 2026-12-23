@@ -203,6 +203,17 @@
           ><a href="#add"
             ><strong>Kann ich mir das leisten, und ab wann?</strong
             ><span>Ausgaben und Einnahmen eintragen →</span></a
+          ><a href="#check"
+            ><strong>Wo ist mein Geld diese Woche geblieben?</strong
+            ><span>Einmal die Woche abgleichen →</span></a
+          ><a href="#spending"
+            ><strong>Wofür gebe ich am meisten aus?</strong><span>Wohin dein Geld geht →</span></a
+          ><a href="#moves"
+            ><strong>Der Kunde zahlt eine Woche später. Und jetzt?</strong
+            ><span>Zahlungen verschieben →</span></a
+          ><a href="#pay"
+            ><strong>Was, wenn mein Gehalt jeden Monat anders ist?</strong
+            ><span>Gehalt und Jobs →</span></a
           ><a href="#purchases"
             ><strong>Wie bringe ich mehrere große Käufe in ein Jahr?</strong
             ><span>Mehrere Käufe planen →</span></a
@@ -235,22 +246,26 @@
       <div class="guide">
         <nav aria-label="Inhalt">
           <b>Loslegen</b><a href="#first-start">In vier Schritten startklar</a
-          ><a href="#forecast">Die Vorhersage lesen</a
+          ><a href="#forecast">Die Vorhersage lesen</a><a href="#months">Monat für Monat blättern</a
           ><a href="#climate">Wohin es langfristig geht</a><b>Jeden Tag</b
-          ><a href="#add">Ausgaben und Einnahmen eintragen</a><a href="#week">Die Woche abrechnen</a
-          ><a href="#budgets">Budgets im Blick</a><a href="#payments">Alle Zahlungen im Blick</a
+          ><a href="#add">Ausgaben und Einnahmen eintragen</a><a href="#pay">Gehalt und Jobs</a
+          ><a href="#moves">Zahlungen verschieben</a><a href="#check">Einmal die Woche abgleichen</a
+          ><a href="#week">Ein Budget abrechnen</a><a href="#budgets">Budgets im Blick</a
+          ><a href="#payments">Alle Zahlungen im Blick</a
           ><a href="#phone">Mit dem Handy eintragen</a><b>Planen</b
           ><a href="#purchases">Mehrere Käufe planen</a><a href="#what-if">Ausprobieren, was wäre</a
-          ><a href="#month">Den Monat verteilen</a><a href="#savings">Sparziele füttern</a
-          ><b>Rechnen</b><a href="#calculate">Brutto, netto und was bleibt</a
-          ><a href="#worth">Lohnt sich das?</a><a href="#offer">Was ist das Angebot wert?</a
+          ><a href="#month">Was am Monatsende bleibt</a><a href="#spending">Wohin dein Geld geht</a
+          ><a href="#savings">Sparziele füttern</a><b>Rechnen</b
+          ><a href="#calculate">Brutto, netto und was bleibt</a><a href="#worth">Lohnt sich das?</a
+          ><a href="#offer">Was ist das Angebot wert?</a
           ><a href="#elsewhere">Wie ist es woanders?</a><b>Verwalten</b
           ><a href="#accounts">Konten und Grenzen</a
           ><a href="#subscriptions">Abos prüfen und kündigen</a
           ><a href="#pay-later">Später bezahlen</a><a href="#statements">Kontoauszüge einlesen</a
           ><a href="#heating">Heizen ohne böse Überraschung</a
-          ><a href="#more">AI, mehrere Rechner, Sicherung</a><b>Nachschlagen</b
-          ><a href="#terms">Begriffe von A bis Z</a><a href="#questions">Häufige Fragen</a>
+          ><a href="#more">AI, mehrere Rechner, Sicherung</a><a href="#start-over">Neu anfangen</a
+          ><b>Nachschlagen</b><a href="#terms">Begriffe von A bis Z</a
+          ><a href="#questions">Häufige Fragen</a>
         </nav>
         <div>
           <section class="chapter" id="first-start">
@@ -301,23 +316,23 @@
           <section class="chapter" id="forecast">
             <h2>Die Vorhersage lesen</h2>
             <p>
-              Die Startseite zeigt, wie viel Geld an jedem der nächsten 14 Tage da ist. Wie ein
-              Wetterbericht sagt sie dir früh, wann es eng wird.
+              Die Startseite zeigt, wie viel Geld an jedem der nächsten Tage da ist, dazu heute und
+              die Tage davor. Wie ein Wetterbericht sagt sie dir früh, wann es eng wird.
             </p>
             <div class="why">
               <b>Wozu?</b>
               <div>
                 <div>
                   <strong>Reicht mein Geld bis zum Gehalt?</strong>Die Überschrift nennt den
-                  tiefsten Stand und den Tag, an dem wieder Geld kommt.
+                  tiefsten Stand. Darunter steht der Tag, an dem wieder Geld kommt.
                 </div>
                 <div>
                   <strong>Was wird als Nächstes abgebucht?</strong>Die nächsten Abbuchungen stehen
-                  unter den Balken.
+                  gleich unter der Überschrift.
                 </div>
                 <div>
-                  <strong>Wo stehe ich in einem halben Jahr?</strong>Mit „Alles zeigen“ kommt eine
-                  zweite Zahl dazu. Sie schaut bis zu einem Jahr voraus.
+                  <strong>Wo stehe ich in einem halben Jahr?</strong>Oben rechts steht eine zweite
+                  Zahl. Du stellst ein, ob sie eine Woche oder bis zu einem Jahr vorausschaut.
                 </div>
               </div>
             </div>
@@ -329,39 +344,40 @@
                   src="../assets/pictures/forecast-de-day.webp"
                   alt="Die Vorhersage für die nächsten 14 Tage"
                   width="1280"
-                  height="860"
+                  height="1330"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/forecast-de-night.webp"
                   alt="Die Vorhersage für die nächsten 14 Tage"
                   width="1280"
-                  height="860"
+                  height="1330"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 63.53%; --y: 15.25%" aria-hidden="true">1</i
-              ><i style="--x: 93%; --y: 15.2%" aria-hidden="true">2</i
-              ><i style="--x: 62.17%; --y: 45.74%" aria-hidden="true">3</i
-              ><i style="--x: 8.59%; --y: 67.29%" aria-hidden="true">4</i
-              ><i style="--x: 6.8%; --y: 43.26%" aria-hidden="true">5</i>
+              <i style="--x: 41.78%; --y: 15.67%" aria-hidden="true">1</i
+              ><i style="--x: 75.78%; --y: 21.76%" aria-hidden="true">2</i
+              ><i style="--x: 8.59%; --y: 28.16%" aria-hidden="true">3</i
+              ><i style="--x: 8.28%; --y: 47.53%" aria-hidden="true">4</i
+              ><i style="--x: 26.47%; --y: 59.29%" aria-hidden="true">5</i
+              ><i style="--x: 8.59%; --y: 90.21%" aria-hidden="true">6</i>
             </div>
             <ol class="legend">
               <li>Die Lage in einem Satz: wann es am knappsten ist und wann es aufklart.</li>
-              <li>Was du heute hast, alle Konten zusammen.</li>
-              <li>Jeder Balken ist ein Tag. Je dunkler das Blau, desto knapper.</li>
+              <li>Was du heute hast und was du später haben wirst.</li>
               <li>Was als Nächstes abgebucht wird.</li>
-              <li>„Alles zeigen“ holt den Rest ins Menü und mehr Zahlen auf diese Seite.</li>
+              <li>Spring in einen anderen Monat.</li>
+              <li>
+                Jeder Balken ist ein Tag. Plus heißt, es kommt mehr rein, Minus, es geht mehr raus.
+                Darunter steht der Betrag.
+              </li>
+              <li>Der gewählte Tag mit allem, was an ihm kommt und geht.</li>
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
               <li>Lies in der Überschrift, wann es am knappsten wird.</li>
               <li>Sieh darunter nach, was als Nächstes abgebucht wird.</li>
-              <li>
-                Willst du mehr wissen, klick im Menü auf <strong>„Alles zeigen“</strong>. Dann
-                wählst du, wie weit du vorausschaust, und ein Klick auf einen Balken zeigt, was an
-                dem Tag passiert.
-              </li>
+              <li>Klick auf einen Balken. Darunter steht, was an dem Tag passiert.</li>
             </ol>
             <div class="box tip">
               <strong>Gut zu wissen</strong>
@@ -369,7 +385,81 @@
                 Unter „Zeitraum“ schaltest du auf 28 Tage um. Dann stehen die Tage als Kalender mit
                 vier Wochen da.
               </p>
-              <p>Wird es dir zu viel, klick im Menü auf „Weniger zeigen“.</p>
+              <p>Schraffierte Balken sind Tage, an denen nichts passiert.</p>
+              <p>
+                Willst du weniger Seiten im Menü, klick dort auf „Weniger zeigen“. Mit „Alles
+                zeigen“ sind sie wieder da.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="months">
+            <h2>Monat für Monat blättern</h2>
+            <p>
+              Die Vorhersage geht drei Monate zurück und zwölf voraus. So siehst du, wann was
+              gezahlt wurde und was noch kommt.
+            </p>
+            <div class="why">
+              <b>Wozu?</b>
+              <div>
+                <div>
+                  <strong>Wann ging die Miete im Oktober ab?</strong>Unter dem Kalender steht jede
+                  Zahlung des Monats mit ihrem Tag.
+                </div>
+                <div>
+                  <strong>Was ging im November raus und was kam rein?</strong>Darunter steht beides
+                  zusammengerechnet.
+                </div>
+                <div>
+                  <strong>Wie viel habe ich Ende Mai?</strong>In der Leiste steht bei jedem Monat,
+                  was am Ende da ist.
+                </div>
+              </div>
+            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Vorhersage</span></div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="../assets/pictures/months-de-day.webp"
+                  alt="Der November als Kalender, mit dem Stand an jedem Abend"
+                  width="1280"
+                  height="1100"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="../assets/pictures/months-de-night.webp"
+                  alt="Der November als Kalender, mit dem Stand an jedem Abend"
+                  width="1280"
+                  height="1100"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 53.7%; --y: 6.49%" aria-hidden="true">1</i
+              ><i style="--x: 77.74%; --y: 4.86%" aria-hidden="true">2</i
+              ><i style="--x: 27.58%; --y: 17.35%" aria-hidden="true">3</i
+              ><i style="--x: 20.4%; --y: 56.07%" aria-hidden="true">4</i>
+            </div>
+            <ol class="legend">
+              <li>Was am Ende des Monats da war, verglichen mit dem Monat davor.</li>
+              <li>Blätter einen Monat zurück oder weiter. „Ab heute“ bringt dich zurück.</li>
+              <li>Oder klick direkt auf einen Monat.</li>
+              <li>Jedes Feld ist ein Tag: was abends da war und was kam oder ging.</li>
+            </ol>
+            <h3>Schritt für Schritt</h3>
+            <ol class="steps">
+              <li>Klick in der Leiste über den Balken auf einen Monat.</li>
+              <li>Klick auf einen Tag. Darunter steht, was an ihm gebucht wurde.</li>
+              <li>
+                Unter dem Kalender filterst du die Liste nach <strong>„Raus“</strong> und
+                <strong>„Rein“</strong>.
+              </li>
+            </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>
+                Für die Zeit, bevor du angefangen hast, braucht die App einen Kontoauszug. Ohne ihn
+                steht bei dem Monat „kein Auszug“.
+              </p>
             </div>
           </section>
           <section class="chapter" id="climate">
@@ -395,22 +485,20 @@
                 </div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span>Klima</span>
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Klima</span></div>
             <div class="pins">
               <div class="window">
                 <img
                   class="only-day"
                   src="../assets/pictures/climate-de-day.webp"
-                  alt="Fast vierzehn Jahre Sparen, Quartal für Quartal"
+                  alt="Die nächsten Jahre, Quartal für Quartal"
                   width="1280"
                   height="940"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/climate-de-night.webp"
-                  alt="Fast vierzehn Jahre Sparen, Quartal für Quartal"
+                  alt="Die nächsten Jahre, Quartal für Quartal"
                   width="1280"
                   height="940"
                   loading="lazy"
@@ -433,7 +521,7 @@
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
-              <li>Klick im Menü auf <strong>„Alles zeigen“</strong> und dann auf „Klima“.</li>
+              <li>Klick im Menü auf <strong>„Klima“</strong>.</li>
               <li>
                 Klick auf einen Balken oder nimm die Pfeile. Darunter steht, was du in dem Quartal
                 hast.
@@ -465,7 +553,7 @@
               </div>
             </div>
             <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Ausgabe eintragen</span>
+              So kommst du hin:<span>Menü</span>›<span>Zahlung eintragen</span>
             </div>
             <div class="pins">
               <div class="window">
@@ -500,7 +588,10 @@
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
-              <li>Klick oben im Menü auf <strong>„Ausgabe eintragen“</strong>.</li>
+              <li>
+                Klick oben im Menü auf <strong>„Zahlung eintragen“</strong>. Hier trägst du auch
+                Einnahmen ein.
+              </li>
               <li>Wähl die Art. Welche passt, steht unten.</li>
               <li>
                 Gib Namen und Betrag ein. Stimmt das Symbol nicht, tipp darauf und nimm ein anderes.
@@ -546,8 +637,9 @@
               <details open>
                 <summary>Mein Gehalt kommt manchmal früher. Was trage ich ein?</summary>
                 <p>
-                  Beim Zahltag wählst du, ob das Geld immer an dem Tag kommt, früher oder später,
-                  wenn er auf ein Wochenende fällt.
+                  Beim Zahltag wählst du, ob das Geld vorher oder danach kommt, wenn der Tag auf ein
+                  Wochenende oder einen Feiertag fällt. Kam es nur dieses Mal früher, steht unter
+                  „Gehalt und Jobs“, was du tust.
                 </p>
               </details>
               <details>
@@ -565,10 +657,246 @@
                 </p>
               </details>
             </div>
-            <p class="next"><a href="#week">Weiter: Die Woche abrechnen →</a></p>
+            <p class="next"><a href="#pay">Weiter: Gehalt und Jobs →</a></p>
+          </section>
+          <section class="chapter" id="pay">
+            <h2>Gehalt und Jobs</h2>
+            <p>
+              Nicht jedes Gehalt ist jeden Monat gleich, und manche haben zwei Jobs. Die App rechnet
+              trotzdem voraus.
+            </p>
+            <div class="why">
+              <b>Wozu?</b>
+              <div>
+                <div>
+                  <strong>Mein Gehalt schwankt. Womit rechnet die App?</strong>Mit dem Schnitt der
+                  letzten sechs Monate. Er gilt als geschätzt, bis du den echten Betrag einträgst.
+                </div>
+                <div>
+                  <strong>Ich habe zwei Jobs. Geht das?</strong>Ja, jeder Job hat eigene
+                  Arbeitstage, Schichten und eigenen Urlaub.
+                </div>
+                <div>
+                  <strong>Und das Weihnachtsgeld?</strong>Kreuz es an und trag Betrag und Monat ein.
+                  Es zählt nur in diesem Monat, genauso wie Urlaubsgeld und 13. Gehalt.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              So kommst du hin:<span>Menü</span>›<span>Konten</span>›<span>Einnahmen</span>
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="../assets/pictures/pay-de-day.webp"
+                  alt="Eine Einnahme, die schwankt, mit den nächsten Zahltagen"
+                  width="1280"
+                  height="1180"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="../assets/pictures/pay-de-night.webp"
+                  alt="Eine Einnahme, die schwankt, mit den nächsten Zahltagen"
+                  width="1280"
+                  height="1180"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 27.37%; --y: 21.27%" aria-hidden="true">1</i
+              ><i style="--x: 4.45%; --y: 52.76%" aria-hidden="true">2</i
+              ><i style="--x: 24.77%; --y: 78.44%" aria-hidden="true">3</i
+              ><i style="--x: 70.96%; --y: 15.6%" aria-hidden="true">4</i
+              ><i style="--x: 91.18%; --y: 62.88%" aria-hidden="true">5</i>
+            </div>
+            <ol class="legend">
+              <li>Hier wählst du „schwankt“.</li>
+              <li>Was in den letzten Monaten ankam. Ein Monat reicht für den Anfang.</li>
+              <li>Der Zahltag, und was passiert, wenn er auf ein Wochenende fällt.</li>
+              <li>Mit welchem Betrag die App rechnet.</li>
+              <li>Ist das Geld schon da, klick hier.</li>
+            </ol>
+            <h3>Schritt für Schritt</h3>
+            <ol class="steps">
+              <li>
+                Klick auf <strong>„Zahlung eintragen“</strong> und wähl <strong>„Einnahme“</strong>,
+                oder öffne deine Einnahme unter „Konten“.
+              </li>
+              <li>Wähl <strong>„schwankt“</strong> und trag ein, was zuletzt ankam.</li>
+              <li>
+                Rund um den Zahltag fragt dich die Startseite, wie viel es wirklich ist. Trag es
+                dort ein.
+              </li>
+              <li>
+                Hast du mehrere Jobs, klick unter „Wann du arbeitest“ auf <strong>„+ Job“</strong>.
+              </li>
+            </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>Geschätzte Beträge haben ein ≈, und die Balken sind gestrichelt.</p>
+              <p>
+                Ist das Gehalt früher da als geplant? Klick in der Einnahme beim Zahltag auf „Schon
+                da“. Dann zählt es nicht doppelt.
+              </p>
+            </div>
+            <p class="next"><a href="#moves">Weiter: Zahlungen verschieben →</a></p>
+          </section>
+          <section class="chapter" id="moves">
+            <h2>Zahlungen verschieben</h2>
+            <p>
+              Was du planst, ist ein Soll. Kommt eine Zahlung früher, später oder gar nicht, sagst
+              du es der App, auch noch im Nachhinein.
+            </p>
+            <div class="why">
+              <b>Wozu?</b>
+              <div>
+                <div>
+                  <strong>Der Kunde zahlt eine Woche später?</strong>Leg die Zahlung auf den neuen
+                  Tag. Nur dieses eine Mal, der Rest bleibt, wie er ist.
+                </div>
+                <div>
+                  <strong>Die Waschmaschine doch erst nächsten Monat?</strong>Auch was schon vorbei
+                  ist, verschiebst du noch.
+                </div>
+                <div>
+                  <strong>Schon abgebucht, obwohl erst morgen geplant?</strong>Dann zählt es ab
+                  heute und morgen nicht noch einmal.
+                </div>
+              </div>
+            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Vorhersage</span></div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="../assets/pictures/moves-de-day.webp"
+                  alt="Ein Tag mit drei geplanten Zahlungen und den Knöpfen zum Verschieben"
+                  width="1280"
+                  height="1010"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="../assets/pictures/moves-de-night.webp"
+                  alt="Ein Tag mit drei geplanten Zahlungen und den Knöpfen zum Verschieben"
+                  width="1280"
+                  height="1010"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 36.92%; --y: 25.7%" aria-hidden="true">1</i
+              ><i style="--x: 68.82%; --y: 95.56%" aria-hidden="true">2</i
+              ><i style="--x: 80.73%; --y: 95.56%" aria-hidden="true">3</i
+              ><i style="--x: 90.62%; --y: 95.56%" aria-hidden="true">4</i>
+            </div>
+            <ol class="legend">
+              <li>Klick auf den Tag, an dem die Zahlung steht.</li>
+              <li>Sie ist schon vom Konto gegangen oder schon da.</li>
+              <li>Leg sie auf einen anderen Tag.</li>
+              <li>Dieses Mal kommt sie nicht.</li>
+            </ol>
+            <h3>Schritt für Schritt</h3>
+            <ol class="steps">
+              <li>Klick in der Vorhersage auf den Tag.</li>
+              <li>Klick neben der Zahlung auf <strong>„Anderer Tag“</strong>.</li>
+              <li>
+                Tipp auf den neuen Tag, oder nimm <strong>„Morgen“</strong>,
+                <strong>„In einer Woche“</strong> oder <strong>„Nächsten Monat“</strong>.
+              </li>
+              <li>
+                Die App sagt dir sofort, was das für dein Geld heißt. Mit
+                <strong>„Rückgängig“</strong> liegt alles wieder wie vorher.
+              </li>
+            </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>
+                An Tagen, die schon vorbei sind, heißen die Knöpfe „Kommt noch“ und „Kam nicht“.
+              </p>
+            </div>
+            <p class="next"><a href="#check">Weiter: Einmal die Woche abgleichen →</a></p>
+          </section>
+          <section class="chapter" id="check">
+            <h2>Einmal die Woche abgleichen</h2>
+            <p>
+              Geplant ist das eine, abgebucht das andere. Einmal in der Woche vergleicht die App
+              beides mit dir.
+            </p>
+            <div class="why">
+              <b>Wozu?</b>
+              <div>
+                <div>
+                  <strong>Kam alles so, wie geplant?</strong>Du hakst ab, was wirklich gekommen ist,
+                  oder lässt das deinen Kontoauszug machen.
+                </div>
+                <div>
+                  <strong>Mehr übrig als gedacht?</strong>Dann gibt es ein Lob, und du entscheidest,
+                  ob das Geld verfügbar bleibt oder ins Sparschwein geht.
+                </div>
+                <div>
+                  <strong>Es fehlt etwas?</strong>Die App sucht mit dir. Was sich nicht klären
+                  lässt, liegt im Nebel.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              So kommst du hin:<span>Menü</span>›<span>Konten</span>›<span>Woche abgleichen</span>
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="../assets/pictures/check-de-day.webp"
+                  alt="Der Wochenabgleich mit 72 € mehr als gedacht"
+                  width="1280"
+                  height="980"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="../assets/pictures/check-de-night.webp"
+                  alt="Der Wochenabgleich mit 72 € mehr als gedacht"
+                  width="1280"
+                  height="980"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 31.97%; --y: 22.21%" aria-hidden="true">1</i
+              ><i style="--x: 60.62%; --y: 22.21%" aria-hidden="true">2</i
+              ><i style="--x: 6.56%; --y: 53.82%" aria-hidden="true">3</i
+              ><i style="--x: 61.72%; --y: 72.8%" aria-hidden="true">4</i
+              ><i style="--x: 61.88%; --y: 30.09%" aria-hidden="true">5</i
+              ><i style="--x: 62.97%; --y: 53.45%" aria-hidden="true">6</i
+              ><i style="--x: 84.04%; --y: 68.1%" aria-hidden="true">7</i>
+            </div>
+            <ol class="legend">
+              <li>Was wirklich auf deinen Konten ist.</li>
+              <li>Oder lies deinen Kontoauszug ein. Dann hakt die App ab, was sie darin findet.</li>
+              <li>Nimm den Haken weg, wenn etwas nicht gekommen ist.</li>
+              <li>War es mehr oder weniger, ändere den Betrag.</li>
+              <li>Was dabei herauskommt.</li>
+              <li>Wohin mit dem, was übrig ist.</li>
+              <li>Damit ist die Woche fertig.</li>
+            </ol>
+            <h3>Schritt für Schritt</h3>
+            <ol class="steps">
+              <li>
+                Klick auf der Startseite auf <strong>„Jetzt abgleichen“</strong>, wenn die App dich
+                erinnert, oder unter „Konten“ auf <strong>„Woche abgleichen“</strong>.
+              </li>
+              <li>Trag deine Kontostände ein oder lies die Kontoauszüge ein.</li>
+              <li>Geh die geplanten Zahlungen durch und hak ab.</li>
+              <li>Klick auf <strong>„Woche abschließen“</strong>.</li>
+            </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>
+                An welchem Tag die App dich erinnert, stellst du in den Einstellungen unter „Dein
+                Monat“ ein. Mit „nie“ schaltest du es aus.
+              </p>
+            </div>
+            <p class="next"><a href="#week">Weiter: Ein Budget abrechnen →</a></p>
           </section>
           <section class="chapter" id="week">
-            <h2>Die Woche abrechnen</h2>
+            <h2>Ein Budget abrechnen</h2>
             <p>
               Ein Budget wie der Wochenendeinkauf ist erst einmal nur geschätzt. Nach dem Einkauf
               trägst du ein, was es wirklich gekostet hat.
@@ -577,7 +905,7 @@
               <b>Wozu?</b>
               <div>
                 <div>
-                  <strong>Wie viel ist vom Einkauf übrig?</strong>Die Blöcke zeigen, was ausgegeben
+                  <strong>Wie viel ist vom Einkauf übrig?</strong>Der Balken zeigt, was ausgegeben
                   ist und was bleibt.
                 </div>
                 <div>
@@ -600,29 +928,31 @@
                   src="../assets/pictures/settle-de-day.webp"
                   alt="Der Wochenendeinkauf wird abgerechnet"
                   width="1280"
-                  height="860"
+                  height="1000"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/settle-de-night.webp"
                   alt="Der Wochenendeinkauf wird abgerechnet"
                   width="1280"
-                  height="860"
+                  height="1000"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 96.08%; --y: 4.65%" aria-hidden="true">1</i
-              ><i style="--x: 8.28%; --y: 55.77%" aria-hidden="true">2</i
-              ><i style="--x: 8.28%; --y: 72.86%" aria-hidden="true">3</i
-              ><i style="--x: 8.28%; --y: 86.76%" aria-hidden="true">4</i
-              ><i style="--x: 74.02%; --y: 61.65%" aria-hidden="true">5</i>
+              <i style="--x: 96.08%; --y: 4.6%" aria-hidden="true">1</i
+              ><i style="--x: 8.28%; --y: 32.5%" aria-hidden="true">2</i
+              ><i style="--x: 8.28%; --y: 47.66%" aria-hidden="true">3</i
+              ><i style="--x: 8.28%; --y: 59.62%" aria-hidden="true">4</i
+              ><i style="--x: 74.02%; --y: 45.52%" aria-hidden="true">5</i
+              ><i style="--x: 37.31%; --y: 77.62%" aria-hidden="true">6</i>
             </div>
             <ol class="legend">
-              <li>Welches Budget und welche Woche.</li>
-              <li>Was es gekostet hat, mit dem Regler oder genau eingetippt.</li>
+              <li>Welches Budget es ist.</li>
+              <li>Was es gekostet hat. Zieh am Balken oder tipp den Betrag genau ein.</li>
               <li>Wohin der Rest geht. Ohne Wahl bleibt er auf dem Konto verfügbar.</li>
               <li>Bons oder Rechnungen dazulegen, auch mehrere auf einmal.</li>
               <li>Das Bild zeigt, wo der Rest landet.</li>
+              <li>Die letzten vier Male. Plus heißt, du bist unter dem Budget geblieben.</li>
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
@@ -652,59 +982,54 @@
               <b>Wozu?</b>
               <div>
                 <div>
-                  <strong>Wie viel habe ich noch?</strong>Die Blöcke zeigen für jedes Budget, was
-                  verbraucht ist und was bleibt.
+                  <strong>Wie viel habe ich noch?</strong>Die Überschrift nennt den Betrag und den
+                  Tag, bis zu dem er reichen muss.
                 </div>
                 <div>
-                  <strong>Ist das Budget zu knapp?</strong>Die letzten vier Male stehen daneben. Der
-                  Strich ist dein Budget.
+                  <strong>Ist das Budget zu knapp?</strong>Darunter stehen die letzten vier Male:
+                  unter dem Budget mit Plus, darüber mit Minus.
                 </div>
                 <div>
-                  <strong>Wie ändere ich es?</strong>Mit „Bearbeiten“ passt du Betrag und Rhythmus
-                  an.
+                  <strong>Passt der Betrag noch?</strong>Liegst du viermal hintereinander darunter
+                  oder darüber, schlägt die App einen neuen vor.
                 </div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span>Budgets</span>
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Budgets</span></div>
             <div class="pins">
               <div class="window">
                 <img
                   class="only-day"
                   src="../assets/pictures/budgets-de-day.webp"
-                  alt="Drei laufende Budgets mit ihren Blöcken"
+                  alt="Laufende Budgets mit dem, was noch übrig ist"
                   width="1280"
-                  height="860"
+                  height="1000"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/budgets-de-night.webp"
-                  alt="Drei laufende Budgets mit ihren Blöcken"
+                  alt="Laufende Budgets mit dem, was noch übrig ist"
                   width="1280"
-                  height="860"
+                  height="1000"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 19.23%; --y: 45.18%" aria-hidden="true">1</i
-              ><i style="--x: 8.28%; --y: 55.13%" aria-hidden="true">2</i
-              ><i style="--x: 53.98%; --y: 49.3%" aria-hidden="true">3</i
-              ><i style="--x: 31.91%; --y: 70.4%" aria-hidden="true">4</i>
+              <i style="--x: 54.43%; --y: 47.62%" aria-hidden="true">1</i
+              ><i style="--x: 52.58%; --y: 56.69%" aria-hidden="true">2</i
+              ><i style="--x: 34.9%; --y: 66.21%" aria-hidden="true">3</i
+              ><i style="--x: 33.22%; --y: 85.79%" aria-hidden="true">4</i>
             </div>
             <ol class="legend">
-              <li>Das Budget. Rechts steht, wie viel es ist und von welchem Konto.</li>
-              <li>Was noch übrig ist, in Blöcken.</li>
-              <li>Die letzten vier Male: darüber, wie viel mehr oder weniger es war.</li>
-              <li>Trag ein, was es gekostet hat.</li>
+              <li>Was noch da ist und bis wann es reichen muss.</li>
+              <li>Je mehr Orange, desto mehr ist noch übrig.</li>
+              <li>Die letzten Male, zusammen und einzeln.</li>
+              <li>Trag ein, was es gekostet hat, oder ändere das Budget.</li>
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
-              <li>Klick im Menü auf <strong>„Alles zeigen“</strong> und dann auf „Budgets“.</li>
-              <li>
-                Liegen die letzten Male immer über dem Strich, heb das Budget mit
-                <strong>„Bearbeiten“</strong> an.
-              </li>
+              <li>Klick im Menü auf <strong>„Budgets“</strong>.</li>
               <li>Ist die Zeit um, klick auf <strong>„Abrechnen“</strong>.</li>
+              <li>Betrag und Rhythmus änderst du mit <strong>„Bearbeiten“</strong>.</li>
             </ol>
             <div class="box tip">
               <strong>Gut zu wissen</strong>
@@ -728,15 +1053,13 @@
                   zusammen, was bis dahin rausgeht und reinkommt.
                 </div>
                 <div>
-                  <strong>Eine Zahlung fällt diesen Monat aus?</strong>Frier sie ein. Sie zählt dann
-                  nicht mit und bleibt in der Liste.
+                  <strong>Etwas läuft eine Weile nicht?</strong>Frier es ein. Es zählt dann nicht
+                  mit und bleibt in der Liste.
                 </div>
                 <div><strong>Etwas ist vorbei?</strong>Lösch es, oder gib ihm ein Ende.</div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span>Zahlungen</span>
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Zahlungen</span></div>
             <div class="pins">
               <div class="window">
                 <img
@@ -770,10 +1093,17 @@
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
-              <li>Klick im Menü auf <strong>„Alles zeigen“</strong> und dann auf „Zahlungen“.</li>
+              <li>Klick im Menü auf <strong>„Zahlungen“</strong>.</li>
               <li>Klick auf eine Zahlung, um Betrag, Tag oder Ende zu ändern.</li>
               <li>Was eingefroren ist, steht oben rechts.</li>
             </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>
+                Kommt eine Zahlung nur dieses eine Mal später oder gar nicht, verschieb sie in der
+                Vorhersage. Wie das geht, steht unter „Zahlungen verschieben“.
+              </p>
+            </div>
           </section>
           <section class="chapter" id="phone">
             <h2>Mit dem Handy eintragen</h2>
@@ -871,9 +1201,7 @@
                 </div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span>Käufe</span>
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Käufe</span></div>
             <div class="pins">
               <div class="window">
                 <img
@@ -940,9 +1268,7 @@
                 </div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span>Planspiele</span>
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Planspiele</span></div>
             <div class="pins">
               <div class="window">
                 <img
@@ -950,23 +1276,23 @@
                   src="../assets/pictures/scenarios-de-day.webp"
                   alt="Ein Planspiel für drei Wochen Japan"
                   width="1280"
-                  height="860"
+                  height="1000"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/scenarios-de-night.webp"
                   alt="Ein Planspiel für drei Wochen Japan"
                   width="1280"
-                  height="860"
+                  height="1000"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 28.47%; --y: 13.39%" aria-hidden="true">1</i
-              ><i style="--x: 28.14%; --y: 21.88%" aria-hidden="true">2</i
-              ><i style="--x: 69.12%; --y: 17.44%" aria-hidden="true">3</i
-              ><i style="--x: 73.52%; --y: 49.76%" aria-hidden="true">4</i
-              ><i style="--x: 71.1%; --y: 72.08%" aria-hidden="true">5</i
-              ><i style="--x: 39.54%; --y: 96.39%" aria-hidden="true">6</i>
+              <i style="--x: 28.47%; --y: 11.52%" aria-hidden="true">1</i
+              ><i style="--x: 28.14%; --y: 18.82%" aria-hidden="true">2</i
+              ><i style="--x: 69.12%; --y: 15%" aria-hidden="true">3</i
+              ><i style="--x: 73.52%; --y: 42.79%" aria-hidden="true">4</i
+              ><i style="--x: 71.1%; --y: 61.99%" aria-hidden="true">5</i
+              ><i style="--x: 39.54%; --y: 82.89%" aria-hidden="true">6</i>
             </div>
             <ol class="legend">
               <li>Schau jedes Planspiel einzeln an oder alle zusammen.</li>
@@ -1000,24 +1326,25 @@
             </div>
           </section>
           <section class="chapter" id="month">
-            <h2>Den Monat verteilen</h2>
+            <h2>Was am Monatsende bleibt</h2>
             <p>
-              Hier siehst du deinen Monat als Wand aus Blöcken. Jeder Block ist ein fester Betrag.
+              Hier siehst du in Euro, was du aus dem Vormonat mitnimmst, was dazukommt, was weggeht
+              und was am Ende übrig ist.
             </p>
             <div class="why">
               <b>Wozu?</b>
               <div>
                 <div>
-                  <strong>Wie viel bleibt mir diesen Monat?</strong>Die Überschrift sagt, wie viele
-                  Blöcke dir gehören.
+                  <strong>Wie viel bleibt mir diesen Monat?</strong>Die Überschrift nennt den
+                  Betrag. Darin steckt auch, was vom Vormonat übrig war.
                 </div>
                 <div>
-                  <strong>Wo geht mein Geld hin?</strong>Fixkosten, Alltag und was später bezahlt
-                  wird, haben je eine Farbe.
+                  <strong>Wo geht mein Geld hin?</strong>Das Kreisdiagramm zeigt jede Kategorie mit
+                  Prozent und Euro.
                 </div>
                 <div>
-                  <strong>Wie war der letzte Monat?</strong>Der Rückblick zählt, was du gespart hast
-                  und wie oft du unter dem Budget warst.
+                  <strong>Wächst mein Überschuss?</strong>Weiter unten siehst du, wohin er sich in
+                  sechs Monaten entwickelt.
                 </div>
               </div>
             </div>
@@ -1027,39 +1354,42 @@
                 <img
                   class="only-day"
                   src="../assets/pictures/month-de-day.webp"
-                  alt="Ein Monat als Wand aus Blöcken"
+                  alt="Der Januar in Euro: was reinkommt, was rausgeht und was bleibt"
                   width="1280"
-                  height="1060"
+                  height="1500"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/month-de-night.webp"
-                  alt="Ein Monat als Wand aus Blöcken"
+                  alt="Der Januar in Euro: was reinkommt, was rausgeht und was bleibt"
                   width="1280"
-                  height="1060"
+                  height="1500"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 88.69%; --y: 13.21%" aria-hidden="true">1</i
-              ><i style="--x: 94.53%; --y: 25.77%" aria-hidden="true">2</i
-              ><i style="--x: 8.59%; --y: 63.76%" aria-hidden="true">3</i
-              ><i style="--x: 24.05%; --y: 75.87%" aria-hidden="true">4</i
-              ><i style="--x: 61.5%; --y: 74.74%" aria-hidden="true">5</i>
+              <i style="--x: 82.99%; --y: 9.87%" aria-hidden="true">1</i
+              ><i style="--x: 27.72%; --y: 17.48%" aria-hidden="true">2</i
+              ><i style="--x: 25.78%; --y: 36.96%" aria-hidden="true">3</i
+              ><i style="--x: 12.34%; --y: 59.1%" aria-hidden="true">4</i
+              ><i style="--x: 39.84%; --y: 59.1%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
-              <li>Wie viele Blöcke diesen Monat dir gehören.</li>
-              <li>Dein letzter Monat in Kürze.</li>
-              <li>Die vier Teile deines Monats. Klick auf einen, um seine Zahlungen zu sehen.</li>
-              <li>Die Zahlungen einzeln, mit ihrem Tag.</li>
-              <li>Verteil freie Blöcke mit Plus und Minus auf Sparziele und die Reserve.</li>
+              <li>Was am Monatsende übrig ist.</li>
+              <li>Dieser Monat oder der nächste.</li>
+              <li>
+                Schritt für Schritt vom Vormonat bis zum Monatsende. Orange kommt rein, Blau geht
+                raus.
+              </li>
+              <li>Wohin dein Geld geht, in Prozent.</li>
+              <li>Jede Kategorie in Euro. Klick darauf und sieh, was dahintersteckt.</li>
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
-              <li>Öffne „Monat“. Oben wählst du Monat, Jahr oder Rückblick.</li>
-              <li>Klick auf einen der vier Teile, um seine Zahlungen zu sehen.</li>
+              <li>Öffne „Monat“. Oben wählst du Monat, Verlauf, Jahr oder Rückblick.</li>
+              <li>Klick auf eine Kategorie, um ihre Zahlungen zu sehen.</li>
               <li>
-                Verteil rechts die freien Blöcke. Was du nicht verteilst, geht in den nächsten
-                Monat.
+                Unter <strong>„Überschuss verteilen“</strong> legst du etwas auf Sparziele und die
+                Reserve. Was du nicht verteilst, geht in den nächsten Monat.
               </li>
             </ol>
             <div class="box tip">
@@ -1068,6 +1398,81 @@
                 Dein Monat beginnt an dem Tag, den du unter „Konten“ einstellst, am besten am
                 Zahltag.
               </p>
+              <p>
+                Kommt das Gehalt wegen eines Feiertags früher, zählt es trotzdem zu dem Monat, für
+                den es gedacht ist.
+              </p>
+            </div>
+            <p class="next"><a href="#spending">Weiter: Wohin dein Geld geht →</a></p>
+          </section>
+          <section class="chapter" id="spending">
+            <h2>Wohin dein Geld geht</h2>
+            <p>
+              Der Verlauf zeigt, was Lebensmittel, Auto, Gaming und alles andere Monat für Monat
+              gekostet hat.
+            </p>
+            <div class="why">
+              <b>Wozu?</b>
+              <div>
+                <div>
+                  <strong>Wann habe ich am meisten ausgegeben?</strong>Die Überschrift nennt den
+                  Monat und wie weit er über dem Üblichen liegt.
+                </div>
+                <div>
+                  <strong>Was kosten mich Spiele im Monat?</strong>Jede Kategorie hat eine Zeile mit
+                  dem üblichen Betrag und dem teuersten Monat.
+                </div>
+                <div>
+                  <strong>Muss ich alles selbst zuordnen?</strong>Nein, die App erkennt die
+                  Kategorie am Namen. Stimmt eine nicht, änderst du sie, einmal oder für immer.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              So kommst du hin:<span>Menü</span>›<span>Monat</span>›<span>Verlauf</span>
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="../assets/pictures/history-de-day.webp"
+                  alt="Die Ausgaben der letzten sechs Monate, der November war am teuersten"
+                  width="1280"
+                  height="1100"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="../assets/pictures/history-de-night.webp"
+                  alt="Die Ausgaben der letzten sechs Monate, der November war am teuersten"
+                  width="1280"
+                  height="1100"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 40.13%; --y: 6%" aria-hidden="true">1</i
+              ><i style="--x: 55.06%; --y: 19.02%" aria-hidden="true">2</i
+              ><i style="--x: 11.41%; --y: 47.23%" aria-hidden="true">3</i
+              ><i style="--x: 8.28%; --y: 85.36%" aria-hidden="true">4</i>
+            </div>
+            <ol class="legend">
+              <li>Hier wechselst du zum Verlauf.</li>
+              <li>Der teuerste Monat.</li>
+              <li>Die Linie zeigt einen üblichen Monat.</li>
+              <li>Klick auf eine Kategorie, um nur sie zu sehen.</li>
+            </ol>
+            <h3>Schritt für Schritt</h3>
+            <ol class="steps">
+              <li>Lies zuerst einen Kontoauszug ein, am besten über mehrere Monate.</li>
+              <li>Öffne „Monat“ und klick oben auf <strong>„Verlauf“</strong>.</li>
+              <li>
+                Klick auf eine Kategorie und dann auf einen Monat. Darunter stehen die einzelnen
+                Buchungen.
+              </li>
+              <li>Gehört eine Buchung woandershin, wähl daneben die richtige Kategorie.</li>
+            </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>Der laufende Monat ist heller. Er zeigt auch, was noch geplant ist.</p>
             </div>
           </section>
           <section class="chapter" id="savings">
@@ -1158,8 +1563,8 @@
               <b>Wozu?</b>
               <div>
                 <div>
-                  <strong>Was bleibt von meinem Gehalt?</strong>Steuern, Sozialabgaben und Ausgaben
-                  gehen ab. Der Rest leuchtet orange.
+                  <strong>Was bleibt von meinem Gehalt?</strong>Der erste Kreis zeigt Steuern und
+                  Sozialabgaben vom Brutto, der zweite deine Ausgaben vom Netto.
                 </div>
                 <div>
                   <strong>Was kostet mein Leben in zehn Jahren?</strong>Du stellst ein, wie stark
@@ -1179,31 +1584,34 @@
                   src="../assets/pictures/reckon-de-day.webp"
                   alt="Ein Bruttogehalt und was davon bleibt"
                   width="1280"
-                  height="1150"
+                  height="1560"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/reckon-de-night.webp"
                   alt="Ein Bruttogehalt und was davon bleibt"
                   width="1280"
-                  height="1150"
+                  height="1560"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 69.63%; --y: 6.09%" aria-hidden="true">1</i
-              ><i style="--x: 96.88%; --y: 31.13%" aria-hidden="true">2</i
-              ><i style="--x: 24.09%; --y: 46.33%" aria-hidden="true">3</i
-              ><i style="--x: 26.47%; --y: 51.89%" aria-hidden="true">4</i
-              ><i style="--x: 53.75%; --y: 69.53%" aria-hidden="true">5</i
-              ><i style="--x: 18.77%; --y: 83.58%" aria-hidden="true">6</i>
+              <i style="--x: 69.63%; --y: 4.49%" aria-hidden="true">1</i
+              ><i style="--x: 10.16%; --y: 12.58%" aria-hidden="true">2</i
+              ><i style="--x: 76.46%; --y: 11.39%" aria-hidden="true">3</i
+              ><i style="--x: 10.16%; --y: 34.88%" aria-hidden="true">4</i
+              ><i style="--x: 21.5%; --y: 60.15%" aria-hidden="true">5</i
+              ><i style="--x: 5.78%; --y: 80.09%" aria-hidden="true">6</i>
             </div>
             <ol class="legend">
               <li>Was dir im Monat bleibt.</li>
-              <li>Wohin das Geld geht. Ein Block ist ein fester Betrag.</li>
-              <li>Dein Brutto im Monat. Daneben stehen Ausgaben und Steuerklasse.</li>
-              <li>Kinder, Kirchensteuer und Zusatzbeitrag der Krankenkasse.</li>
-              <li>Was dein Leben später kostet.</li>
-              <li>In wie vielen Jahren, und wie stark die Preise steigen.</li>
+              <li>Vom Brutto gehen Steuern und Sozialabgaben ab.</li>
+              <li>Jeder Abzug einzeln, von der Lohnsteuer bis zur Arbeitslosenversicherung.</li>
+              <li>Vom Netto gehen deine Ausgaben ab. Der Rest gehört dir.</li>
+              <li>
+                Dein Brutto, im Jahr oder im Monat. Daneben Ausgaben, Steuerklasse, Kinder,
+                Kirchensteuer und Krankenversicherung.
+              </li>
+              <li>Was dein Leben später kostet, und wie viel Gehalt du dann brauchst.</li>
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
@@ -1211,8 +1619,8 @@
                 Öffne „Rechnen“. Gehalt und Ausgaben stehen schon da, wenn du sie eingetragen hast.
               </li>
               <li>
-                Prüf das Brutto und die Steuerklasse. Mit <strong>„Genauer rechnen“</strong> kommen
-                Kinder und Kirche dazu.
+                Prüf Brutto, Steuerklasse und Kirchensteuer. Zahlst du keine, wähl
+                <strong>„0 % (keine)“</strong>.
               </li>
               <li>Stell die Jahre und den Preisanstieg ein.</li>
               <li>
@@ -1227,6 +1635,7 @@
                 Netto ein.
               </p>
               <p>Es ist eine Schätzung, keine Abrechnung.</p>
+              <p>Die App merkt sich, was du eingibst.</p>
             </div>
           </section>
           <section class="chapter" id="worth">
@@ -1399,23 +1808,23 @@
           <section class="chapter" id="elsewhere">
             <h2>Wie ist es woanders?</h2>
             <p>
-              34 Länder im Vergleich: wie stark die Preise gestiegen sind, was du ohne Job bekommst
-              und was von der Rente bleibt.
+              34 Länder im Vergleich: was dein Leben dort kosten würde, was du ohne Job bekommst und
+              was in der Rente bleibt.
             </p>
             <div class="why">
               <b>Wozu?</b>
               <div>
                 <div>
-                  <strong>Wo wurde das Leben schneller teurer?</strong>Die Blöcke zeigen den Anstieg
-                  der Preise seit 2015.
+                  <strong>Was würde mein Leben dort kosten?</strong>Die App rechnet deine Ausgaben
+                  auf die Preise des anderen Landes um.
                 </div>
                 <div>
-                  <strong>Und wenn dort der Job wegfällt?</strong>Du siehst, wie viel vom Netto du
-                  als Arbeitslosengeld bekommst und wie lange.
+                  <strong>Und wenn dort der Job wegfällt?</strong>Du siehst in Euro, was du als
+                  Arbeitslosengeld bekommst und wie lange.
                 </div>
                 <div>
-                  <strong>Was heißt das für die Rente?</strong>Der Anteil vom Netto, den die
-                  Pflichtrente später ersetzt.
+                  <strong>Was heißt das für die Rente?</strong>Du siehst, was die Pflichtrente
+                  später im Monat bringt.
                 </div>
               </div>
             </div>
@@ -1431,27 +1840,29 @@
                   src="../assets/pictures/lands-de-day.webp"
                   alt="Deutschland und Polen nebeneinander"
                   width="1280"
-                  height="860"
+                  height="1290"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/lands-de-night.webp"
                   alt="Deutschland und Polen nebeneinander"
                   width="1280"
-                  height="860"
+                  height="1290"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 73.95%; --y: 31.67%" aria-hidden="true">1</i
-              ><i style="--x: 28.33%; --y: 44.23%" aria-hidden="true">2</i
-              ><i style="--x: 52%; --y: 44.23%" aria-hidden="true">3</i
-              ><i style="--x: 78.84%; --y: 44.23%" aria-hidden="true">4</i>
+              <i style="--x: 73.95%; --y: 26.7%" aria-hidden="true">1</i
+              ><i style="--x: 8.28%; --y: 36.95%" aria-hidden="true">2</i
+              ><i style="--x: 8.28%; --y: 57.12%" aria-hidden="true">3</i
+              ><i style="--x: 8.28%; --y: 76.76%" aria-hidden="true">4</i
+              ><i style="--x: 8.28%; --y: 96.79%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>Wähl das andere Land.</li>
-              <li>Wie stark die Preise seit 2015 gestiegen sind.</li>
-              <li>Arbeitslosengeld als Anteil vom Netto, Monat für Monat.</li>
-              <li>Die Rente als Anteil vom Netto.</li>
+              <li>Was dein Leben dort kostet, in Euro im Monat.</li>
+              <li>Was ohne Job bleibt, und wie lange.</li>
+              <li>Was in der Rente bleibt.</li>
+              <li>Was 100 € von 2015 heute kosten.</li>
             </ol>
             <div class="box tip">
               <strong>Gut zu wissen</strong>
@@ -1471,8 +1882,8 @@
               <b>Wozu?</b>
               <div>
                 <div>
-                  <strong>Stimmt mein Kontostand noch?</strong>Bei jedem Konto prüfst du den Stand
-                  und trägst den echten ein.
+                  <strong>Stimmt mein Kontostand noch?</strong>Klick auf „Stand prüfen“ und trag den
+                  echten ein. Fehlt etwas, sucht die App mit dir.
                 </div>
                 <div>
                   <strong>Wie viel soll immer bleiben?</strong>Mit „Nie unter“ legst du deine Grenze
@@ -1503,11 +1914,11 @@
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 16.24%; --y: 20.75%" aria-hidden="true">1</i
+              <i style="--x: 16.24%; --y: 30.61%" aria-hidden="true">1</i
               ><i style="--x: 61.41%; --y: 14.9%" aria-hidden="true">2</i
-              ><i style="--x: 61.41%; --y: 40.19%" aria-hidden="true">3</i
-              ><i style="--x: 61.41%; --y: 50.12%" aria-hidden="true">4</i
-              ><i style="--x: 62.5%; --y: 67.74%" aria-hidden="true">5</i>
+              ><i style="--x: 61.41%; --y: 50.79%" aria-hidden="true">3</i
+              ><i style="--x: 61.41%; --y: 60.72%" aria-hidden="true">4</i
+              ><i style="--x: 62.5%; --y: 78.34%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>
@@ -1521,9 +1932,19 @@
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
               <li>Öffne „Konten“ und prüf oben die Stände deiner Konten.</li>
-              <li>Stell rechts ein, wann dein Monat beginnt.</li>
+              <li>
+                Stell rechts ein, wann dein Monat beginnt und wann die App an den Wochenabgleich
+                erinnert.
+              </li>
               <li>Leg deine Grenze fest und, falls du einen hast, deinen Dispo.</li>
             </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>
+                Ist das Gehalt früher da als geplant, fragt die App beim Prüfen, ob es schon drauf
+                ist. So zählt es nicht doppelt.
+              </p>
+            </div>
           </section>
           <section class="chapter" id="subscriptions">
             <h2>Abos prüfen und kündigen</h2>
@@ -1548,9 +1969,7 @@
                 </div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span>Abos</span>
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Abos</span></div>
             <div class="pins">
               <div class="window">
                 <img
@@ -1584,7 +2003,7 @@
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
-              <li>Klick im Menü auf <strong>„Alles zeigen“</strong> und dann auf „Abos“.</li>
+              <li>Klick im Menü auf <strong>„Abos“</strong>.</li>
               <li>Sag bei jedem, wie oft du es nutzt.</li>
               <li>Klick neben einem Abo auf <strong>„Kündigen?“</strong>.</li>
               <li>
@@ -1620,11 +2039,7 @@
                 </div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span
-                >Später bezahlen</span
-              >
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Später bezahlen</span></div>
             <div class="pins">
               <div class="window">
                 <img
@@ -1661,9 +2076,7 @@
               <li>
                 Trag einen Kauf als Ausgabe ein und wähl bei „Wie du bezahlst“ PayPal oder Klarna.
               </li>
-              <li>
-                Klick im Menü auf <strong>„Alles zeigen“</strong> und dann auf „Später bezahlen“.
-              </li>
+              <li>Klick im Menü auf <strong>„Später bezahlen“</strong>.</li>
               <li>Probier unten aus, wie du einen neuen Kauf am besten bezahlst.</li>
             </ol>
             <div class="box tip">
@@ -1741,72 +2154,70 @@
           <section class="chapter" id="heating">
             <h2>Heizen ohne böse Überraschung</h2>
             <p>
-              Heizen kostet oft einmal im Jahr viel auf einmal. Die App verteilt es auf die Monate.
+              Für Heizöl und Pellets zahlst du auf einen Schlag viel. Die App verteilt es auf die
+              Monate.
             </p>
             <div class="why">
               <b>Wozu?</b>
               <div>
                 <div>
-                  <strong>Wie viel lege ich zurück?</strong>Aus deinen letzten Rechnungen oder
-                  Lieferungen rechnet die App den Betrag im Monat aus.
+                  <strong>Wie viel lege ich zurück?</strong>Aus deinen letzten Käufen rechnet die
+                  App den Betrag im Monat aus.
                 </div>
                 <div>
-                  <strong>Reicht mein Abschlag?</strong>Bei Gas, Fernwärme, Wärmepumpe und Strom
-                  zählt die Nachzahlung vom letzten Mal mit.
+                  <strong>Wie viel brauche ich in der Woche?</strong>Du siehst den Verbrauch in der
+                  Heizzeit und im Sommer.
                 </div>
                 <div>
                   <strong>Wird es teurer?</strong>Die Preise der letzten Jahre stehen nebeneinander.
                 </div>
               </div>
             </div>
-            <div class="path">
-              So kommst du hin:<span>Menü</span>›<span>Alles zeigen</span>›<span>Heizung</span>
-            </div>
+            <div class="path">So kommst du hin:<span>Menü</span>›<span>Heizung</span></div>
             <div class="pins">
               <div class="window">
                 <img
                   class="only-day"
                   src="../assets/pictures/heating-de-day.webp"
-                  alt="Eine Gasheizung mit drei Jahresabrechnungen"
+                  alt="Eine Ölheizung mit ihren Käufen und dem Verbrauch übers Jahr"
                   width="1280"
-                  height="1200"
+                  height="1500"
                   loading="lazy"
                 /><img
                   class="only-night"
                   src="../assets/pictures/heating-de-night.webp"
-                  alt="Eine Gasheizung mit drei Jahresabrechnungen"
+                  alt="Eine Ölheizung mit ihren Käufen und dem Verbrauch übers Jahr"
                   width="1280"
-                  height="1200"
+                  height="1500"
                   loading="lazy"
                 />
               </div>
-              <i style="--x: 65.91%; --y: 14.02%" aria-hidden="true">1</i
-              ><i style="--x: 26.4%; --y: 21.93%" aria-hidden="true">2</i
-              ><i style="--x: 81.51%; --y: 28.15%" aria-hidden="true">3</i
-              ><i style="--x: 30.33%; --y: 55.56%" aria-hidden="true">4</i
-              ><i style="--x: 31.38%; --y: 62.31%" aria-hidden="true">5</i>
+              <i style="--x: 54.27%; --y: 11.21%" aria-hidden="true">1</i
+              ><i style="--x: 79.58%; --y: 17.72%" aria-hidden="true">2</i
+              ><i style="--x: 29.93%; --y: 37.07%" aria-hidden="true">3</i
+              ><i style="--x: 31.92%; --y: 42.47%" aria-hidden="true">4</i
+              ><i style="--x: 31.38%; --y: 80.49%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>Was du jeden Monat zurücklegst.</li>
-              <li>Womit du heizt.</li>
-              <li>Dein Abschlag.</li>
-              <li>Trag eine neue Rechnung ein.</li>
+              <li>Deine Käufe, mit Menge und Preis.</li>
+              <li>Trag eine neue Tankfüllung ein.</li>
+              <li>Was du über das Jahr verbrauchst, geschätzt aus deinen Käufen.</li>
               <li>Was es dich über die Jahre gekostet hat.</li>
             </ol>
             <h3>Schritt für Schritt</h3>
             <ol class="steps">
-              <li>Wähl in den Einstellungen, womit du heizt. Dann steht „Heizung“ im Menü.</li>
               <li>
-                Trag bei Heizöl, Pellets, Flüssiggas und Scheitholz deine Lieferungen ein, sonst
-                Abschlag und Jahresabrechnung.
+                Wähl in den Einstellungen <strong>„Heizöl“</strong> oder <strong>„Pellets“</strong>.
+                Dann steht „Heizung“ im Menü.
               </li>
+              <li>Trag deine letzten Käufe ein.</li>
               <li>Leg den Betrag aus der Überschrift jeden Monat zurück.</li>
             </ol>
             <div class="box tip">
               <strong>Gut zu wissen</strong>
               <p>
-                Ist die Heizung in der Miete drin, wähl „Keine eigene (in der Miete)“. Dann blendet
-                die App sie aus.
+                Zahlst du Gas, Fernwärme oder Strom mit einem Abschlag, trag ihn als Ausgabe ein.
               </p>
             </div>
           </section>
@@ -1852,8 +2263,8 @@
               <i style="--x: 31.03%; --y: 14.78%" aria-hidden="true">1</i
               ><i style="--x: 23.93%; --y: 20.84%" aria-hidden="true">2</i
               ><i style="--x: 23.59%; --y: 68.72%" aria-hidden="true">3</i
-              ><i style="--x: 38.42%; --y: 92.98%" aria-hidden="true">4</i
-              ><i style="--x: 52.42%; --y: 51.44%" aria-hidden="true">5</i>
+              ><i style="--x: 30.14%; --y: 96.76%" aria-hidden="true">4</i
+              ><i style="--x: 52.42%; --y: 49.11%" aria-hidden="true">5</i>
             </div>
             <ol class="legend">
               <li>Welche AI: Claude, GPT oder ein Modell auf deinem Rechner.</li>
@@ -1882,6 +2293,85 @@
               </p>
             </div>
           </section>
+          <section class="chapter" id="start-over">
+            <h2>Neu anfangen</h2>
+            <p>
+              Passt nichts mehr zusammen, fängst du mit deinem Kontostand von heute neu an. Der alte
+              Stand bleibt gespeichert.
+            </p>
+            <div class="why">
+              <b>Wozu?</b>
+              <div>
+                <div>
+                  <strong>Muss ich alles neu eintippen?</strong>Nein. Die App liest deine
+                  Kontoauszüge und schlägt vor, was regelmäßig wiederkommt.
+                </div>
+                <div>
+                  <strong>Was bleibt erhalten?</strong>Name und Sprache, Land und Feiertage,
+                  Arbeitstage und Urlaub, dazu AI und Handy.
+                </div>
+                <div>
+                  <strong>Und wenn ich es bereue?</strong>Ein Klick in den Einstellungen holt den
+                  alten Stand zurück.
+                </div>
+              </div>
+            </div>
+            <div class="path">
+              So kommst du hin:<span>Menü</span>›<span>Einstellungen</span>›<span
+                >Neu anfangen</span
+              >
+            </div>
+            <div class="pins">
+              <div class="window">
+                <img
+                  class="only-day"
+                  src="../assets/pictures/fresh-de-day.webp"
+                  alt="Der letzte Schritt: acht Zahlungen, die wiederkommen"
+                  width="1280"
+                  height="980"
+                  loading="lazy"
+                /><img
+                  class="only-night"
+                  src="../assets/pictures/fresh-de-night.webp"
+                  alt="Der letzte Schritt: acht Zahlungen, die wiederkommen"
+                  width="1280"
+                  height="980"
+                  loading="lazy"
+                />
+              </div>
+              <i style="--x: 5.78%; --y: 4.39%" aria-hidden="true">1</i
+              ><i style="--x: 38.2%; --y: 25.43%" aria-hidden="true">2</i
+              ><i style="--x: 7.19%; --y: 62.23%" aria-hidden="true">3</i
+              ><i style="--x: 69.14%; --y: 6.84%" aria-hidden="true">4</i
+              ><i style="--x: 5.78%; --y: 94.23%" aria-hidden="true">5</i>
+            </div>
+            <ol class="legend">
+              <li>Vier Schritte. Bis zum letzten bleibt alles, wie es ist.</li>
+              <li>Was die App gefunden hat. Beträge änderst du direkt.</li>
+              <li>Ohne Haken wird es nicht übernommen.</li>
+              <li>So sieht deine Vorhersage damit aus.</li>
+              <li>Erst jetzt fängst du wirklich neu an.</li>
+            </ol>
+            <h3>Schritt für Schritt</h3>
+            <ol class="steps">
+              <li>
+                Klick unten im Menü auf das Zahnrad und unter „Deine Daten“ auf
+                <strong>„Neu anfangen“</strong>.
+              </li>
+              <li>Trag ein, was heute auf deinen Konten ist.</li>
+              <li>
+                Lies die Kontoauszüge ein. Drei Monate reichen für alles Monatliche, für Jährliches
+                braucht es gut ein Jahr.
+              </li>
+              <li>
+                Prüf die Vorschläge und klick auf <strong>„Übernehmen und neu starten“</strong>.
+              </li>
+            </ol>
+            <div class="box tip">
+              <strong>Gut zu wissen</strong>
+              <p>Gleichst du mehrere Rechner ab, gilt der Neuanfang für alle.</p>
+            </div>
+          </section>
           <section class="chapter" id="terms">
             <h2>Begriffe von A bis Z</h2>
             <dl class="terms">
@@ -1892,8 +2382,8 @@
               <div>
                 <dt>Block</dt>
                 <dd>
-                  Ein fester Betrag, in den die App deinen Monat teilt. Verdienst du mehr, wird der
-                  Block größer.
+                  Ein kleines Feld, das für einen festen Betrag steht, zum Beispiel unter „Später
+                  bezahlen“.
                 </dd>
               </div>
               <div>
@@ -1925,6 +2415,10 @@
                 </dd>
               </div>
               <div>
+                <dt>Nebel</dt>
+                <dd>Geld, bei dem niemand mehr weiß, wofür es weg ist.</dd>
+              </div>
+              <div>
                 <dt>Notgroschen</dt>
                 <dd>Geld für die Zeit ohne Einkommen, gerechnet in Monaten.</dd>
               </div>
@@ -1935,6 +2429,10 @@
               <div>
                 <dt>Reserve</dt>
                 <dd>Was du vom Monat für schlechtes Wetter auf dem Konto liegen lässt.</dd>
+              </div>
+              <div>
+                <dt>Soll und Ist</dt>
+                <dd>Soll ist, was du geplant hast. Ist ist, was wirklich passiert ist.</dd>
               </div>
               <div>
                 <dt>Später bezahlen</dt>
@@ -1950,6 +2448,10 @@
                 </dd>
               </div>
               <div>
+                <dt>Üblicher Monat</dt>
+                <dd>Was eine Kategorie bei dir in einem normalen Monat kostet.</dd>
+              </div>
+              <div>
                 <dt>Umbuchung</dt>
                 <dd>Geld, das zwischen deinen eigenen Konten wandert, etwa aufs Sparkonto.</dd>
               </div>
@@ -1959,6 +2461,14 @@
                   Geld, das übrig ist und das du ausgeben kannst. Ins Schwein kommt es nur, wenn du
                   es willst.
                 </dd>
+              </div>
+              <div>
+                <dt>Wochenabgleich</dt>
+                <dd>Einmal in der Woche vergleicht ihr Plan und Wirklichkeit.</dd>
+              </div>
+              <div>
+                <dt>≈</dt>
+                <dd>Der Betrag ist geschätzt, zum Beispiel ein Gehalt, das schwankt.</dd>
               </div>
             </dl>
           </section>
@@ -1970,6 +2480,13 @@
                 <p>
                   In einer Datei auf deinem Rechner. Es gibt kein Konto, keine Anmeldung und keinen
                   Server im Internet. Nutzt du dein Handy mit, spricht es direkt mit deinem Rechner.
+                </p>
+              </details>
+              <details>
+                <summary>Mein Gehalt kam früher als geplant. Zählt es jetzt doppelt?</summary>
+                <p>
+                  Nein, wenn du es der App sagst. Prüf unter „Konten“ den Stand, dann fragt sie
+                  danach. Oder öffne die Einnahme und klick beim Zahltag auf „Schon da“.
                 </p>
               </details>
               <details>
@@ -1987,13 +2504,6 @@
                 </p>
               </details>
               <details>
-                <summary>Wo sind Klima, Abos und die anderen Seiten?</summary>
-                <p>
-                  Das Menü beginnt kurz. Mit „Alles zeigen“ sind alle Seiten da, und die App merkt
-                  es sich.
-                </p>
-              </details>
-              <details>
                 <summary>Rechnet Centigrad auch für andere Länder?</summary>
                 <p>
                   Ja. Angebote und der Vergleich gehen mit 34 Ländern. Brutto und netto im Alltag,
@@ -2007,6 +2517,12 @@
               <details>
                 <summary>Wie sichere ich meine Zahlen?</summary>
                 <p>In den Einstellungen mit „Als Datei speichern“.</p>
+              </details>
+              <details>
+                <summary>Kann ich ganz neu anfangen?</summary>
+                <p>
+                  Ja, in den Einstellungen unter „Deine Daten“. Der alte Stand bleibt gespeichert.
+                </p>
               </details>
               <details>
                 <summary>Was kostet Centigrad?</summary>
